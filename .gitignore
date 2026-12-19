@@ -1,0 +1,5 @@
+slicer_verification/*.gcode
+*.blend1
+.DS_Store
+renders/anim_frames/
+renders/anim_test_frame_*.png
