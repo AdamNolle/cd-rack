@@ -1,0 +1,93 @@
+{
+  "version": "v3",
+  "total_height_mm": 1165.4,
+  "base_hub_to_side_engagement_mm": [
+    21.26,
+    21.26
+  ],
+  "base_continuous_to_outer_rim": true,
+  "base_overlaps": [],
+  "disc_collisions": [],
+  "total_shelves": 49,
+  "total_discs": 48,
+  "all_passed": true,
+  "format_sizing": {
+    "DeluxeBoxSet": {
+      "dims_mm": [
+        158.0,
+        133.0,
+        34.0
+      ],
+      "slot_pitch_span": 3,
+      "clear_slot_height_mm": 46.4,
+      "headroom_mm": 12.4,
+      "open_side_overhang_mm": 60.0
+    },
+    "QuadFatbox": {
+      "dims_mm": [
+        142.0,
+        125.0,
+        24.0
+      ],
+      "slot_pitch_span": 2,
+      "clear_slot_height_mm": 29.4,
+      "headroom_mm": 5.4,
+      "open_side_overhang_mm": 44.0
+    },
+    "StdJewel": {
+      "dims_mm": [
+        142.0,
+        125.0,
+        10.4
+      ],
+      "slot_pitch_span": 1,
+      "clear_slot_height_mm": 12.4,
+      "headroom_mm": 2.0,
+      "open_side_overhang_mm": 44.0
+    },
+    "Digipak6P": {
+      "dims_mm": [
+        140.0,
+        126.0,
+        11.5
+      ],
+      "slot_pitch_span": 1,
+      "clear_slot_height_mm": 12.4,
+      "headroom_mm": 0.9,
+      "open_side_overhang_mm": 42.0
+    },
+    "MiniLP_JP": {
+      "dims_mm": [
+        135.0,
+        135.0,
+        6.5
+      ],
+      "slot_pitch_span": 1,
+      "clear_slot_height_mm": 12.4,
+      "headroom_mm": 5.9,
+      "open_side_overhang_mm": 37.0
+    },
+    "Slimline": {
+      "dims_mm": [
+        142.0,
+        125.0,
+        5.2
+      ],
+      "slot_pitch_span": 1,
+      "clear_slot_height_mm": 12.4,
+      "headroom_mm": 7.2,
+      "open_side_overhang_mm": 44.0
+    },
+    "MiniCD_3in": {
+      "dims_mm": [
+        80.0,
+        80.0,
+        4.0
+      ],
+      "slot_pitch_span": 1,
+      "clear_slot_height_mm": 12.4,
+      "headroom_mm": 8.4,
+      "open_side_overhang_mm": 0.0
+    }
+  }
+}

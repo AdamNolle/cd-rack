@@ -1,0 +1,181 @@
+{
+  "version": "v3",
+  "model_a_u_shelf_fea": {
+    "standard_jewel_100g": {
+      "elements": 2296,
+      "max_deflection_mm": 0.225,
+      "max_von_mises_mpa": 0.43,
+      "safety_factor_pla": 104.63
+    },
+    "heavy_fatbox_380g": {
+      "elements": 2296,
+      "max_deflection_mm": 0.855,
+      "max_von_mises_mpa": 1.634,
+      "safety_factor_pla": 27.53
+    },
+    "oversized_wide_box_400g": {
+      "elements": 2296,
+      "max_deflection_mm": 0.95,
+      "max_von_mises_mpa": 1.578,
+      "safety_factor_pla": 28.52
+    },
+    "abuse_overload_2000g": {
+      "elements": 2296,
+      "max_deflection_mm": 3.72,
+      "max_von_mises_mpa": 10.722,
+      "safety_factor_pla": 4.2
+    },
+    "estimated_single_shelf_yield_load": {
+      "yield_force_n": 82.3,
+      "yield_mass_kg": 8.39
+    }
+  },
+  "model_b_v3_connectors": {
+    "flush_spring_arch_tenon": {
+      "seated_0.08mm": {
+        "deflection_mm": 0.08,
+        "normal_force_per_wall_n": 10.01,
+        "max_s1_mpa": 9.01,
+        "max_vm_mpa": 6.52,
+        "safety_factor_pla": 4.99,
+        "push_in_n": 21.3,
+        "pull_out_n": 10.0
+      },
+      "tight_0.14mm": {
+        "deflection_mm": 0.14,
+        "normal_force_per_wall_n": 17.53,
+        "max_s1_mpa": 15.77,
+        "max_vm_mpa": 11.41,
+        "safety_factor_pla": 2.85,
+        "push_in_n": 37.3,
+        "pull_out_n": 17.5
+      },
+      "worst_0.18mm": {
+        "deflection_mm": 0.18,
+        "normal_force_per_wall_n": 22.53,
+        "max_s1_mpa": 20.28,
+        "max_vm_mpa": 14.67,
+        "safety_factor_pla": 2.22,
+        "push_in_n": 48.0,
+        "pull_out_n": 22.5
+      }
+    },
+    "tower_52mm_rib_dovetail": {
+      "engagement_depth_mm": 52.0,
+      "hidden_ribs_count": 6,
+      "rib_interference_mm": 0.06,
+      "rib_contact_stress_mpa": 13.83,
+      "safety_factor_pla": 3.25,
+      "rib_normal_force_n": 253.9,
+      "rib_friction_drag_n": 63.5,
+      "tower_press_in_force_n": 55.7,
+      "tower_pull_apart_force_n": 77.5,
+      "tower_pull_apart_kg": 7.9
+    },
+    "design_target_passed": true
+  },
+  "model_c_base_fea": {
+    "full_3_8ft_66cd_static": {
+      "elements": 2516,
+      "max_deflection_mm": 0.116,
+      "max_von_mises_mpa": 0.762,
+      "safety_factor_pla": 59.02
+    },
+    "full_3_8ft_plus_20N_bump": {
+      "elements": 2516,
+      "max_deflection_mm": 0.404,
+      "max_von_mises_mpa": 3.285,
+      "safety_factor_pla": 13.7
+    },
+    "overload_150N_downward": {
+      "elements": 2516,
+      "max_deflection_mm": 0.194,
+      "max_von_mises_mpa": 1.278,
+      "safety_factor_pla": 35.2
+    }
+  },
+  "model_d_tower_and_cog": {
+    "scenarios": [
+      {
+        "label": "3.8ft Empty Tower",
+        "height_mm": 1165.4,
+        "height_ft": 3.82,
+        "total_mass_kg": 1.47,
+        "cog_mm": [
+          0.0,
+          -65.3,
+          469.2
+        ],
+        "tip_angles_deg": {
+          "backward": 11.4,
+          "forward": 25.7,
+          "lateral": 18.8,
+          "minimum": 11.4
+        },
+        "dovetail_stress_mpa": 0.52,
+        "spine_stress_mpa": 0.15,
+        "safety_factor_pla": 86.45
+      },
+      {
+        "label": "3.8ft Full 66 CDs (Alternating L/R)",
+        "height_mm": 1165.4,
+        "height_ft": 3.82,
+        "total_mass_kg": 9.26,
+        "cog_mm": [
+          0.0,
+          -23.9,
+          602.1
+        ],
+        "tip_angles_deg": {
+          "backward": 12.7,
+          "forward": 17.0,
+          "lateral": 14.9,
+          "minimum": 12.7
+        },
+        "dovetail_stress_mpa": 1.56,
+        "spine_stress_mpa": 0.44,
+        "safety_factor_pla": 28.91
+      },
+      {
+        "label": "3.8ft Full 66 CDs + 20N Bump",
+        "height_mm": 1165.4,
+        "height_ft": 3.82,
+        "total_mass_kg": 9.26,
+        "cog_mm": [
+          0.0,
+          -23.9,
+          602.1
+        ],
+        "tip_angles_deg": {
+          "backward": 12.7,
+          "forward": 17.0,
+          "lateral": 14.9,
+          "minimum": 12.7
+        },
+        "dovetail_stress_mpa": 10.67,
+        "spine_stress_mpa": 3.01,
+        "safety_factor_pla": 4.22
+      },
+      {
+        "label": "4.4ft Full 77 CDs (Alternating L/R)",
+        "height_mm": 1349.5,
+        "height_ft": 4.43,
+        "total_mass_kg": 10.75,
+        "cog_mm": [
+          0.2,
+          -39.7,
+          694.4
+        ],
+        "tip_angles_deg": {
+          "backward": 9.8,
+          "forward": 16.0,
+          "lateral": 13.0,
+          "minimum": 9.8
+        },
+        "dovetail_stress_mpa": 2.62,
+        "spine_stress_mpa": 0.74,
+        "safety_factor_pla": 17.19
+      }
+    ]
+  }
+}
