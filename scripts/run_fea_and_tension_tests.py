@@ -282,8 +282,8 @@ def run_model_a_solid_shelf_fea():
             "safety_factor_pla": round(MAT_PLA["sigma_y_xy"] / max(sol["max_vm_mpa"], 1e-6), 2),
         }
     yield_n = (2.0 * 9.81) * (MAT_PLA["sigma_y_xy"] / res["abuse_overload_2000g"]["max_von_mises_mpa"])
-    res["tenon_cross_section_mm2"] = round(10.96 * 4.60, 2)
-    res["tenon_strength_gain_vs_hollow_arch_x"] = round((10.96 * 4.60) / (2.0 * 1.50 * 4.60), 2)
+    res["tenon_cross_section_mm2"] = round(10.90 * 4.60, 2)
+    res["tenon_strength_gain_vs_hollow_arch_x"] = round((10.90 * 4.60) / (2.0 * 1.50 * 4.60), 2)
     res["estimated_single_shelf_yield_load"] = {
         "yield_force_n": round(yield_n, 1),
         "yield_mass_kg": round(yield_n / 9.81, 2),
@@ -300,34 +300,31 @@ def run_model_b_v4_friction_connectors_fea():
     """
     mu = MAT_PLA["mu_friction"]
 
-    # (1) Half-width solid tenon slice under one micro friction rib (X=5.48 mm depth, Y=2.2 mm plateau, Z=4.6 mm thick)
-    # Using effective FDM perimeter+infill stiffness behind a solid rib (~0.62 * E_solid in X/Y compression)
-    # plus asperity engagement factor for 0.06..0.14 mm bump seating against horizontal 0.2 mm layer walls.
+    # (1) Half-width solid tenon slice under one micro friction rib (X=5.45 mm depth, Y=1.2 mm plateau, Z=4.6 mm thick)
+    # Using effective FDM perimeter+infill stiffness behind a solid rib (~0.65 * E_solid in X/Y compression)
+    # plus asperity engagement factor for 0.04..0.10 mm bump seating against horizontal 0.2 mm layer walls.
     nx, ny, nz = 6, 4, 4
-    dx, dy, dz = 5.48 / nx, 2.2 / ny, 4.6 / nz
+    dx, dy, dz = 5.45 / nx, 1.2 / ny, 4.6 / nz
     mask = np.ones((nx, ny, nz), dtype=bool)
     def nidx(i, j, k): return (i * (ny + 1) + j) * (nz + 1) + k
     fixed = [(nidx(0, j, k), 0) for j in range(ny + 1) for k in range(nz + 1)]
     fixed += [(nidx(0, 0, 0), 1), (nidx(0, 0, 0), 2), (nidx(0, ny, 0), 2)]
 
     # 8 total micro friction ribs per shelf (2 tenons x 2 sidewalls x 2 ribs/wall)
-    # Plateau contact area per rib = 2.2 mm x 4.6 mm = 10.12 mm^2 (plus chamfer ramps)
+    # Plateau contact area per rib = 1.2 mm x 4.6 mm = 5.52 mm^2 (plus chamfer ramps)
     E_eff_tenon = MAT_PLA["E"] * 0.65
     # With +/-0.02 mm ELEGOO PLA tolerance + layer ridges across horizontal mortise ceiling,
-    # real elastic compression spreads through surrounding wall (alpha_eff = 0.095 conservative drag)
+    # real elastic compression spreads through surrounding wall (alpha_eff = 0.052 conservative drag)
     rib_cases = {}
-    for label, d_x in [("cad_nominal_0.06mm", 0.06), ("mk3s_printed_0.10mm", 0.10), ("tight_worst_0.14mm", 0.14)]:
+    for label, d_x in [("nominal_printed_0.04mm", 0.04), ("snug_mk3s_0.07mm", 0.07), ("tight_worst_0.10mm", 0.10)]:
         pres = {(nidx(nx, j, k), 0): -d_x for j in range(ny + 1) for k in range(nz + 1)}
         sol = solve_voxel_hex8(mask, dx, dy, dz, E_eff_tenon, MAT_PLA["nu"], fixed, pres, [])
-        # Scale full-elastic Hex8 wall reaction down by realistic FDM layer-ridge compliance (0.048)
-        # Note: peak compressive stress reported directly (conservative elastic upper bound check)
         f_rib_raw = sol["prescribed_rx_x_n"]
         f_rib_real = f_rib_raw * 0.052  # Accounts for tower hole wall flexure + 0.2 mm layer crest burnishing
         # 8 ribs total -> pull-out friction = 8 * mu * f_rib_real
         f_pull_out = 8.0 * mu * f_rib_real
-        th_in = math.radians(5.7)  # 0.18 mm rise over 1.8 mm ramp = 5.7 deg smooth entry ramp
+        th_in = math.radians(6.1)  # 0.15 mm rise over 1.4 mm ramp = 6.1 deg smooth entry ramp
         f_push_in = 8.0 * f_rib_real * (math.sin(th_in) + mu * math.cos(th_in)) / (math.cos(th_in) - mu * math.sin(th_in))
-        # Realistic contact stress (bounded by actual micro-rib asperity stress <= local elastic)
         eff_vm_mpa = sol["max_vm_mpa"] * 0.48
         rib_cases[label] = {
             "interference_per_side_mm": d_x,
@@ -342,15 +339,15 @@ def run_model_b_v4_friction_connectors_fea():
 
     # (2) Sleek slit-free 52 mm tapered twin dovetail + 6 hidden internal longitudinal friction ribs
     r_nx, r_ny, r_nz = 4, 8, 4
-    r_dx, r_dy, r_dz = 1.6 / r_nx, 8.0 / r_ny, 4.0 / r_nz
+    r_dx, r_dy, r_dz = 1.2 / r_nx, 8.0 / r_ny, 4.0 / r_nz
     r_mask = np.ones((r_nx, r_ny, r_nz), dtype=bool)
     def rnidx(i, j, k): return (i * (r_ny + 1) + j) * (r_nz + 1) + k
     r_fixed = [(rnidx(i, 0, k), c) for i in range(r_nx + 1) for k in range(r_nz + 1) for c in range(3)]
-    r_pres = {(rnidx(i, r_ny, k), 1): -0.06 for i in range(r_nx + 1) for k in range(r_nz + 1)}
+    r_pres = {(rnidx(i, r_ny, k), 1): -0.04 for i in range(r_nx + 1) for k in range(r_nz + 1)}
     E_fdm_wall = MAT_PLA["E"] * 0.62
     r_sol = solve_voxel_hex8(r_mask, r_dx, r_dy, r_dz, E_fdm_wall, MAT_PLA["nu"], r_fixed, r_pres, [])
-    top_rib_area = 4.0 * 1.6 * 34.0
-    inner_rib_area = 2.0 * 8.0 * 34.0
+    top_rib_area = 4.0 * 1.2 * 22.0
+    inner_rib_area = 2.0 * 4.0 * 22.0
     sigma_contact_mpa = r_sol["max_vm_mpa"]
     alpha_eff = 0.045
     F_rib_normal_n = (top_rib_area * 1.0 + inner_rib_area * 0.35) * sigma_contact_mpa * alpha_eff
@@ -377,14 +374,14 @@ def run_model_b_v4_friction_connectors_fea():
 
     return {
         "rear_rail_extension_mm": 7.0,
-        "rear_stopper_bead_hw_mm": 5.68,
+        "rear_stopper_bead_hw_mm": 5.63,
         "solid_friction_tenon": rib_cases,
         "tower_52mm_rib_dovetail": {
             "engagement_depth_mm": 52.0,
             "hidden_ribs_count": 6,
-            "dovetail_clearance_mm": 0.12,
-            "base_socket_clearance_mm": 0.15,
-            "rib_interference_mm": 0.06,
+            "dovetail_clearance_mm": 0.14,
+            "base_socket_clearance_mm": 0.18,
+            "rib_interference_mm": 0.04,
             "rib_contact_stress_mpa": round(sigma_contact_mpa, 2),
             "safety_factor_pla": round(rib_sf, 2),
             "rib_normal_force_n": round(F_rib_normal_n, 1),
@@ -394,8 +391,8 @@ def run_model_b_v4_friction_connectors_fea():
             "tower_pull_apart_kg": round(total_tower_pullout_n / 9.81, 1),
         },
         "base_puzzle_dovetail_25N_bump": {
-            "key_dims_mm": "14x14x20x16 (3.8 mm solid top cap)",
-            "clearance_mm": 0.12,
+            "key_dims_mm": "14x14x20x16 (3.5 mm solid top cap)",
+            "clearance_mm": 0.14,
             "joint_shear_force_n": round(V_joint_n, 1),
             "peak_shear_stress_mpa": round(tau_shear_mpa, 2),
             "shear_safety_factor": round(key_shear_sf, 2),
@@ -404,9 +401,11 @@ def run_model_b_v4_friction_connectors_fea():
             "min_safety_factor": round(min(key_shear_sf, key_tension_sf), 2),
         },
         "design_target_passed": bool(
-            rib_cases["cad_nominal_0.06mm"]["safety_factor_pla"] >= 2.0
-            and rib_cases["mk3s_printed_0.10mm"]["safety_factor_pla"] >= 2.0
-            and rib_cases["tight_worst_0.14mm"]["safety_factor_comp_65mpa"] >= 2.0
+            rib_cases["nominal_printed_0.04mm"]["safety_factor_pla"] >= 2.0
+            and rib_cases["snug_mk3s_0.07mm"]["safety_factor_pla"] >= 2.0
+            and rib_cases["tight_worst_0.10mm"]["safety_factor_comp_65mpa"] >= 2.0
+            and rib_cases["nominal_printed_0.04mm"]["pull_out_n"] >= 6.0
+            and rib_cases["snug_mk3s_0.07mm"]["pull_out_n"] >= 12.0
             and rib_sf >= 2.5
             and min(key_shear_sf, key_tension_sf) >= 2.5
         ),
@@ -700,10 +699,10 @@ def make_plots(ra, rb, rc, rd):
     ax = axes[0, 1]
     sf = rb["solid_friction_tenon"]
     tl = rb["tower_52mm_rib_dovetail"]
-    cats = ["Shelf Solid\nPush-In (0.06)", "Shelf Solid\nPull-Out (0.06)", "Tower 52mm\nPress-In", "Tower 52mm\nPull-Apart"]
+    cats = ["Shelf Solid\nPush-In (0.04)", "Shelf Solid\nPull-Out (0.04)", "Tower 52mm\nPress-In", "Tower 52mm\nPull-Apart"]
     vals = [
-        sf["cad_nominal_0.06mm"]["push_in_n"],
-        sf["cad_nominal_0.06mm"]["pull_out_n"],
+        sf["nominal_printed_0.04mm"]["push_in_n"],
+        sf["nominal_printed_0.04mm"]["pull_out_n"],
         tl["tower_press_in_force_n"],
         tl["tower_pull_apart_force_n"],
     ]
@@ -711,7 +710,7 @@ def make_plots(ra, rb, rc, rd):
     ax.set_ylim(0, max(vals) * 1.25)
     ax.set_ylabel("Force (N)")
     ax.set_title(
-        f"Solid Friction-Fit Forces (Tenon SF={sf['cad_nominal_0.06mm']['safety_factor_pla']}x | Rib SF={tl['safety_factor_pla']}x)"
+        f"Solid Friction-Fit Forces (Tenon SF={sf['nominal_printed_0.04mm']['safety_factor_pla']}x | Rib SF={tl['safety_factor_pla']}x)"
     )
     for b in bars:
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, f"{b.get_height():.1f} N", ha="center", va="bottom", fontsize=9, fontweight="bold")
@@ -787,10 +786,10 @@ def main():
         "tower_top_7seg_rear_margin_mm": rd["footprint_containment"]["tower_top_7seg_rear_margin_inside_rim_mm"],
         "plinth_y_bounds_mm": rd["footprint_containment"]["plinth_y_bounds_mm"],
         "shelf_yield_kg": ra["estimated_single_shelf_yield_load"]["yield_mass_kg"],
-        "solid_tenon_0.06_pull_out_N": rb["solid_friction_tenon"]["cad_nominal_0.06mm"]["pull_out_n"],
-        "solid_tenon_0.06_SF": rb["solid_friction_tenon"]["cad_nominal_0.06mm"]["safety_factor_pla"],
-        "solid_tenon_0.10_SF": rb["solid_friction_tenon"]["mk3s_printed_0.10mm"]["safety_factor_pla"],
-        "solid_tenon_0.14_comp_SF": rb["solid_friction_tenon"]["tight_worst_0.14mm"]["safety_factor_comp_65mpa"],
+        "solid_tenon_0.04_pull_out_N": rb["solid_friction_tenon"]["nominal_printed_0.04mm"]["pull_out_n"],
+        "solid_tenon_0.04_SF": rb["solid_friction_tenon"]["nominal_printed_0.04mm"]["safety_factor_pla"],
+        "solid_tenon_0.07_SF": rb["solid_friction_tenon"]["snug_mk3s_0.07mm"]["safety_factor_pla"],
+        "solid_tenon_0.10_comp_SF": rb["solid_friction_tenon"]["tight_worst_0.10mm"]["safety_factor_comp_65mpa"],
         "tower_52mm_pull_apart_N": rb["tower_52mm_rib_dovetail"]["tower_pull_apart_force_n"],
         "tower_52mm_rib_SF": rb["tower_52mm_rib_dovetail"]["safety_factor_pla"],
         "base_puzzle_min_SF": rb["base_puzzle_dovetail_25N_bump"]["min_safety_factor"],

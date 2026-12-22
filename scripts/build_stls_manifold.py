@@ -29,22 +29,22 @@ HOLE_CENTER_X = 42.5
 HOLE_W = 11.0
 HOLE_H = 4.6
 PRONG_CLEARANCE_X = 0.10
-PRONG_CLEARANCE_Z = 0.12
-DOVETAIL_CLEARANCE = 0.12
-BASE_SOCKET_CLEARANCE = 0.15
+PRONG_CLEARANCE_Z = 0.14
+DOVETAIL_CLEARANCE = 0.14
+BASE_SOCKET_CLEARANCE = 0.18
 TENON_LEN = 52.0
 
 # Hidden internal longitudinal friction ribs on tower dovetail cheeks
-RIB_W = 1.6
-RIB_Z_RAMP_BOT = -42.0
-RIB_Z_FULL_BOT = -38.0
+RIB_W = 1.2
+RIB_Z_RAMP_BOT = -30.0
+RIB_Z_FULL_BOT = -26.0
 RIB_Z_FULL_TOP = -4.0
 RIB_Z_RAMP_TOP = 0.0
-RIB_TOP_PEAK_Y = 6.18
+RIB_TOP_PEAK_Y = 6.12
 RIB_TOP_X_OFFSETS = (10.5, 15.5)
-RIB_INNER_Y0 = -8.0
-RIB_INNER_Y1 = 0.0
-RIB_INNER_PEAK_X = 2.82
+RIB_INNER_Y0 = -7.0
+RIB_INNER_Y1 = -3.0
+RIB_INNER_PEAK_X = 2.84
 
 # Solid flat-top alternating U-shelf geometry (ZERO carveouts)
 U_SUPPORT_WIDTH = 98.0
@@ -56,9 +56,9 @@ LIP_THICKNESS = 3.0
 
 # 35.0 mm 100% SOLID friction-fit tenon (7.0 mm rear extension + tactile rear stopper!)
 PRONG_TOTAL_LEN = 35.0
-PRONG_CORE_HALF_W = 5.48
-PRONG_RIB_PEAK_HW = 5.66
-PRONG_STOP_PEAK_HW = 5.68
+PRONG_CORE_HALF_W = 5.45
+PRONG_RIB_PEAK_HW = 5.60
+PRONG_STOP_PEAK_HW = 5.63
 PRONG_TIP_HALF_W = 4.90
 
 # Anti-tipping segmented 400 mm hollow circular base (7 pieces, 3 unique STLs)
@@ -71,18 +71,18 @@ HUB_HALF_LEN = 104.0
 PUZZLE_LEN = 14.0
 PUZZLE_NECK = 14.0
 PUZZLE_HEAD = 20.0
-PUZZLE_CLEARANCE = 0.12
+PUZZLE_CLEARANCE = 0.14
 KEY_HEIGHT = 16.0
 KEY_BEVEL_H = 0.6
 KEY_BEVEL_INSET = 0.5
-POCKET_HEIGHT = 16.2
+POCKET_HEIGHT = 16.5
 SEAT_Y = 8.0
 SEAT_Z = 60.0
 
 # Derived dimensions
 SEG_LEN = HOLES_PER_SEGMENT * HOLE_PITCH          # 187.0
 HOLE_W_CUT = HOLE_W + 2.0 * PRONG_CLEARANCE_X     # 11.20
-HOLE_H_CUT = HOLE_H + 2.0 * PRONG_CLEARANCE_Z     # 4.84
+HOLE_H_CUT = HOLE_H + 2.0 * PRONG_CLEARANCE_Z     # 4.88
 ARM_INNER_X = U_SUPPORT_WIDTH / 2.0 - U_ARM_WIDTH # 35.0
 R_OUT = BASE_OD / 2.0                             # 200.0
 R_IN = BASE_ID / 2.0                              # 170.0
@@ -287,9 +287,16 @@ def female_dovetail_mortise_cut(depth: float = TENON_LEN + 0.6) -> m3d.Manifold:
     main_cut = m3d.Manifold.extrude(twin_dovetail_2d(DOVETAIL_CLEARANCE), depth + 0.2).translate(
         [0, 0, z_start]
     )
-    chamfer_cut = m3d.Manifold.extrude(
-        twin_dovetail_2d(DOVETAIL_CLEARANCE + 0.4), 0.85
-    ).translate([0, 0, SEG_LEN - 0.8])
+    chamfer_cut = None
+    for sx in (-1, 1):
+        a = m3d.Manifold.extrude(dovetail_cheek_2d(sx, DOVETAIL_CLEARANCE), 0.01).translate(
+            [0, 0, SEG_LEN - 0.6]
+        )
+        b = m3d.Manifold.extrude(dovetail_cheek_2d(sx, DOVETAIL_CLEARANCE + 0.45), 0.01).translate(
+            [0, 0, SEG_LEN + 0.05]
+        )
+        ch = m3d.Manifold.hull(a + b)
+        chamfer_cut = ch if chamfer_cut is None else (chamfer_cut + ch)
     return main_cut + chamfer_cut
 
 
@@ -330,40 +337,40 @@ def tower_print_oriented(is_top: bool = False) -> m3d.Manifold:
 # Solid Flat-Top Squared-Off U-Shelves — 35 mm SOLID Tenons (7 mm Rear Stop)
 # ============================================================================
 def single_friction_prong_2d() -> m3d.CrossSection:
-    hc = PRONG_CORE_HALF_W   # 5.48 mm
-    hr = PRONG_RIB_PEAK_HW   # 5.66 mm
-    hs = PRONG_STOP_PEAK_HW  # 5.68 mm
+    hc = PRONG_CORE_HALF_W   # 5.45 mm
+    hr = PRONG_RIB_PEAK_HW   # 5.60 mm
+    hs = PRONG_STOP_PEAK_HW  # 5.63 mm
     ht = PRONG_TIP_HALF_W    # 4.90 mm
     return cs_poly([
         (-ht, -PRONG_TOTAL_LEN),
         (ht,  -PRONG_TOTAL_LEN),
         (hc,  -33.2),
-        (hc,  -30.6),
-        (hs,  -29.8),
+        (hc,  -30.4),
+        (hs,  -29.6),
         (hs,  -28.6),
         (hc,  -28.0),
-        (hc,  -21.0),
-        (hr,  -19.2),
-        (hr,  -17.0),
-        (hc,  -15.2),
-        (hc,  -10.5),
-        (hr,   -8.7),
-        (hr,   -6.5),
-        (hc,   -4.7),
+        (hc,  -20.2),
+        (hr,  -18.8),
+        (hr,  -17.6),
+        (hc,  -16.2),
+        (hc,   -9.6),
+        (hr,   -8.2),
+        (hr,   -7.0),
+        (hc,   -5.6),
         (hc,    0.5),
         (-hc,   0.5),
-        (-hc,  -4.7),
-        (-hr,  -6.5),
-        (-hr,  -8.7),
-        (-hc, -10.5),
-        (-hc, -15.2),
-        (-hr, -17.0),
-        (-hr, -19.2),
-        (-hc, -21.0),
+        (-hc,  -5.6),
+        (-hr,  -7.0),
+        (-hr,  -8.2),
+        (-hc,  -9.6),
+        (-hc, -16.2),
+        (-hr, -17.6),
+        (-hr, -18.8),
+        (-hc, -20.2),
         (-hc, -28.0),
         (-hs, -28.6),
-        (-hs, -29.8),
-        (-hc, -30.6),
+        (-hs, -29.6),
+        (-hc, -30.4),
         (-hc, -33.2),
     ])
 
@@ -385,7 +392,7 @@ def u_shelf_part(lip_side: str = "right") -> m3d.Manifold:
         [right_outer_x, 0.0, U_THICKNESS - 0.02]
     )
 
-    # 3. Twin flush 28.0 mm 100% SOLID friction-fit tenons
+    # 3. Twin 35.0 mm 100% SOLID friction-fit tenons (7.0 mm rear extension + stopper)
     prong = m3d.Manifold.extrude(single_friction_prong_2d(), U_THICKNESS)
     shelf = floor + lip + prong.translate([-HOLE_CENTER_X, 0, 0]) + prong.translate([HOLE_CENTER_X, 0, 0])
 
@@ -417,14 +424,22 @@ def base_center_hub_part() -> m3d.Manifold:
 
     hub = bar + key_r + key_l + plinth
 
-    # Subtract 6-deg tilted 52.6 mm deep sleek twin dovetail socket (0.15 mm MK3S+ clearance)
+    # Subtract 6-deg tilted 52.6 mm deep sleek twin dovetail socket (0.18 mm MK3S+ clearance)
+    chamfer_cut = None
+    for sx in (-1, 1):
+        a = m3d.Manifold.extrude(dovetail_cheek_2d(sx, BASE_SOCKET_CLEARANCE), 0.01).translate(
+            [0, 0, -0.7]
+        )
+        b = m3d.Manifold.extrude(dovetail_cheek_2d(sx, BASE_SOCKET_CLEARANCE + 0.45), 0.01).translate(
+            [0, 0, 0.2]
+        )
+        ch = m3d.Manifold.hull(a + b)
+        chamfer_cut = ch if chamfer_cut is None else (chamfer_cut + ch)
     sock = (
         m3d.Manifold.extrude(twin_dovetail_2d(BASE_SOCKET_CLEARANCE), TENON_LEN + 1.2).translate(
             [0, 0, -(TENON_LEN + 0.6)]
         )
-        + m3d.Manifold.extrude(twin_dovetail_2d(BASE_SOCKET_CLEARANCE + 0.45), 1.0).translate(
-            [0, 0, -0.8]
-        )
+        + chamfer_cut
         + cube(TOWER_WIDTH + 0.24, TOWER_DEPTH + 0.24, 0.5).translate(
             [-(TOWER_WIDTH / 2.0 + 0.12), -(TOWER_DEPTH / 2.0 + 0.12), -0.3]
         )

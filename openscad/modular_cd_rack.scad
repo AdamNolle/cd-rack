@@ -8,10 +8,10 @@
 //     hollow spring cutouts!) w/ twin solid micro friction ribs per sidewall
 //   - Monolithic 10 deg -> 6 deg plinth fits strictly inside 80 mm beam ([-11.4, +32.7])
 //   - Dedicated MK3S+ XY-shrinkage tolerances for ELEGOO PLA 1.75 mm Black:
-//       * Tower through-holes: 11.20 x 4.84 mm (prong_clearance_x=0.10, z=0.12)
-//       * Tower 52 mm dovetail: clearance 0.12 mm, upper wedge +0.04 mm, 6 hidden ribs
-//       * Base vertical plinth socket: dedicated 0.15 mm clearance + lead-in chamfer
-//       * Base closed-top-cap puzzle dovetails: 0.12 mm clearance + 0.6 mm bevels
+//       * Tower through-holes: 11.20 x 4.88 mm (prong_clearance_x=0.10, z=0.14)
+//       * Tower 52 mm dovetail: clearance 0.14 mm, upper wedge +0.04 mm, 6 hidden ribs
+//       * Base vertical plinth socket: dedicated 0.18 mm clearance + smooth mouth chamfer
+//       * Base closed-top-cap puzzle dovetails: 0.14 mm clearance, 16.5 mm pocket (3.5 mm cap)
 //   - Standalone 2-in-1 calibration coupon (shelf tenon + base dovetail pair)
 //   - 100% pure friction-fit (zero pins, clips, screws, or glue)
 //   - 100% squared-off everywhere besides the hollow circular base
@@ -42,23 +42,23 @@ hole_center_x = 42.5;        // +/- X center of dual shelf mortises (mm)
 hole_w = 11.0;               // Nominal tenon width (mm)
 hole_h = 4.6;                // Nominal tenon / shelf thickness (mm)
 prong_clearance_x = 0.10;    // Per-side X hole clearance -> 11.20 mm wide
-prong_clearance_z = 0.12;    // Per-side Z hole clearance -> 4.84 mm tall (MK3S+ XY shrinkage)
-dovetail_clearance = 0.12;   // Tower-to-tower female dovetail clearance; male tapers to +0.04 mm
-base_socket_clearance = 0.15;// Dedicated vertical plinth socket clearance (upright XY hole shrinkage)
+prong_clearance_z = 0.14;    // Per-side Z hole clearance -> 4.88 mm tall (MK3S+ XY shrinkage)
+dovetail_clearance = 0.14;   // Tower-to-tower female dovetail clearance; male tapers to +0.04 mm
+base_socket_clearance = 0.18;// Dedicated vertical plinth socket clearance (upright XY hole shrinkage)
 tenon_len = 52.0;            // Deep 52 mm sleek slit-free self-wedging dovetail tenon
 
 /* [Hidden Internal Longitudinal Friction Ribs on Tower Dovetail Cheeks] */
-// Completely concealed inside the mated mortise; recessed 6 mm from back face
-rib_w = 1.6;                 // Top-face rib width (mm)
-rib_z_ramp_bot = -42.0;      // Bottom lead-in ramp start (z_local)
-rib_z_full_bot = -38.0;      // Full-height rib start (z_local)
+// Completely concealed inside the mated mortise; recessed from back face
+rib_w = 1.2;                 // Top-face rib width (mm)
+rib_z_ramp_bot = -30.0;      // Bottom lead-in ramp start (z_local)
+rib_z_full_bot = -26.0;      // Full-height rib start (z_local)
 rib_z_full_top = -4.0;       // Full-height rib end (z_local)
 rib_z_ramp_top = 0.0;        // Top exit ramp end (z_local)
-rib_top_peak_y = 6.18;       // 0.06 mm interference against 6.12 mm female ceiling
+rib_top_peak_y = 6.12;       // Smooth preload against 6.14 mm CAD / bridged female ceiling
 rib_top_x_offsets = [10.5, 15.5]; // Two ribs per cheek top face (4 total)
-rib_inner_y0 = -8.0;         // Recessed 6 mm from back face (-14.0)
-rib_inner_y1 = 0.0;          // Inner vertical rib width = 8.0 mm (2 total)
-rib_inner_peak_x = 2.82;     // 0.06 mm interference against +/-2.88 mm central pillar
+rib_inner_y0 = -7.0;         // Recessed 7 mm from back face (-14.0)
+rib_inner_y1 = -3.0;         // Inner vertical rib width = 4.0 mm (2 total)
+rib_inner_peak_x = 2.84;     // 0.02 mm CAD vs +/-2.86 mm pillar (+XY shrinkage preload)
 
 /* [Alternating Solid Flat-Top Squared-Off U-Shelf Geometry] */
 u_support_width = 98.0;      // Floor span X in [-49, +49] (mm)
@@ -70,9 +70,9 @@ lip_thickness = 3.0;         // One-sided retaining lip wall thickness (mm)
 
 /* [35 mm 100% Solid Friction-Fit Tenon Geometry (7 mm Rear Extension + Stopper)] */
 prong_total_len = 35.0;      // Extends 7.0 mm past 28.0 mm tower back face (matches 7 mm front lip)
-prong_core_half_w = 5.48;    // 10.96 mm solid core (0.12 mm/side smooth slip in 11.20 mm hole)
-prong_rib_peak_hw = 5.66;    // 11.32 mm across twin internal micro ribs (0.06 mm/side interference)
-prong_stop_peak_hw = 5.68;   // 11.36 mm solid rear stopper bead (0.08 mm/side tactile seat)
+prong_core_half_w = 5.45;    // 10.90 mm solid core (smooth slip in 11.20 mm hole)
+prong_rib_peak_hw = 5.60;    // 11.20 mm across twin internal micro ribs (hand-press fit w/ MK3S+ shrinkage)
+prong_stop_peak_hw = 5.63;   // 11.26 mm solid rear stopper bead (tactile detent behind back face)
 prong_tip_half_w = 4.90;     // Chamfered entry tip width +/-4.90 mm at Y = -35.0
 
 /* [Anti-Tipping Segmented 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs] */
@@ -85,11 +85,11 @@ hub_half_len = 104.0;        // Hub X span in [-104, +104] mm
 puzzle_len = 14.0;           // Beefier trapezoidal puzzle-dovetail key length (mm)
 puzzle_neck = 14.0;          // Puzzle-dovetail neck width (mm)
 puzzle_head = 20.0;          // Puzzle-dovetail head width (mm)
-puzzle_clearance = 0.12;     // Clean hand-press MK3S+ XY clearance (mm)
-key_height = 16.0;           // Male key height (leaves 3.8 mm solid roof on top of base!)
+puzzle_clearance = 0.14;     // Clean hand-press MK3S+ XY clearance (mm)
+key_height = 16.0;           // Male key height (leaves 3.5 mm solid roof on top of base!)
 key_bevel_h = 0.6;           // Lead-in bevel height at top of male & bottom of female
 key_bevel_inset = 0.5;       // Male top lead-in inset (mm)
-pocket_height = 16.2;        // Closed-top-cap female pocket depth from Z=0
+pocket_height = 16.5;        // Closed-top-cap female pocket depth from Z=0 (0.50 mm bridge clearance)
 seat_y = 8.0;                // Counterbalanced socket Y in base frame (plinth in [-11.4, +32.7])
 seat_z = 60.0;               // Tower socket origin Z (6.0 mm solid floor under 52.6 mm socket)
 
@@ -98,7 +98,7 @@ seat_z = 60.0;               // Tower socket origin Z (6.0 mm solid floor under 
 // ============================================================================
 seg_len = holes_per_segment * hole_pitch;        // 187.0 mm
 hole_w_cut = hole_w + 2 * prong_clearance_x;     // 11.20 mm
-hole_h_cut = hole_h + 2 * prong_clearance_z;     // 4.84 mm
+hole_h_cut = hole_h + 2 * prong_clearance_z;     // 4.88 mm
 arm_inner_x = u_support_width / 2 - u_arm_width; // 35.0 mm (70.0 mm central gap)
 r_out = base_od / 2;                             // 200.0 mm
 r_in = base_id / 2;                              // 170.0 mm
@@ -348,9 +348,16 @@ module female_dovetail_mortise_cut(depth = tenon_len + 0.6) {
     translate([0, 0, z_start])
         linear_extrude(height = depth + 0.2)
             twin_dovetail_2d(dovetail_clearance);
-    translate([0, 0, seg_len - 0.8])
-        linear_extrude(height = 0.85)
-            twin_dovetail_2d(dovetail_clearance + 0.4);
+    for (sx = [-1, 1]) {
+        hull() {
+            translate([0, 0, seg_len - 0.6])
+                linear_extrude(height = 0.01)
+                    dovetail_cheek_2d(sx, dovetail_clearance);
+            translate([0, 0, seg_len + 0.05])
+                linear_extrude(height = 0.01)
+                    dovetail_cheek_2d(sx, dovetail_clearance + 0.45);
+        }
+    }
 }
 
 module tower_segment_local(is_top = false) {
@@ -395,41 +402,41 @@ module tower_print_oriented(is_top = false) {
 // 100% SOLID 35.0 mm Friction-Fit Tenons (7 mm Rear Extension + Tactile Stopper)
 // ============================================================================
 module single_friction_prong_2d() {
-    hc = prong_core_half_w;   // 5.48 mm (10.96 mm solid core)
-    hr = prong_rib_peak_hw;   // 5.66 mm (11.32 mm twin internal micro friction ribs)
-    hs = prong_stop_peak_hw;  // 5.68 mm (11.36 mm solid rear stopper bead behind back face)
+    hc = prong_core_half_w;   // 5.45 mm (10.90 mm solid core)
+    hr = prong_rib_peak_hw;   // 5.60 mm (11.20 mm twin internal micro friction ribs)
+    hs = prong_stop_peak_hw;  // 5.63 mm (11.26 mm solid rear stopper bead behind back face)
     ht = prong_tip_half_w;    // 4.90 mm chamfered entry tip
 
     polygon([
         [-ht, -prong_total_len],
         [ht,  -prong_total_len],
         [hc,  -33.2],
-        [hc,  -30.6],
-        [hs,  -29.8],
+        [hc,  -30.4],
+        [hs,  -29.6],
         [hs,  -28.6],
         [hc,  -28.0],
-        [hc,  -21.0],
-        [hr,  -19.2],
-        [hr,  -17.0],
-        [hc,  -15.2],
-        [hc,  -10.5],
-        [hr,   -8.7],
-        [hr,   -6.5],
-        [hc,   -4.7],
+        [hc,  -20.2],
+        [hr,  -18.8],
+        [hr,  -17.6],
+        [hc,  -16.2],
+        [hc,   -9.6],
+        [hr,   -8.2],
+        [hr,   -7.0],
+        [hc,   -5.6],
         [hc,    0.5],
         [-hc,   0.5],
-        [-hc,  -4.7],
-        [-hr,  -6.5],
-        [-hr,  -8.7],
-        [-hc, -10.5],
-        [-hc, -15.2],
-        [-hr, -17.0],
-        [-hr, -19.2],
-        [-hc, -21.0],
+        [-hc,  -5.6],
+        [-hr,  -7.0],
+        [-hr,  -8.2],
+        [-hc,  -9.6],
+        [-hc, -16.2],
+        [-hr, -17.6],
+        [-hr, -18.8],
+        [-hc, -20.2],
         [-hc, -28.0],
         [-hs, -28.6],
-        [-hs, -29.8],
-        [-hc, -30.6],
+        [-hs, -29.6],
+        [-hc, -30.4],
         [-hc, -33.2]
     ]);
 }
@@ -499,15 +506,22 @@ module base_center_hub_part() {
             }
         }
 
-        // Subtract 6-deg tilted 52.6 mm deep sleek twin dovetail socket (0.15 mm MK3S+ clearance)
+        // Subtract 6-deg tilted 52.6 mm deep sleek twin dovetail socket (0.18 mm MK3S+ clearance)
         translate([0, seat_y, seat_z])
             rotate([tilt_angle_deg, 0, 0]) {
                 translate([0, 0, -(tenon_len + 0.6)])
                     linear_extrude(height = tenon_len + 1.2)
                         twin_dovetail_2d(base_socket_clearance);
-                translate([0, 0, -0.8])
-                    linear_extrude(height = 1.0)
-                        twin_dovetail_2d(base_socket_clearance + 0.45);
+                for (sx = [-1, 1]) {
+                    hull() {
+                        translate([0, 0, -0.7])
+                            linear_extrude(height = 0.01)
+                                dovetail_cheek_2d(sx, base_socket_clearance);
+                        translate([0, 0, 0.2])
+                            linear_extrude(height = 0.01)
+                                dovetail_cheek_2d(sx, base_socket_clearance + 0.45);
+                    }
+                }
                 // Crisp 0.3 mm recessed shoulder seat
                 translate([-(tower_width / 2 + 0.12), -(tower_depth / 2 + 0.12), -0.3])
                     cube([tower_width + 0.24, tower_depth + 0.24, 0.5]);
@@ -559,7 +573,7 @@ module base_side_junction_canonical() {
             rotate([0, 0, 90.0])
             puzzle_key_3d(puzzle_clearance);
 
-        // Closed-top-cap FEMALE puzzle pocket at X = +104.0 (Z in [-0.1, 16.2], solid 3.8 mm top roof!)
+        // Closed-top-cap FEMALE puzzle pocket at X = +104.0 (Z in [-0.1, 16.5], solid 3.5 mm top roof!)
         translate([hub_half_len, 0, 0])
             puzzle_key_3d(puzzle_clearance);
     }

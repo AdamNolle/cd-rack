@@ -10,10 +10,10 @@
     "density_g_cm3": 1.26,
     "nozzle_temp_c": [
       215,
-      210
+      208
     ],
     "bed_temp_c": [
-      60,
+      65,
       60
     ]
   },
@@ -28,6 +28,7 @@
     "layer_height_mm": 0.2,
     "perimeters": "3 (4 on base_center_hub)",
     "infill": "20% cubic",
+    "anti_warp_brim": "3.5-5.0 mm outer_only (0.15 mm gap) on base & tower plates",
     "external_perimeters_first": true,
     "elefant_foot_compensation_mm": 0.2,
     "seam_position": "rear",
@@ -43,7 +44,7 @@
         28.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 47.55,
+      "volume_cm3": 47.43,
       "facets": 320,
       "parts_shells": 4,
       "manifold": true,
@@ -51,13 +52,13 @@
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 3,
-      "filament_mm": 9671.3,
-      "filament_cm3": 23.26,
+      "filament_mm": 9660.2,
+      "filament_cm3": 23.24,
       "pla_mass_g": 29.3,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "2h 33m 14s",
-      "estimated_minutes": 153.2,
+      "estimated_print_time": "2h 35m 14s",
+      "estimated_minutes": 155.2,
       "passed": true
     },
     "base_center_hub": {
@@ -69,21 +70,21 @@
         61.93
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 476.17,
-      "facets": 288,
+      "volume_cm3": 475.97,
+      "facets": 264,
       "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 4,
-      "filament_mm": 69089.1,
-      "filament_cm3": 166.18,
-      "pla_mass_g": 209.4,
+      "filament_mm": 69259.2,
+      "filament_cm3": 166.59,
+      "pla_mass_g": 209.9,
       "layers": 310,
       "support_toolpaths": 0,
-      "estimated_print_time": "12h 43m 8s",
-      "estimated_minutes": 763.1,
+      "estimated_print_time": "13h 2m 58s",
+      "estimated_minutes": 783.0,
       "passed": true
     },
     "base_side_junction": {
@@ -95,7 +96,7 @@
         20.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 216.29,
+      "volume_cm3": 216.11,
       "facets": 548,
       "parts_shells": 1,
       "manifold": true,
@@ -103,13 +104,13 @@
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 3,
-      "filament_mm": 30333.3,
-      "filament_cm3": 72.96,
-      "pla_mass_g": 91.9,
+      "filament_mm": 30556.2,
+      "filament_cm3": 73.5,
+      "pla_mass_g": 92.6,
       "layers": 100,
       "support_toolpaths": 0,
-      "estimated_print_time": "5h 13m 1s",
-      "estimated_minutes": 313.0,
+      "estimated_print_time": "5h 28m 58s",
+      "estimated_minutes": 329.0,
       "passed": true
     },
     "tower_segment": {
@@ -121,21 +122,21 @@
         28.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 374.85,
-      "facets": 1144,
+      "volume_cm3": 374.33,
+      "facets": 1118,
       "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 3,
-      "filament_mm": 65416.5,
-      "filament_cm3": 157.35,
-      "pla_mass_g": 198.2,
+      "filament_mm": 65586.9,
+      "filament_cm3": 157.75,
+      "pla_mass_g": 198.8,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "18h 29m 17s",
-      "estimated_minutes": 1109.3,
+      "estimated_print_time": "18h 46m 50s",
+      "estimated_minutes": 1126.8,
       "passed": true
     },
     "tower_top": {
@@ -147,7 +148,7 @@
         28.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 363.88,
+      "volume_cm3": 363.46,
       "facets": 1066,
       "parts_shells": 1,
       "manifold": true,
@@ -155,13 +156,13 @@
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 3,
-      "filament_mm": 63466.7,
-      "filament_cm3": 152.66,
-      "pla_mass_g": 192.3,
+      "filament_mm": 63580.1,
+      "filament_cm3": 152.93,
+      "pla_mass_g": 192.7,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "18h 15m 18s",
-      "estimated_minutes": 1095.3,
+      "estimated_print_time": "18h 29m 27s",
+      "estimated_minutes": 1109.5,
       "passed": true
     },
     "u_shelf_left_lip": {
@@ -173,7 +174,7 @@
         11.6
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 26.71,
+      "volume_cm3": 26.68,
       "facets": 294,
       "parts_shells": 1,
       "manifold": true,
@@ -181,13 +182,13 @@
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 3,
-      "filament_mm": 7286.6,
-      "filament_cm3": 17.53,
-      "pla_mass_g": 22.1,
+      "filament_mm": 7273.6,
+      "filament_cm3": 17.5,
+      "pla_mass_g": 22.0,
       "layers": 58,
       "support_toolpaths": 0,
-      "estimated_print_time": "1h 38m 2s",
-      "estimated_minutes": 98.0,
+      "estimated_print_time": "1h 41m 24s",
+      "estimated_minutes": 101.4,
       "passed": true
     },
     "u_shelf_right_lip": {
@@ -199,7 +200,7 @@
         11.6
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 26.71,
+      "volume_cm3": 26.68,
       "facets": 294,
       "parts_shells": 1,
       "manifold": true,
@@ -207,13 +208,13 @@
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 3,
-      "filament_mm": 7281.3,
-      "filament_cm3": 17.51,
-      "pla_mass_g": 22.1,
+      "filament_mm": 7269.5,
+      "filament_cm3": 17.49,
+      "pla_mass_g": 22.0,
       "layers": 58,
       "support_toolpaths": 0,
-      "estimated_print_time": "1h 38m 5s",
-      "estimated_minutes": 98.1,
+      "estimated_print_time": "1h 41m 26s",
+      "estimated_minutes": 101.4,
       "passed": true
     },
     "base_hollow_arc": {
@@ -225,7 +226,7 @@
         20.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 116.07,
+      "volume_cm3": 115.98,
       "facets": 500,
       "parts_shells": 1,
       "manifold": true,
@@ -233,13 +234,13 @@
       "flat_on_bed": true,
       "no_supports_needed": true,
       "perimeters": 3,
-      "filament_mm": 17583.4,
-      "filament_cm3": 42.29,
-      "pla_mass_g": 53.3,
+      "filament_mm": 17763.7,
+      "filament_cm3": 42.73,
+      "pla_mass_g": 53.8,
       "layers": 100,
       "support_toolpaths": 0,
-      "estimated_print_time": "3h 18m 9s",
-      "estimated_minutes": 198.2,
+      "estimated_print_time": "3h 28m 37s",
+      "estimated_minutes": 208.6,
       "passed": true
     }
   },
@@ -250,23 +251,24 @@
       "qty_for_6seg_build": 1,
       "optional_or_extra": true,
       "perimeters": 3,
+      "brim_width_mm": 0.0,
       "plate_size_mm": null,
       "file_size_mb": 1.74,
-      "filament_mm": 9671.3,
-      "filament_cm3": 23.26,
+      "filament_mm": 9660.2,
+      "filament_cm3": 23.24,
       "pla_mass_g": 29.3,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "2h 33m 14s",
-      "estimated_minutes": 153.2,
+      "estimated_print_time": "2h 35m 14s",
+      "estimated_minutes": 155.2,
       "extrusion_bounds_mm": {
         "x": [
-          55.81,
-          194.19
+          55.78,
+          194.22
         ],
         "y": [
-          73.31,
-          136.69
+          73.28,
+          136.72
         ],
         "max_z": 28.0
       },
@@ -281,23 +283,24 @@
       "qty_for_6seg_build": 1,
       "optional_or_extra": false,
       "perimeters": 4,
+      "brim_width_mm": 4.0,
       "plate_size_mm": null,
-      "file_size_mb": 5.72,
-      "filament_mm": 69089.1,
-      "filament_cm3": 166.18,
-      "pla_mass_g": 209.4,
+      "file_size_mb": 5.74,
+      "filament_mm": 69259.2,
+      "filament_cm3": 166.59,
+      "pla_mass_g": 209.9,
       "layers": 310,
       "support_toolpaths": 0,
-      "estimated_print_time": "12h 43m 8s",
-      "estimated_minutes": 763.1,
+      "estimated_print_time": "13h 2m 58s",
+      "estimated_minutes": 783.0,
       "extrusion_bounds_mm": {
         "x": [
-          3.81,
-          246.19
+          3.33,
+          246.66
         ],
         "y": [
-          61.81,
-          148.19
+          61.34,
+          148.66
         ],
         "max_z": 62.0
       },
@@ -312,23 +315,24 @@
       "qty_for_6seg_build": 2,
       "optional_or_extra": false,
       "perimeters": 3,
+      "brim_width_mm": 5.0,
       "plate_size_mm": null,
-      "file_size_mb": 2.51,
-      "filament_mm": 30333.3,
-      "filament_cm3": 72.96,
-      "pla_mass_g": 91.9,
+      "file_size_mb": 2.56,
+      "filament_mm": 30556.2,
+      "filament_cm3": 73.5,
+      "pla_mass_g": 92.6,
       "layers": 100,
       "support_toolpaths": 0,
-      "estimated_print_time": "5h 13m 1s",
-      "estimated_minutes": 313.0,
+      "estimated_print_time": "5h 28m 58s",
+      "estimated_minutes": 329.0,
       "extrusion_bounds_mm": {
         "x": [
-          16.83,
-          232.77
+          15.48,
+          234.06
         ],
         "y": [
-          53.81,
-          156.19
+          52.46,
+          157.54
         ],
         "max_z": 20.0
       },
@@ -343,27 +347,28 @@
       "qty_for_6seg_build": 2,
       "optional_or_extra": false,
       "perimeters": 3,
+      "brim_width_mm": 5.0,
       "plate_size_mm": [
         209.62,
         122.89,
         20.0
       ],
-      "file_size_mb": 4.09,
-      "filament_mm": 35108.9,
-      "filament_cm3": 84.45,
-      "pla_mass_g": 106.4,
+      "file_size_mb": 4.16,
+      "filament_mm": 35480.8,
+      "filament_cm3": 85.34,
+      "pla_mass_g": 107.5,
       "layers": 100,
       "support_toolpaths": 0,
-      "estimated_print_time": "6h 34m 58s",
-      "estimated_minutes": 395.0,
+      "estimated_print_time": "6h 56m 5s",
+      "estimated_minutes": 416.1,
       "extrusion_bounds_mm": {
         "x": [
-          17.0,
-          233.0
+          15.71,
+          234.3
         ],
         "y": [
-          40.38,
-          169.65
+          39.09,
+          171.0
         ],
         "max_z": 20.0
       },
@@ -378,23 +383,24 @@
       "qty_for_6seg_build": 5,
       "optional_or_extra": false,
       "perimeters": 3,
+      "brim_width_mm": 3.5,
       "plate_size_mm": null,
-      "file_size_mb": 12.65,
-      "filament_mm": 65416.5,
-      "filament_cm3": 157.35,
-      "pla_mass_g": 198.2,
+      "file_size_mb": 12.48,
+      "filament_mm": 65586.9,
+      "filament_cm3": 157.75,
+      "pla_mass_g": 198.8,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "18h 29m 17s",
-      "estimated_minutes": 1109.3,
+      "estimated_print_time": "18h 46m 50s",
+      "estimated_minutes": 1126.8,
       "extrusion_bounds_mm": {
         "x": [
           5.72,
-          247.69
+          247.73
         ],
         "y": [
-          49.81,
-          160.19
+          49.77,
+          160.23
         ],
         "max_z": 28.0
       },
@@ -409,23 +415,24 @@
       "qty_for_6seg_build": 1,
       "optional_or_extra": false,
       "perimeters": 3,
+      "brim_width_mm": 3.5,
       "plate_size_mm": null,
-      "file_size_mb": 12.54,
-      "filament_mm": 63466.7,
-      "filament_cm3": 152.66,
-      "pla_mass_g": 192.3,
+      "file_size_mb": 12.45,
+      "filament_mm": 63580.1,
+      "filament_cm3": 152.93,
+      "pla_mass_g": 192.7,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "18h 15m 18s",
-      "estimated_minutes": 1095.3,
+      "estimated_print_time": "18h 29m 27s",
+      "estimated_minutes": 1109.5,
       "extrusion_bounds_mm": {
         "x": [
           5.72,
-          247.69
+          247.73
         ],
         "y": [
-          49.81,
-          160.19
+          49.77,
+          160.23
         ],
         "max_z": 28.0
       },
@@ -440,23 +447,24 @@
       "qty_for_6seg_build": 0,
       "optional_or_extra": true,
       "perimeters": 3,
+      "brim_width_mm": 0.0,
       "plate_size_mm": null,
-      "file_size_mb": 0.85,
-      "filament_mm": 7286.6,
-      "filament_cm3": 17.53,
-      "pla_mass_g": 22.1,
+      "file_size_mb": 0.84,
+      "filament_mm": 7273.6,
+      "filament_cm3": 17.5,
+      "pla_mass_g": 22.0,
       "layers": 58,
       "support_toolpaths": 0,
-      "estimated_print_time": "1h 38m 2s",
-      "estimated_minutes": 98.0,
+      "estimated_print_time": "1h 41m 24s",
+      "estimated_minutes": 101.4,
       "extrusion_bounds_mm": {
         "x": [
-          71.31,
-          178.69
+          71.28,
+          178.72
         ],
         "y": [
-          27.31,
-          182.69
+          27.28,
+          182.72
         ],
         "max_z": 11.6
       },
@@ -471,23 +479,24 @@
       "qty_for_6seg_build": 0,
       "optional_or_extra": true,
       "perimeters": 3,
+      "brim_width_mm": 0.0,
       "plate_size_mm": null,
-      "file_size_mb": 0.86,
-      "filament_mm": 7281.3,
-      "filament_cm3": 17.51,
-      "pla_mass_g": 22.1,
+      "file_size_mb": 0.85,
+      "filament_mm": 7269.5,
+      "filament_cm3": 17.49,
+      "pla_mass_g": 22.0,
       "layers": 58,
       "support_toolpaths": 0,
-      "estimated_print_time": "1h 38m 5s",
-      "estimated_minutes": 98.1,
+      "estimated_print_time": "1h 41m 26s",
+      "estimated_minutes": 101.4,
       "extrusion_bounds_mm": {
         "x": [
-          71.31,
-          178.69
+          71.28,
+          178.72
         ],
         "y": [
-          27.31,
-          182.69
+          27.28,
+          182.72
         ],
         "max_z": 11.6
       },
@@ -502,27 +511,28 @@
       "qty_for_6seg_build": 27,
       "optional_or_extra": false,
       "perimeters": 3,
+      "brim_width_mm": 0.0,
       "plate_size_mm": [
         210.0,
         149.0,
         11.6
       ],
-      "file_size_mb": 1.7,
-      "filament_mm": 14541.9,
-      "filament_cm3": 34.98,
-      "pla_mass_g": 44.1,
+      "file_size_mb": 1.68,
+      "filament_mm": 14516.5,
+      "filament_cm3": 34.92,
+      "pla_mass_g": 44.0,
       "layers": 58,
       "support_toolpaths": 0,
-      "estimated_print_time": "3h 16m 55s",
-      "estimated_minutes": 196.9,
+      "estimated_print_time": "3h 23m 39s",
+      "estimated_minutes": 203.7,
       "extrusion_bounds_mm": {
         "x": [
-          16.81,
-          233.19
+          16.78,
+          233.22
         ],
         "y": [
-          27.31,
-          182.69
+          27.28,
+          182.72
         ],
         "max_z": 11.6
       },
@@ -549,9 +559,9 @@
         "u_shelf_right_lip": 22,
         "u_shelf_left_lip": 23
       },
-      "total_pla_g": 2586.0,
+      "total_pla_g": 2588.0,
       "total_spools_1kg": 2.59,
-      "total_print_hours": 202.1
+      "total_print_hours": 207.6
     },
     "3_86_ft_6seg_hero": {
       "segments": 6,
@@ -568,9 +578,9 @@
         "u_shelf_right_lip": 27,
         "u_shelf_left_lip": 27
       },
-      "total_pla_g": 2983.0,
+      "total_pla_g": 2985.0,
       "total_spools_1kg": 2.98,
-      "total_print_hours": 235.3
+      "total_print_hours": 241.6
     },
     "4_47_ft_7seg_tall": {
       "segments": 7,
@@ -587,11 +597,11 @@
         "u_shelf_right_lip": 31,
         "u_shelf_left_lip": 32
       },
-      "total_pla_g": 3380.0,
+      "total_pla_g": 3382.0,
       "total_spools_1kg": 3.38,
-      "total_print_hours": 268.5
+      "total_print_hours": 275.6
     }
   },
-  "filament_savings_vs_v1_6seg_pct": 28.0,
-  "gcode_total_size_mb": 42.66
+  "filament_savings_vs_v1_6seg_pct": 27.9,
+  "gcode_total_size_mb": 42.5
 }
