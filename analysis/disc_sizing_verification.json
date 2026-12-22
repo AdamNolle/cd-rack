@@ -1,9 +1,9 @@
 {
-  "version": "v3",
-  "total_height_mm": 1165.4,
+  "version": "v4.0",
+  "total_height_mm": 1177.3,
   "base_hub_to_side_engagement_mm": [
-    21.26,
-    21.26
+    14.0,
+    14.0
   ],
   "base_continuous_to_outer_rim": true,
   "base_overlaps": [],

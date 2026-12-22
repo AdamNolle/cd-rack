@@ -27,16 +27,16 @@ ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 BLENDER_DIR.mkdir(parents=True, exist_ok=True)
 
 # Parametric constants matching v3 modular_cd_rack.scad
-TILT_DEG = 10.0
+TILT_DEG = 6.0
 HOLE_PITCH = 17.0
 HOLES_PER_SEG = 11
 SEG_LEN = HOLES_PER_SEG * HOLE_PITCH  # 187.0 mm
 TOWER_DEPTH = 28.0
 TENON_LEN = 52.0
 TOWER_WIDTH = 104.0
-SEAT_Y = 12.0
-SEAT_Z = 58.0
-HOLE_H_CUT = 4.80
+SEAT_Y = 8.0
+SEAT_Z = 60.0
+HOLE_H_CUT = 4.84
 SHELF_THICKNESS = 4.6
 SHELF_LIP_X = 49.0
 N_SEGMENTS = 6  # 3.82 ft (1,165.4 mm)
@@ -199,17 +199,22 @@ def main():
     mat_fatbox = make_material("QuadFatbox", (0.20, 0.20, 0.24), roughness=0.22)
     mat_deluxe_box = make_material("DeluxeBoxSet", (0.48, 0.18, 0.34), roughness=0.68)
 
-    # 1. Assemble 5-Piece 320 mm Hollow Circular Base (Monolithic Plinth + Continuous Bridge)
+    # 1. Assemble 7-Piece 400 mm OD Anti-Tipping Hollow Circular Base (3 unique STLs)
     base_hub = import_stl(STL_DIR / "base_center_hub.stl", "Base_Center_Hub", mat_base)
+    m_sr = Euler((0, 0, math.radians(-90.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, 152.0, 0.0))
     side_r = import_stl(STL_DIR / "base_side_junction.stl", "Base_Side_Right", mat_base_accent)
-    side_r.matrix_world = Euler((0, 0, math.radians(-90.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, -128.0, 0.0))
+    side_r.matrix_world = m_sr
     side_l = duplicate_obj(side_r, "Base_Side_Left", mat_base_accent)
-    side_l.matrix_world = Euler((0, 0, math.radians(180.0)), "XYZ").to_matrix().to_4x4() @ side_r.matrix_world
-    arc_f = import_stl(STL_DIR / "base_hollow_arc.stl", "Base_Arc_Front", mat_base)
-    arc_f.matrix_world = Matrix.Translation((0.0, 124.5, 0.0))
-    arc_r = duplicate_obj(arc_f, "Base_Arc_Rear", mat_base)
-    arc_r.matrix_world = Euler((0, 0, math.radians(180.0)), "XYZ").to_matrix().to_4x4() @ arc_f.matrix_world
-    base_objs = [base_hub, side_r, side_l, arc_f, arc_r]
+    side_l.matrix_world = Euler((0, 0, math.radians(180.0)), "XYZ").to_matrix().to_4x4() @ m_sr
+    m_arc0 = Euler((0, 0, math.radians(-30.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, 173.5, 0.0))
+    arc_0 = import_stl(STL_DIR / "base_hollow_arc.stl", "Base_Arc_0", mat_base)
+    arc_0.matrix_world = m_arc0
+    base_arcs = [arc_0]
+    for i, ang in enumerate((60.0, 180.0, 240.0), start=1):
+        a = duplicate_obj(arc_0, f"Base_Arc_{i}", mat_base)
+        a.matrix_world = Euler((0, 0, math.radians(ang)), "XYZ").to_matrix().to_4x4() @ m_arc0
+        base_arcs.append(a)
+    base_objs = [base_hub, side_r, side_l] + base_arcs
 
     # 2. Assemble 6-Segment (3.82 ft = 1,165.4 mm) Tower
     proto_seg = import_stl(STL_DIR / "tower_segment.stl", "Tower_Seg_0", mat_tower_a)
@@ -320,7 +325,7 @@ def main():
     sl_bb = world_bbox(side_l)
     key_engage_r = round(hub_bb[1] - sr_bb[0], 2)
     key_engage_l = round(sl_bb[1] - hub_bb[0], 2)
-    continuous_to_rim = (abs(sr_bb[1] - 160.0) < 0.2) and (abs(sl_bb[0] + 160.0) < 0.2) and key_engage_r >= 11.5 and key_engage_l >= 11.5
+    continuous_to_rim = (abs(sr_bb[1] - 200.0) < 0.3) and (abs(sl_bb[0] + 200.0) < 0.3) and key_engage_r >= 13.5 and key_engage_l >= 13.5
 
     base_overlaps = []
     for i in range(len(base_objs)):
@@ -357,7 +362,7 @@ def main():
             }
 
     audit = {
-        "version": "v3",
+        "version": "v4.0",
         "total_height_mm": round(SEAT_Z + (N_SEGMENTS * SEG_LEN) * math.cos(math.radians(TILT_DEG)) + 14.0 * math.sin(math.radians(TILT_DEG)), 1),
         "base_hub_to_side_engagement_mm": [key_engage_l, key_engage_r],
         "base_continuous_to_outer_rim": continuous_to_rim,
@@ -369,7 +374,7 @@ def main():
         "format_sizing": fmt_sum,
     }
     (ANALYSIS_DIR / "disc_sizing_verification.json").write_text(json.dumps(audit, indent=2))
-    print("V3 AUDIT:", json.dumps({
+    print("V4.0 AUDIT:", json.dumps({
         "height_mm": audit["total_height_mm"],
         "key_engage_mm": audit["base_hub_to_side_engagement_mm"],
         "continuous_to_rim": audit["base_continuous_to_outer_rim"],
@@ -408,12 +413,12 @@ def main():
     scene.render.filepath = str(RENDERS_DIR / "render_03_base_and_rear_joints.png")
     bpy.ops.render.render(write_still=True)
 
-    # Render 4: 4-Plate Prusa MK3S+ Print Layout of All 8 Unique v3 STLs
+    # Render 4: 5-Plate Prusa MK3S+ Print Layout (Calibration Coupon STRICTLY standalone!)
     for o in list(bpy.data.objects):
         if o not in (floor, cam) and o.type == "MESH":
             o.hide_render = True
     mat_bed = make_material("PrusaBedSlate", (0.08, 0.09, 0.11), roughness=0.55)
-    for bx, by in [(-290, 0), (0, 0), (290, 0), (-290, 240)]:
+    for bx, by in [(-290, 0), (0, 0), (290, 0), (-290, 240), (0, 240)]:
         create_box("BedPlate", (250.0, 210.0, 1.5), Matrix.Translation((bx, by, -0.8)), mat_bed)
 
     p_seg = import_stl(STL_DIR / "tower_segment.stl", "P_Seg", mat_tower_a)
@@ -421,24 +426,23 @@ def main():
     p_top = import_stl(STL_DIR / "tower_top.stl", "P_Top", mat_tower_b)
     p_top.matrix_world = Matrix.Translation((0.0 - 119.5, -96.0, 0.0))
     p_arc = import_stl(STL_DIR / "base_hollow_arc.stl", "P_Arc", mat_base_accent)
-    p_arc.matrix_world = Matrix.Translation((0.0, 56.0, 0.0))
+    p_arc.matrix_world = Matrix.Translation((0.0, 62.0, 0.0))
     p_hub = import_stl(STL_DIR / "base_center_hub.stl", "P_Hub", mat_base)
-    p_hub.matrix_world = Matrix.Translation((290.0, -68.0, 0.0))
+    p_hub.matrix_world = Matrix.Translation((290.0, -56.0, 0.0))
     p_side = import_stl(STL_DIR / "base_side_junction.stl", "P_Side", mat_base_accent)
-    p_side.matrix_world = Matrix.Translation((290.0, 48.0 - 256.0, 0.0))
+    p_side.matrix_world = Matrix.Translation((290.0, 48.0, 0.0))
 
-    # Plate 4 (center -290, 240; bed X[-415,-165], Y[135,345]): rotate U-shelves 90 deg for clean zero-overlap layout!
+    # Plate 4 (center -290, 240): Paired L/R U-shelves side-by-side (zero overlap!)
     p_sr = import_stl(STL_DIR / "u_shelf_right_lip.stl", "P_SR", mat_shelf_r)
-    # local X[-49,52], Y[-28,114] -> after Rz(90): X[-114,28], Y[-49,52]
-    p_sr.matrix_world = Matrix.Translation((-298.0, 187.0, 0.0)) @ Euler((0, 0, math.radians(90.0)), "XYZ").to_matrix().to_4x4()
+    p_sr.matrix_world = Matrix.Translation((-290.0 + 54.0, 200.5, 0.0))
     p_sl = import_stl(STL_DIR / "u_shelf_left_lip.stl", "P_SL", mat_shelf_l)
-    # local X[-52,49], Y[-28,114] -> after Rz(90): X[-114,28], Y[-52,49]
-    p_sl.matrix_world = Matrix.Translation((-298.0, 294.0, 0.0)) @ Euler((0, 0, math.radians(90.0)), "XYZ").to_matrix().to_4x4()
-    p_cp = import_stl(STL_DIR / "tolerance_tension_coupon.stl", "P_Coup", mat_tower_b)
-    # local X[0,60], Y[0,48] -> place cleanly right of both shelves at X[-248,-188], Y[216,264]
-    p_cp.matrix_world = Matrix.Translation((-248.0, 216.0, 0.0))
+    p_sl.matrix_world = Matrix.Translation((-290.0 - 54.0, 200.5, 0.0))
 
-    aim_camera(cam, (0.0, -460.0, 920.0), (0.0, 105.0, 0.0), lens=32.0)
+    # Plate 5 (center 0, 240): Standalone 2-in-1 calibration coupon (NEVER combined!)
+    p_cp = import_stl(STL_DIR / "tolerance_tension_coupon.stl", "P_Coup", mat_tower_b)
+    p_cp.matrix_world = Matrix.Translation((-66.0, 215.0, 0.0))
+
+    aim_camera(cam, (0.0, -490.0, 960.0), (0.0, 110.0, 0.0), lens=31.0)
     scene.render.filepath = str(RENDERS_DIR / "render_04_prusa_print_layout.png")
     bpy.ops.render.render(write_still=True)
 

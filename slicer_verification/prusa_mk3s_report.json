@@ -1,6 +1,23 @@
 {
-  "version": "v3",
-  "printer": "Prusa i3 MK3S+",
+  "version": "v4.0",
+  "printer": "Original Prusa i3 MK3S & MK3S+",
+  "filament": {
+    "name": "ELEGOO PLA 1.75mm Black 1KG",
+    "asin": "B0BM739JRF",
+    "url": "https://www.amazon.com/dp/B0BM739JRF",
+    "diameter_mm": 1.75,
+    "tolerance_mm": 0.02,
+    "density_g_cm3": 1.26,
+    "nozzle_temp_c": [
+      215,
+      210
+    ],
+    "bed_temp_c": [
+      60,
+      60
+    ]
+  },
+  "profile_file": "profiles/mk3s_elegoo_pla_black.ini",
   "bed_mm": [
     250.0,
     210.0,
@@ -9,271 +26,572 @@
   "slice_profile": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "perimeters": 3,
-    "infill": "20% gyroid",
+    "perimeters": "3 (4 on base_center_hub)",
+    "infill": "20% cubic",
+    "external_perimeters_first": true,
+    "elefant_foot_compensation_mm": 0.2,
+    "seam_position": "rear",
     "supports": "none"
   },
   "parts": {
-    "base_center_hub": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/base_center_hub.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/base_center_hub_mk3s.gcode",
+    "tolerance_tension_coupon": {
+      "stl_file": "stl/tolerance_tension_coupon.stl",
+      "gcode_file": "gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode",
       "size_mm": [
-        220.0,
-        54.0,
-        60.64
+        132.0,
+        57.0,
+        28.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 294.23,
-      "facets": 246,
+      "volume_cm3": 47.55,
+      "facets": 320,
+      "parts_shells": 4,
+      "manifold": true,
+      "fits_mk3s_bed": true,
+      "flat_on_bed": true,
+      "no_supports_needed": true,
+      "perimeters": 3,
+      "filament_mm": 9671.3,
+      "filament_cm3": 23.26,
+      "pla_mass_g": 29.3,
+      "layers": 140,
+      "support_toolpaths": 0,
+      "estimated_print_time": "2h 33m 14s",
+      "estimated_minutes": 153.2,
+      "passed": true
+    },
+    "base_center_hub": {
+      "stl_file": "stl/base_center_hub.stl",
+      "gcode_file": "gcode/01_base_center_hub_x1_MK3S_ELEGOO_PLA.gcode",
+      "size_mm": [
+        236.0,
+        80.0,
+        61.93
+      ],
+      "min_z_mm": 0.0,
+      "volume_cm3": 476.17,
+      "facets": 288,
       "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
-      "filament_mm": 41226.7,
-      "filament_cm3": 99.16,
-      "pla_mass_g": 123.0,
-      "layers": 303,
+      "perimeters": 4,
+      "filament_mm": 69089.1,
+      "filament_cm3": 166.18,
+      "pla_mass_g": 209.4,
+      "layers": 310,
       "support_toolpaths": 0,
-      "estimated_print_time": "9h 38m 24s",
-      "estimated_minutes": 578.4,
+      "estimated_print_time": "12h 43m 8s",
+      "estimated_minutes": 763.1,
       "passed": true
     },
     "base_side_junction": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/base_side_junction.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/base_side_junction_mk3s.gcode",
+      "stl_file": "stl/base_side_junction.stl",
+      "gcode_file": "gcode/02_base_side_junction_x1_print2_MK3S_ELEGOO_PLA.gcode",
       "size_mm": [
-        235.47,
-        71.26,
-        18.0
+        209.62,
+        96.0,
+        20.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 151.65,
-      "facets": 572,
+      "volume_cm3": 216.29,
+      "facets": 548,
       "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
-      "filament_mm": 20832.9,
-      "filament_cm3": 50.11,
-      "pla_mass_g": 62.1,
-      "layers": 90,
+      "perimeters": 3,
+      "filament_mm": 30333.3,
+      "filament_cm3": 72.96,
+      "pla_mass_g": 91.9,
+      "layers": 100,
       "support_toolpaths": 0,
-      "estimated_print_time": "5h 7m 18s",
-      "estimated_minutes": 307.3,
-      "passed": true
-    },
-    "base_hollow_arc": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/base_hollow_arc.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/base_hollow_arc_mk3s.gcode",
-      "size_mm": [
-        226.27,
-        66.66,
-        18.0
-      ],
-      "min_z_mm": 0.0,
-      "volume_cm3": 110.33,
-      "facets": 452,
-      "parts_shells": 1,
-      "manifold": true,
-      "fits_mk3s_bed": true,
-      "flat_on_bed": true,
-      "no_supports_needed": true,
-      "filament_mm": 16037.6,
-      "filament_cm3": 38.57,
-      "pla_mass_g": 47.8,
-      "layers": 90,
-      "support_toolpaths": 0,
-      "estimated_print_time": "3h 56m 13s",
-      "estimated_minutes": 236.2,
+      "estimated_print_time": "5h 13m 1s",
+      "estimated_minutes": 313.0,
       "passed": true
     },
     "tower_segment": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/tower_segment.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/tower_segment_mk3s.gcode",
+      "stl_file": "stl/tower_segment.stl",
+      "gcode_file": "gcode/04_tower_segment_x1_print5_MK3S_ELEGOO_PLA.gcode",
       "size_mm": [
         239.0,
         104.0,
         28.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 375.36,
+      "volume_cm3": 374.85,
       "facets": 1144,
       "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
-      "filament_mm": 63305.4,
-      "filament_cm3": 152.27,
-      "pla_mass_g": 188.8,
+      "perimeters": 3,
+      "filament_mm": 65416.5,
+      "filament_cm3": 157.35,
+      "pla_mass_g": 198.2,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "18h 54m 15s",
-      "estimated_minutes": 1134.2,
+      "estimated_print_time": "18h 29m 17s",
+      "estimated_minutes": 1109.3,
       "passed": true
     },
     "tower_top": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/tower_top.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/tower_top_mk3s.gcode",
+      "stl_file": "stl/tower_top.stl",
+      "gcode_file": "gcode/05_tower_top_x1_MK3S_ELEGOO_PLA.gcode",
       "size_mm": [
         239.0,
         104.0,
         28.0
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 364.28,
+      "volume_cm3": 363.88,
       "facets": 1066,
       "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
-      "filament_mm": 61981.6,
-      "filament_cm3": 149.08,
-      "pla_mass_g": 184.9,
+      "perimeters": 3,
+      "filament_mm": 63466.7,
+      "filament_cm3": 152.66,
+      "pla_mass_g": 192.3,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "18h 28m 47s",
-      "estimated_minutes": 1108.8,
-      "passed": true
-    },
-    "u_shelf_right_lip": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/u_shelf_right_lip.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/u_shelf_right_lip_mk3s.gcode",
-      "size_mm": [
-        101.0,
-        142.0,
-        11.6
-      ],
-      "min_z_mm": 0.0,
-      "volume_cm3": 24.51,
-      "facets": 190,
-      "parts_shells": 1,
-      "manifold": true,
-      "fits_mk3s_bed": true,
-      "flat_on_bed": true,
-      "no_supports_needed": true,
-      "filament_mm": 6044.8,
-      "filament_cm3": 14.54,
-      "pla_mass_g": 18.0,
-      "layers": 58,
-      "support_toolpaths": 0,
-      "estimated_print_time": "1h 38m 28s",
-      "estimated_minutes": 98.5,
+      "estimated_print_time": "18h 15m 18s",
+      "estimated_minutes": 1095.3,
       "passed": true
     },
     "u_shelf_left_lip": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/u_shelf_left_lip.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/u_shelf_left_lip_mk3s.gcode",
+      "stl_file": "stl/u_shelf_left_lip.stl",
+      "gcode_file": "gcode/06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode",
       "size_mm": [
         101.0,
-        142.0,
+        149.0,
         11.6
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 24.51,
-      "facets": 190,
+      "volume_cm3": 26.71,
+      "facets": 294,
       "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
-      "filament_mm": 6042.9,
-      "filament_cm3": 14.53,
-      "pla_mass_g": 18.0,
+      "perimeters": 3,
+      "filament_mm": 7286.6,
+      "filament_cm3": 17.53,
+      "pla_mass_g": 22.1,
       "layers": 58,
       "support_toolpaths": 0,
-      "estimated_print_time": "1h 38m 28s",
-      "estimated_minutes": 98.5,
+      "estimated_print_time": "1h 38m 2s",
+      "estimated_minutes": 98.0,
       "passed": true
     },
-    "tolerance_tension_coupon": {
-      "stl_file": "/Users/adamnolle/Desktop/Code/cd-rack/stl/tolerance_tension_coupon.stl",
-      "gcode_file": "/Users/adamnolle/Desktop/Code/cd-rack/slicer_verification/tolerance_tension_coupon_mk3s.gcode",
+    "u_shelf_right_lip": {
+      "stl_file": "stl/u_shelf_right_lip.stl",
+      "gcode_file": "gcode/07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode",
       "size_mm": [
-        60.0,
-        48.0,
-        28.0
+        101.0,
+        149.0,
+        11.6
       ],
       "min_z_mm": 0.0,
-      "volume_cm3": 22.14,
-      "facets": 128,
-      "parts_shells": 2,
+      "volume_cm3": 26.71,
+      "facets": 294,
+      "parts_shells": 1,
       "manifold": true,
       "fits_mk3s_bed": true,
       "flat_on_bed": true,
       "no_supports_needed": true,
-      "filament_mm": 4323.6,
-      "filament_cm3": 10.4,
-      "pla_mass_g": 12.9,
+      "perimeters": 3,
+      "filament_mm": 7281.3,
+      "filament_cm3": 17.51,
+      "pla_mass_g": 22.1,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 38m 5s",
+      "estimated_minutes": 98.1,
+      "passed": true
+    },
+    "base_hollow_arc": {
+      "stl_file": "stl/base_hollow_arc.stl",
+      "gcode_file": "gcode/03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode",
+      "size_mm": [
+        209.62,
+        55.45,
+        20.0
+      ],
+      "min_z_mm": 0.0,
+      "volume_cm3": 116.07,
+      "facets": 500,
+      "parts_shells": 1,
+      "manifold": true,
+      "fits_mk3s_bed": true,
+      "flat_on_bed": true,
+      "no_supports_needed": true,
+      "perimeters": 3,
+      "filament_mm": 17583.4,
+      "filament_cm3": 42.29,
+      "pla_mass_g": 53.3,
+      "layers": 100,
+      "support_toolpaths": 0,
+      "estimated_print_time": "3h 18m 9s",
+      "estimated_minutes": 198.2,
+      "passed": true
+    }
+  },
+  "gcode_plates": {
+    "00_calibration_tool_print_first": {
+      "file": "gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x standalone 2-in-1 calibration coupon (shelf hole/tenon + base dovetail)",
+      "qty_for_6seg_build": 1,
+      "optional_or_extra": true,
+      "perimeters": 3,
+      "plate_size_mm": null,
+      "file_size_mb": 1.74,
+      "filament_mm": 9671.3,
+      "filament_cm3": 23.26,
+      "pla_mass_g": 29.3,
       "layers": 140,
       "support_toolpaths": 0,
-      "estimated_print_time": "1h 14m 15s",
-      "estimated_minutes": 74.2,
-      "passed": true
+      "estimated_print_time": "2h 33m 14s",
+      "estimated_minutes": 153.2,
+      "extrusion_bounds_mm": {
+        "x": [
+          55.81,
+          194.19
+        ],
+        "y": [
+          73.31,
+          136.69
+        ],
+        "max_z": 28.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "01_base_center_hub_x1": {
+      "file": "gcode/01_base_center_hub_x1_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x base_center_hub (4 perimeters for plinth rigidity & ballast)",
+      "qty_for_6seg_build": 1,
+      "optional_or_extra": false,
+      "perimeters": 4,
+      "plate_size_mm": null,
+      "file_size_mb": 5.72,
+      "filament_mm": 69089.1,
+      "filament_cm3": 166.18,
+      "pla_mass_g": 209.4,
+      "layers": 310,
+      "support_toolpaths": 0,
+      "estimated_print_time": "12h 43m 8s",
+      "estimated_minutes": 763.1,
+      "extrusion_bounds_mm": {
+        "x": [
+          3.81,
+          246.19
+        ],
+        "y": [
+          61.81,
+          148.19
+        ],
+        "max_z": 62.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "02_base_side_junction_x1": {
+      "file": "gcode/02_base_side_junction_x1_print2_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x base_side_junction (print 2x)",
+      "qty_for_6seg_build": 2,
+      "optional_or_extra": false,
+      "perimeters": 3,
+      "plate_size_mm": null,
+      "file_size_mb": 2.51,
+      "filament_mm": 30333.3,
+      "filament_cm3": 72.96,
+      "pla_mass_g": 91.9,
+      "layers": 100,
+      "support_toolpaths": 0,
+      "estimated_print_time": "5h 13m 1s",
+      "estimated_minutes": 313.0,
+      "extrusion_bounds_mm": {
+        "x": [
+          16.83,
+          232.77
+        ],
+        "y": [
+          53.81,
+          156.19
+        ],
+        "max_z": 20.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "03_base_hollow_arc_x2": {
+      "file": "gcode/03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode",
+      "contents": "2x base_hollow_arc per plate (print 2 plates = 4 arcs)",
+      "qty_for_6seg_build": 2,
+      "optional_or_extra": false,
+      "perimeters": 3,
+      "plate_size_mm": [
+        209.62,
+        122.89,
+        20.0
+      ],
+      "file_size_mb": 4.09,
+      "filament_mm": 35108.9,
+      "filament_cm3": 84.45,
+      "pla_mass_g": 106.4,
+      "layers": 100,
+      "support_toolpaths": 0,
+      "estimated_print_time": "6h 34m 58s",
+      "estimated_minutes": 395.0,
+      "extrusion_bounds_mm": {
+        "x": [
+          17.0,
+          233.0
+        ],
+        "y": [
+          40.38,
+          169.65
+        ],
+        "max_z": 20.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "04_tower_segment_x1": {
+      "file": "gcode/04_tower_segment_x1_print5_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x tower_segment (print 5x for 6-seg build)",
+      "qty_for_6seg_build": 5,
+      "optional_or_extra": false,
+      "perimeters": 3,
+      "plate_size_mm": null,
+      "file_size_mb": 12.65,
+      "filament_mm": 65416.5,
+      "filament_cm3": 157.35,
+      "pla_mass_g": 198.2,
+      "layers": 140,
+      "support_toolpaths": 0,
+      "estimated_print_time": "18h 29m 17s",
+      "estimated_minutes": 1109.3,
+      "extrusion_bounds_mm": {
+        "x": [
+          5.72,
+          247.69
+        ],
+        "y": [
+          49.81,
+          160.19
+        ],
+        "max_z": 28.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "05_tower_top_x1": {
+      "file": "gcode/05_tower_top_x1_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x tower_top",
+      "qty_for_6seg_build": 1,
+      "optional_or_extra": false,
+      "perimeters": 3,
+      "plate_size_mm": null,
+      "file_size_mb": 12.54,
+      "filament_mm": 63466.7,
+      "filament_cm3": 152.66,
+      "pla_mass_g": 192.3,
+      "layers": 140,
+      "support_toolpaths": 0,
+      "estimated_print_time": "18h 15m 18s",
+      "estimated_minutes": 1095.3,
+      "extrusion_bounds_mm": {
+        "x": [
+          5.72,
+          247.69
+        ],
+        "y": [
+          49.81,
+          160.19
+        ],
+        "max_z": 28.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "06_u_shelf_left_lip_x1": {
+      "file": "gcode/06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x standalone u_shelf_left_lip (for custom spacing)",
+      "qty_for_6seg_build": 0,
+      "optional_or_extra": true,
+      "perimeters": 3,
+      "plate_size_mm": null,
+      "file_size_mb": 0.85,
+      "filament_mm": 7286.6,
+      "filament_cm3": 17.53,
+      "pla_mass_g": 22.1,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 38m 2s",
+      "estimated_minutes": 98.0,
+      "extrusion_bounds_mm": {
+        "x": [
+          71.31,
+          178.69
+        ],
+        "y": [
+          27.31,
+          182.69
+        ],
+        "max_z": 11.6
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "07_u_shelf_right_lip_x1": {
+      "file": "gcode/07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x standalone u_shelf_right_lip (for custom spacing)",
+      "qty_for_6seg_build": 0,
+      "optional_or_extra": true,
+      "perimeters": 3,
+      "plate_size_mm": null,
+      "file_size_mb": 0.86,
+      "filament_mm": 7281.3,
+      "filament_cm3": 17.51,
+      "pla_mass_g": 22.1,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 38m 5s",
+      "estimated_minutes": 98.1,
+      "extrusion_bounds_mm": {
+        "x": [
+          71.31,
+          178.69
+        ],
+        "y": [
+          27.31,
+          182.69
+        ],
+        "max_z": 11.6
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "08_u_shelves_pair_1L_1R": {
+      "file": "gcode/08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x left-lip + 1x right-lip U-shelf (print 27 plates = 54 shelves)",
+      "qty_for_6seg_build": 27,
+      "optional_or_extra": false,
+      "perimeters": 3,
+      "plate_size_mm": [
+        210.0,
+        149.0,
+        11.6
+      ],
+      "file_size_mb": 1.7,
+      "filament_mm": 14541.9,
+      "filament_cm3": 34.98,
+      "pla_mass_g": 44.1,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "3h 16m 55s",
+      "estimated_minutes": 196.9,
+      "extrusion_bounds_mm": {
+        "x": [
+          16.81,
+          233.19
+        ],
+        "y": [
+          27.31,
+          182.69
+        ],
+        "max_z": 11.6
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
     }
   },
   "all_passed": true,
   "configurations": {
-    "3_2_ft_5seg": {
+    "3_25_ft_5seg": {
       "segments": 5,
       "max_cd_slots": 55,
       "example_shelves": 45,
-      "height_mm": 981.2,
-      "height_ft": 3.22,
+      "height_mm": 991.3,
+      "height_ft": 3.25,
       "counts": {
         "base_center_hub": 1,
         "base_side_junction": 2,
-        "base_hollow_arc": 2,
+        "base_hollow_arc": 4,
         "tower_segment": 4,
         "tower_top": 1,
         "u_shelf_right_lip": 22,
         "u_shelf_left_lip": 23
       },
-      "total_pla_g": 2093.0,
-      "total_spools_1kg": 2.09,
-      "total_print_hours": 195.7
+      "total_pla_g": 2586.0,
+      "total_spools_1kg": 2.59,
+      "total_print_hours": 202.1
     },
-    "3_8_ft_6seg_hero": {
+    "3_86_ft_6seg_hero": {
       "segments": 6,
       "max_cd_slots": 66,
       "example_shelves": 54,
-      "height_mm": 1165.4,
-      "height_ft": 3.82,
+      "height_mm": 1177.3,
+      "height_ft": 3.86,
       "counts": {
         "base_center_hub": 1,
         "base_side_junction": 2,
-        "base_hollow_arc": 2,
+        "base_hollow_arc": 4,
         "tower_segment": 5,
         "tower_top": 1,
         "u_shelf_right_lip": 27,
         "u_shelf_left_lip": 27
       },
-      "total_pla_g": 2444.0,
-      "total_spools_1kg": 2.44,
-      "total_print_hours": 229.4
+      "total_pla_g": 2983.0,
+      "total_spools_1kg": 2.98,
+      "total_print_hours": 235.3
     },
-    "4_4_ft_7seg_tall": {
+    "4_47_ft_7seg_tall": {
       "segments": 7,
       "max_cd_slots": 77,
       "example_shelves": 63,
-      "height_mm": 1349.5,
-      "height_ft": 4.43,
+      "height_mm": 1363.3,
+      "height_ft": 4.47,
       "counts": {
         "base_center_hub": 1,
         "base_side_junction": 2,
-        "base_hollow_arc": 2,
+        "base_hollow_arc": 4,
         "tower_segment": 6,
         "tower_top": 1,
         "u_shelf_right_lip": 31,
         "u_shelf_left_lip": 32
       },
-      "total_pla_g": 2794.0,
-      "total_spools_1kg": 2.79,
-      "total_print_hours": 263.1
+      "total_pla_g": 3380.0,
+      "total_spools_1kg": 3.38,
+      "total_print_hours": 268.5
     }
   },
-  "filament_savings_vs_v1_6seg_pct": 41.0
+  "filament_savings_vs_v1_6seg_pct": 28.0,
+  "gcode_total_size_mb": 42.66
 }
