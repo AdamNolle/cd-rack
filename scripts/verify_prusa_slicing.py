@@ -98,7 +98,9 @@ def parse_gcode_stats_and_validate(gcode_path: Path, check_bounds: bool = True) 
     required_tokens = [
         'M862.3 P "MK3S"',
         "M104 S215",
+        "M140 S65",
         "M140 S60",
+        "M104 S208",
         "G80",
         "M900 K0.05",
     ]
@@ -233,8 +235,8 @@ def main():
             "diameter_mm": 1.75,
             "tolerance_mm": 0.02,
             "density_g_cm3": 1.26,
-            "nozzle_temp_c": [215, 210],
-            "bed_temp_c": [60, 60],
+            "nozzle_temp_c": [215, 208],
+            "bed_temp_c": [65, 60],
         },
         "profile_file": "profiles/mk3s_elegoo_pla_black.ini",
         "bed_mm": list(MK3S_BED),
@@ -243,6 +245,7 @@ def main():
             "layer_height_mm": 0.2,
             "perimeters": "3 (4 on base_center_hub)",
             "infill": "20% cubic",
+            "anti_warp_brim": "3.5-5.0 mm outer_only (0.15 mm gap) on base & tower plates",
             "external_perimeters_first": True,
             "elefant_foot_compensation_mm": 0.2,
             "seam_position": "rear",
@@ -312,8 +315,9 @@ def main():
                 "contents": "1x base_center_hub (4 perimeters for plinth rigidity & ballast)",
                 "qty_6seg": 1,
                 "optional": False,
-                "extra_args": ["--perimeters", "4"],
+                "extra_args": ["--perimeters", "4", "--brim-width", "4", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "base_center_hub",
+                "brim_width_mm": 4.0,
             },
             {
                 "id": "02_base_side_junction_x1",
@@ -322,8 +326,9 @@ def main():
                 "contents": "1x base_side_junction (print 2x)",
                 "qty_6seg": 2,
                 "optional": False,
-                "extra_args": [],
+                "extra_args": ["--brim-width", "5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "base_side_junction",
+                "brim_width_mm": 5.0,
             },
             {
                 "id": "03_base_hollow_arc_x2",
@@ -332,9 +337,10 @@ def main():
                 "contents": "2x base_hollow_arc per plate (print 2 plates = 4 arcs)",
                 "qty_6seg": 2,
                 "optional": False,
-                "extra_args": [],
+                "extra_args": ["--brim-width", "5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": None,
                 "plate_size_override": arc_plate_size,
+                "brim_width_mm": 5.0,
             },
             {
                 "id": "04_tower_segment_x1",
@@ -343,8 +349,9 @@ def main():
                 "contents": "1x tower_segment (print 5x for 6-seg build)",
                 "qty_6seg": 5,
                 "optional": False,
-                "extra_args": [],
+                "extra_args": ["--brim-width", "3.5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "tower_segment",
+                "brim_width_mm": 3.5,
             },
             {
                 "id": "05_tower_top_x1",
@@ -353,8 +360,9 @@ def main():
                 "contents": "1x tower_top",
                 "qty_6seg": 1,
                 "optional": False,
-                "extra_args": [],
+                "extra_args": ["--brim-width", "3.5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "tower_top",
+                "brim_width_mm": 3.5,
             },
             {
                 "id": "06_u_shelf_left_lip_x1",
@@ -407,6 +415,7 @@ def main():
                 "qty_for_6seg_build": pd["qty_6seg"],
                 "optional_or_extra": pd["optional"],
                 "perimeters": 4 if "--perimeters" in pd["extra_args"] else 3,
+                "brim_width_mm": pd.get("brim_width_mm", 0.0),
                 "plate_size_mm": pd.get("plate_size_override"),
                 **stats,
             }
@@ -452,7 +461,11 @@ def main():
 
         # Slice single base_hollow_arc in memory/temp solely for exact per-part BOM mass/time
         tmp_arc_gc = tmp / "single_base_hollow_arc.gcode"
-        slice_stl(arc_stl, tmp_arc_gc)
+        slice_stl(
+            arc_stl,
+            tmp_arc_gc,
+            extra_args=["--brim-width", "5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
+        )
         arc_stats = parse_gcode_stats_and_validate(tmp_arc_gc, check_bounds=True)
         info_a = part_infos["base_hollow_arc"]
         sx, sy, sz = float(info_a.get("size_x", 0)), float(info_a.get("size_y", 0)), float(info_a.get("size_z", 0))
