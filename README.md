@@ -1,121 +1,152 @@
-# Modular 3.82 ft (1990s-Style) 10° Tilted CD Rack — v3
+# CD Rack (v4.0)
 
-A **100% pure friction-fit**, support-free, modular 3D-printable floor-standing CD tower designed for the **Prusa i3 MK3S+** (`250 × 210 × 210 mm`). Everything above the `320 mm` hollow circular base is strictly **squared-off**, with zero screws, pins, clips, or glue.
+Floor-standing 3D-printable CD tower designed for the Prusa i3 MK3S+ (`250 x 210 x 210 mm`). It leans back `6°` on a `400 mm` hollow circular base so the top of the tower stays inside the base footprint. Every joint is friction fit with no screws, clips, glue, or supports.
 
-## Before & After (Sketch → 3D Model)
+![Sketch to 3D print](renders/before_after_sketch_to_model.png)
 
-![Before and After: Original Paper Sketch to Verified 3D Model](renders/before_after_sketch_to_model.png)
+Source sketch: [sketch/original_sketch.png](sketch/original_sketch.png) · [sketch/original_sketch_full_pad.jpg](sketch/original_sketch_full_pad.jpg)
 
-Original hand-drawn sketch files: [`sketch/original_sketch.png`](sketch/original_sketch.png) · [`sketch/original_sketch_full_pad.jpg`](sketch/original_sketch_full_pad.jpg)
+## Assembly
 
-## Clip-Together Assembly Animation
+![Assembly animation](renders/assembly_instructions.gif)
 
-![Clip-Together Assembly Animation](renders/assembly_clip_together.gif)
+Full video (no audio, `1920x1080`, `15 s`): [renders/assembly_instructions.mp4](renders/assembly_instructions.mp4). You can print each section in whatever filament color you want.
 
-*(High-resolution H.264 video also available at [`renders/assembly_clip_together.mp4`](renders/assembly_clip_together.mp4).)*
-
----
-
-## What's New in v3
-
-- **Solid Flat-Top Alternating U-Shelves (Zero Carveouts):** Restored smooth, solid flat-top `4.6 mm` squared arms (`98 × 114 mm`, `14 mm` arm width, `70 mm` center gap) with alternating **Left-Lip** (`u_shelf_left_lip.stl`) and **Right-Lip** (`u_shelf_right_lip.stl`) walls (`3.0 × 7.0 mm`). The opposite side stays completely open to accommodate oversized paper digipaks, box sets, and odd shapes.
-- **Flush `28.0 mm` Closed-Loop Spring-Arch Tenons:** Replaces protruding rear fork prongs with closed-loop fixed-fixed spring arches (`20.5 mm` flexure window, `1.50 mm` walls, `0.08 mm`/side continuous preload) that sit **dead-flush** with the back of the tower.
-- **Sleek Slit-Free `52.0 mm` Tapered Twin Dovetails:** Removed visible back-face vertical slits and catch notches; retention comes from **6 hidden internal longitudinal friction ribs** (`0.06 mm` micro-interference, recessed `6 mm` from the back face) plus the upper self-wedging taper.
-- **Clean Monolithic Squared `10°` Base Plinth:** Replaced thin tacked-on side ears with a single squared `114 × 36 mm` architectural plinth enclosing the `52.6 mm` socket, tied into an unbroken continuous diametral bridge and **closed-top-cap tapered base dovetails** (`3.8 mm` solid top roof).
-- **41.0% Less Filament vs v1:** Default 6-segment (`3.82 ft` / `1,165.4 mm`) tower uses **`2,444 g` PLA** (`4,142 g` in v1) while increasing shelf yield strength to `8.39 kg`.
-
----
+1. **Base:** Lower the two side junctions and four outer arcs onto the closed-top dovetail keys on the center hub.
+2. **Tower:** Slide the segments down the `6°` plinth socket and stack each segment onto the `52 mm` twin dovetails until flush. End with `tower_top`.
+3. **Shelves:** Push left-lip and right-lip U-shelves straight into any row until the solid rear rail stopper passes the back face (`7 mm` extends past the back, matching the front lip height).
+4. **Spacing:** Leave 1 pitch (`12.4 mm` clear) for standard jewel cases, 2 pitches (`29.4 mm`) for double/quad cases, or 3 pitches (`46.4 mm`) for box sets.
 
 ## Renders
 
-| Full Hero Assembly (48 Mixed Discs) | Solid Flat-Top Alternating U-Shelves |
-| :---: | :---: |
-| ![Hero Assembly](renders/render_01_hero_assembly.png) | ![Modular Shelves Closeup](renders/render_02_modular_shelves_closeup.png) |
+| Full Tower (57 CDs) | Full Rear 3/4 | Jewel Cases Closeup | Rear Tenons & Base |
+| :---: | :---: | :---: | :---: |
+| ![Full tower render](renders/render_black_pla_01_hero.png) | ![Full rear 3/4 render](renders/render_black_pla_04_full_rear_3q.png) | ![Closeup render](renders/render_black_pla_02_closeup_cds.png) | ![Rear view render](renders/render_black_pla_03_base_and_rear.png) |
 
-| Rear Flush Tenons, Slit-Free Dovetails & Monolithic Base | 4-Plate Prusa i3 MK3S+ Print Layout (All 8 STLs) |
-| :---: | :---: |
-| ![Base and Rear Joints](renders/render_03_base_and_rear_joints.png) | ![Prusa Print Layout](renders/render_04_prusa_print_layout.png) |
+MK3S+ print bed layout (5 plates, calibration coupon separate): [renders/render_04_prusa_print_layout.png](renders/render_04_prusa_print_layout.png)
 
----
+## Ready-to-Print G-Code (Prusa i3 MK3S+ · ELEGOO PLA Black)
 
-## Prusa i3 MK3S+ Bill of Materials & Print Guide
+Sliced with PrusaSlicer 2.9.8 using [profiles/mk3s_elegoo_pla_black.ini](profiles/mk3s_elegoo_pla_black.ini) for [ELEGOO PLA 1.75mm Black 1KG](https://www.amazon.com/dp/B0BM739JRF) (`±0.02 mm`, `1.26 g/cm³`).
 
-**Recommended Slicer Settings (Verified in PrusaSlicer 2.9.8):**
-- **Printer:** Prusa i3 MK3S+ (`250 × 210 × 210 mm`)
-- **Nozzle / Layer Height:** `0.4 mm` nozzle / `0.20 mm` layers (`0.20 mm` first layer)
-- **Walls / Infill:** `3 perimeters`, `20% gyroid` infill
-- **Supports:** **None (`0` support toolpaths across all 8 STLs)**
-- **Material:** PLA (or PETG for higher toughness/creep resistance)
+- Nozzle / Layer height: `0.4 mm` / `0.20 mm`
+- Temps: `215°C` first layer, `210°C` print, `60°C` bed
+- Walls / Infill: `3` perimeters (`4` on center hub), `20%` cubic
+- Cooling / Retraction: `100%` fan after layer 3, `0.8 mm` at `35 mm/s`, `LA K0.05`
+- Accuracy settings: external perimeters first, `0.2 mm` elephant foot compensation, rear seam, `0` supports
 
-| STL File | Dimensions (mm) | Mass (g) | Print Time | Qty (3.22 ft / 5-seg) | Qty (3.82 ft / 6-seg) | Qty (4.43 ft / 7-seg) |
+**Print this first:** [gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode](gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode) (`29.3 g`, `2h 33m 14s`). It is a standalone plate containing one tower hole block, one solid tenon plug with rear stopper, and a mini base dovetail pair so you can test fit before printing larger parts.
+
+| G-Code File | Qty (6-seg) | Mass | Time | Size |
+| :--- | :---: | :---: | :---: | :---: |
+| [00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode](gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode) | 1 (test first) | `29.3 g` | `2h 33m 14s` | `1.74 MB` |
+| [01_base_center_hub_x1_MK3S_ELEGOO_PLA.gcode](gcode/01_base_center_hub_x1_MK3S_ELEGOO_PLA.gcode) | `1` | `209.4 g` | `12h 43m 8s` | `5.72 MB` |
+| [02_base_side_junction_x1_print2_MK3S_ELEGOO_PLA.gcode](gcode/02_base_side_junction_x1_print2_MK3S_ELEGOO_PLA.gcode) | `2` | `91.9 g` | `5h 13m 1s` | `2.51 MB` |
+| [03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode](gcode/03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode) | `2` (4 arcs) | `106.4 g` | `6h 34m 58s` | `4.09 MB` |
+| [04_tower_segment_x1_print5_MK3S_ELEGOO_PLA.gcode](gcode/04_tower_segment_x1_print5_MK3S_ELEGOO_PLA.gcode) | `5` | `198.2 g` | `18h 29m 17s` | `12.65 MB` |
+| [05_tower_top_x1_MK3S_ELEGOO_PLA.gcode](gcode/05_tower_top_x1_MK3S_ELEGOO_PLA.gcode) | `1` | `192.3 g` | `18h 15m 18s` | `12.54 MB` |
+| [06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional | `22.1 g` | `1h 38m 2s` | `0.85 MB` |
+| [07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional | `22.1 g` | `1h 38m 5s` | `0.86 MB` |
+| [08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode](gcode/08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode) | `27` (54 shelves) | `44.1 g` | `3h 16m 55s` | `1.70 MB` |
+
+All 9 files passed automated MK3S+ bed-bound checks (`X: 0..250`, `Y: 0..210`, `Z: 0..210`), header checks, and `0` support toolpaths. Report: [slicer_verification/prusa_mk3s_report.json](slicer_verification/prusa_mk3s_report.json).
+
+## STL Parts & Build Sizes
+
+| STL | Size (mm) | Mass | Time | 5-seg | 6-seg | 7-seg |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [`stl/base_center_hub.stl`](stl/base_center_hub.stl) | `220.0 × 54.0 × 60.6` | `123.0 g` | `9h 38m` | `1` | `1` | `1` |
-| [`stl/base_side_junction.stl`](stl/base_side_junction.stl) | `235.5 × 71.3 × 18.0` | `62.1 g` | `5h 07m` | `2` | `2` | `2` |
-| [`stl/base_hollow_arc.stl`](stl/base_hollow_arc.stl) | `226.3 × 66.7 × 18.0` | `47.8 g` | `3h 56m` | `2` | `2` | `2` |
-| [`stl/tower_segment.stl`](stl/tower_segment.stl) | `239.0 × 104.0 × 28.0` | `188.8 g` | `18h 54m` | `4` | `5` | `6` |
-| [`stl/tower_top.stl`](stl/tower_top.stl) | `239.0 × 104.0 × 28.0` | `184.9 g` | `18h 29m` | `1` | `1` | `1` |
-| [`stl/u_shelf_right_lip.stl`](stl/u_shelf_right_lip.stl) | `101.0 × 142.0 × 11.6` | `18.0 g` | `1h 38m` | `22` | `27` | `31` |
-| [`stl/u_shelf_left_lip.stl`](stl/u_shelf_left_lip.stl) | `101.0 × 142.0 × 11.6` | `18.0 g` | `1h 38m` | `23` | `27` | `32` |
-| [`stl/tolerance_tension_coupon.stl`](stl/tolerance_tension_coupon.stl) *(optional test)* | `60.0 × 48.0 × 28.0` | `12.9 g` | `1h 14m` | `1` | `1` | `1` |
+| [stl/base_center_hub.stl](stl/base_center_hub.stl) | `236.0 x 80.0 x 61.9` | `209.4 g` | `12h 43m` | `1` | `1` | `1` |
+| [stl/base_side_junction.stl](stl/base_side_junction.stl) | `209.6 x 96.0 x 20.0` | `91.9 g` | `5h 13m` | `2` | `2` | `2` |
+| [stl/base_hollow_arc.stl](stl/base_hollow_arc.stl) | `209.6 x 55.4 x 20.0` | `53.3 g` | `3h 18m` | `4` | `4` | `4` |
+| [stl/tower_segment.stl](stl/tower_segment.stl) | `239.0 x 104.0 x 28.0` | `198.2 g` | `18h 29m` | `4` | `5` | `6` |
+| [stl/tower_top.stl](stl/tower_top.stl) | `239.0 x 104.0 x 28.0` | `192.3 g` | `18h 15m` | `1` | `1` | `1` |
+| [stl/u_shelf_left_lip.stl](stl/u_shelf_left_lip.stl) | `101.0 x 149.0 x 11.6` | `22.1 g` | `1h 38m` | `23` | `27` | `32` |
+| [stl/u_shelf_right_lip.stl](stl/u_shelf_right_lip.stl) | `101.0 x 149.0 x 11.6` | `22.1 g` | `1h 38m` | `22` | `27` | `31` |
+| [stl/tolerance_tension_coupon.stl](stl/tolerance_tension_coupon.stl) | `132.0 x 57.0 x 28.0` | `29.3 g` | `2h 33m` | opt. | opt. | opt. |
 
-| Configuration | Height | Max CD Slots | Example Shelves | Total PLA | Est. Print Time |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **5-segment** | `981.2 mm` (`3.22 ft`) | `55` | `45` | **`2,093 g`** (`2.09` spools) | `195.7 h` |
-| **6-segment (default)** | `1,165.4 mm` (`3.82 ft`) | `66` | `54` | **`2,444 g`** (`2.44` spools) | `229.4 h` |
-| **7-segment** | `1,349.5 mm` (`4.43 ft`) | `77` | `63` | **`2,794 g`** (`2.79` spools) | `263.1 h` |
+| Build | Height | Max Slots | Shelves Shown | Total PLA | 1 kg Spools | Print Time |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 5-segment | `991.3 mm` (`3.25 ft`) | `55` | `45` | `2,586 g` | `2.59` | `202.1 h` |
+| 6-segment (default) | `1,177.3 mm` (`3.86 ft`) | `66` | `54` | `2,983 g` | `2.98` | `235.3 h` |
+| 7-segment | `1,363.3 mm` (`4.47 ft`) | `77` | `63` | `3,380 g` | `3.38` | `268.5 h` |
 
----
+## Strength, Stability & Fit Tests
 
-## Verified FEA, Retention & Sizing Summary
+Sources: [analysis/engineering_results.json](analysis/engineering_results.json), [analysis/jewel_case_full_audit.json](analysis/jewel_case_full_audit.json), [analysis/disc_sizing_verification.json](analysis/disc_sizing_verification.json). Plots: [analysis/fea_stress_and_tension_plots.png](analysis/fea_stress_and_tension_plots.png).
 
-- **Solid Flat-Top U-Shelf (3D Hex8 FEA):** Single-shelf yield load **`8.39 kg`** (`82.3 N`); deflection on a `100 g` jewel case is `0.23 mm` (`SF = 104.6×`).
-- **Flush `28 mm` Closed-Loop Spring-Arch Tenon (3D Hex8 FEA):**
-  - Seated (`0.08 mm`/side preload): `10.0 N` pull-out / `21.3 N` push-in, **`SF = 4.99×`**
-  - Tight (`0.14 mm`/side): **`SF = 2.85×`**
-  - Worst-case (`0.18 mm`/side): **`SF = 2.22×`**
-- **Slit-Free `52 mm` Twin Dovetail + 6 Hidden Internal Friction Ribs:** `55.7 N` press-in / **`77.5 N` (`7.9 kg`)** pull-apart, local contact **`SF = 3.25×`**.
-- **Base & Tower Strength (with `+20 N` side bump):** Monolithic plinth + continuous `320 × 18 mm` base **`SF = 13.70×`** (`0.40 mm` deflection); tower dovetail root **`SF = 4.22×`**.
-- **Stability (6-seg, 66 alternating CDs, `9.26 kg` total):** CoG at `[0.0, -23.9, 602.1] mm`; minimum tip angle **`12.7°`** backward (`17.0°` forward, `14.9°` lateral).
-- **Blender Audit:** `continuous_to_rim = true`, **`0` base overlaps**, **`0` disc collisions** across **48 mixed discs** (7 formats: `DeluxeBoxSet 158×133×34`, `QuadFatbox 142×125×24`, `StdJewel 142×125×10.4`, `Digipak6P 140×126×11.5`, `MiniLP_JP 135×135×6.5`, `Slimline 142×125×5.2`, `MiniCD_3in 80×80×4.0 mm`).
+### Footprint Check (`400 mm` Base, `R = 200 mm`)
 
----
+| Part | Y Bounds (mm) | Margin Inside Rim |
+| :--- | :---: | :---: |
+| Plinth on `80 mm` beam | `-11.4` to `+32.7` | `7.3 mm` front / `28.6 mm` back |
+| 6-segment top rear edge | `-123.2` | `76.8 mm` inside rear rim |
+| 6-segment top rear rail tip (`+7 mm`) | `-130.2` | `69.8 mm` inside rear rim |
+| 7-segment top rear edge | `-142.8` | `57.2 mm` inside rear rim |
+| Bottom CD front edge | `+145.2` | `54.8 mm` inside front rim |
 
-## Repository Structure
+### Joint & Structure Checks
+
+| Check | Result |
+| :--- | :--- |
+| Solid flat-top U-shelf yield load | `8.3 kg` (`81.4 N`); `100 g` jewel case deflection `0.22 mm`, `SF = 103.5×` |
+| Solid friction tenon (`35 mm`, `7 mm` rear stop, no clips) | `31.2 N` push-in, `21.7 N` pull-out (`22.1×` CD weight), `SF = 4.54×` (`2.81×` comp worst-case) |
+| Tower `52 mm` twin dovetail + 6 hidden ribs | `56.5 N` press-in, `78.6 N` pull-apart, contact `SF = 3.20×` |
+| Base puzzle dovetail (`25 N` top bump) | `140.3 N` shear, `0.94 MPa` peak, min `SF = 27.64×` |
+| `400 x 20 mm` base (`20 N` rear / `25 N` side bump) | `0.36 mm` deflection, `SF = 29.06×` rear / `39.12×` side |
+| Lowest tower joint (extreme top-heavy + `20 N` bump) | `13.51 MPa`, `SF = 3.33×` |
+| Blender Boolean & BVH check | `0` base overlaps, `0` disc collisions across `48` discs (`7` formats) |
+
+### Top-Heavy & Weight Distribution Scenarios
+
+| Scenario | Mass | CoG `[x, y, z]` (mm) | Min Tip Angle | Min Push to Tip |
+| :--- | :---: | :---: | :---: | :---: |
+| Empty 6-seg (66 shelves) | `3.21 kg` | `[0.0, -22.5, 504.1]` | `19.4°` back | `4.8 N` (`1.07 lbf`) |
+| Full 66 CDs (alt L/R) | `9.81 kg` | `[0.0, 9.4, 589.6]` | `17.9°` fwd | `15.6 N` (`3.51 lbf`) |
+| Full 66 CDs + `20 N` rear bump | `9.81 kg` | `[0.0, 9.4, 589.6]` | `17.9°` fwd | `15.6 N` (`SF = 4.13×` struct.) |
+| Full 66 CDs + `20 N` side bump | `9.81 kg` | `[0.0, 9.4, 589.6]` | `17.9°` fwd | `15.6 N` (`SF = 4.13×` struct.) |
+| Top-heavy: top 33 CDs only | `6.51 kg` | `[-0.3, -13.3, 709.9]` | `14.7°` back | `10.1 N` (`2.28 lbf`) |
+| Top-heavy: top 22 CDs only | `5.41 kg` | `[0.0, -19.1, 707.1]` | `14.4°` back | `8.2 N` (`1.83 lbf`) |
+| Top-heavy: top 11 CDs only | `4.31 kg` | `[-0.5, -22.9, 655.2]` | `15.1°` back | `6.4 N` (`1.43 lbf`) |
+| Extreme: 16 fatboxes top half (`6.08 kg`) | `9.29 kg` | `[14.4, -11.1, 774.3]` | `13.5°` side | `14.4 N` (`3.23 lbf`) |
+| One-sided: 33 left-lip CDs only | `6.51 kg` | `[11.2, 2.0, 564.2]` | `18.5°` side | `10.3 N` (`2.31 lbf`) |
+| Tall 7-seg (`4.47 ft`): full 77 CDs | `11.34 kg` | `[0.2, 0.2, 682.7]` | `16.3°` fwd | `16.3 N` (`3.67 lbf`) |
+| Tall 7-seg (`4.47 ft`): top 22 CDs only | `5.84 kg` | `[0.0, -32.2, 818.9]` | `11.6°` back | `7.1 N` (`1.59 lbf`) |
+
+### Regular CD Jewel Case Audit (66 Slots)
+
+| Case Type | Dims (mm) | Headroom | Seated Collisions | Pull-Out Collisions (`+135 mm`) |
+| :--- | :---: | :---: | :---: | :---: |
+| Standard ISO jewel case | `142.0 x 125.0 x 10.4` | `2.0 mm` | `0` | `0` |
+| Vintage thick jewel case | `142.5 x 125.5 x 10.8` | `1.6 mm` | `0` | `0` |
+
+Standalone jewel case 3D model: [blender/standard_cd_jewel_case.glb](blender/standard_cd_jewel_case.glb).
+
+## Files
 
 ```text
-cd-rack/
-├── sketch/
-│   ├── original_sketch.png             # Cropped original hand-drawn concept sketch
-│   └── original_sketch_full_pad.jpg    # Full upright legal-pad photo
-├── openscad/modular_cd_rack.scad       # Full parametric OpenSCAD source (v3)
-├── stl/                                # All 8 watertight binary STLs (min_z = 0.000)
-├── blender/
-│   ├── modular_cd_rack_assembly.blend
-│   ├── modular_cd_rack_assembly.glb
-│   ├── modular_cd_rack_empty_hardware.glb
-│   ├── assembly_clip_together.blend
-│   └── assembly_clip_together.glb      # Animated 4-act glTF scene
-├── renders/                            # Before/After comparison, Cycles renders, GIF & MP4
-├── analysis/                           # FEA JSON, disc sizing audit & stress plots
-├── slicer_verification/                # PrusaSlicer 2.9.8 MK3S+ JSON report
-└── scripts/                            # Reproducible STL, slicer, FEA, Blender & image scripts
+sketch/               Original hand sketch
+openscad/             Parametric OpenSCAD source (modular_cd_rack.scad)
+stl/                  8 watertight STLs (min_z = 0.000)
+profiles/             PrusaSlicer profile (mk3s_elegoo_pla_black.ini)
+gcode/                9 MK3S+ ELEGOO PLA Black G-code plates (42.7 MB total)
+blender/              .blend and .glb files (rack + standalone jewel case)
+renders/              Renders, before/after graphic, silent MP4/GIF
+analysis/             FEA JSON, stability data, jewel case audit, plots
+slicer_verification/  PrusaSlicer verification report JSON
+scripts/              Build, slice, FEA, Blender, and video scripts
 ```
 
-### Rebuilding from Source
+## Rebuild
 
 ```bash
-# 1. Regenerate all 8 watertight STLs via manifold3d (mirrors openscad/modular_cd_rack.scad)
 uv run --with manifold3d --with trimesh python3 scripts/build_stls_manifold.py
-
-# 2. Verify manifoldness, bed fit, supports & filament mass in PrusaSlicer
-python3 scripts/verify_prusa_slicing.py
-
-# 3. Run 3D Hex8 FEA, retention testing & CoG stability suite
+uv run --with trimesh python3 scripts/verify_prusa_slicing.py
 uv run --with numpy --with scipy --with trimesh --with matplotlib python3 scripts/run_fea_and_tension_tests.py
-
-# 4. Run Blender assembly overlap audit, Cycles renders & GLB exports
+blender -b -P scripts/audit_regular_jewel_cases.py
 blender -b -P scripts/blender_assemble_verify_render.py
-
-# 5. Render 144-frame clip-together animation (encode with ffmpeg)
-blender -b -P scripts/render_clip_animation.py -- --engine eevee
+uv run --with pillow python3 scripts/generate_cd_artwork.py
+blender -b -P scripts/blender_render_black_pla_real_cds.py
+blender -b -P scripts/render_instruction_video.py -- --res 960x720 --samples 14
+uv run --with pillow --with numpy python3 scripts/overlay_and_encode_instructions.py
+uv run --with pillow python3 scripts/make_before_after.py
 ```

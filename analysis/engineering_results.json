@@ -1,180 +1,537 @@
 {
-  "version": "v3",
+  "version": "v4.0",
+  "material": {
+    "name": "ELEGOO PLA 1.75mm Black (3-4 perimeters, 20% cubic)",
+    "density_g_cm3": 1.26,
+    "E": 2900.0,
+    "nu": 0.35,
+    "sigma_y_xy": 45.0,
+    "sigma_c_xy": 65.0,
+    "sigma_y_z": 22.0,
+    "mu_friction": 0.25
+  },
+  "slicer_masses_kg": {
+    "base": 0.6064,
+    "base_hub": 0.2094,
+    "base_side": 0.0919,
+    "base_arc": 0.0533,
+    "seg": 0.1982,
+    "top": 0.1923,
+    "shelf": 0.0221
+  },
   "model_a_u_shelf_fea": {
     "standard_jewel_100g": {
       "elements": 2296,
-      "max_deflection_mm": 0.225,
-      "max_von_mises_mpa": 0.43,
-      "safety_factor_pla": 104.63
+      "max_deflection_mm": 0.224,
+      "max_von_mises_mpa": 0.435,
+      "safety_factor_pla": 103.46
     },
     "heavy_fatbox_380g": {
       "elements": 2296,
-      "max_deflection_mm": 0.855,
-      "max_von_mises_mpa": 1.634,
-      "safety_factor_pla": 27.53
+      "max_deflection_mm": 0.85,
+      "max_von_mises_mpa": 1.653,
+      "safety_factor_pla": 27.23
     },
     "oversized_wide_box_400g": {
       "elements": 2296,
-      "max_deflection_mm": 0.95,
-      "max_von_mises_mpa": 1.578,
-      "safety_factor_pla": 28.52
+      "max_deflection_mm": 0.944,
+      "max_von_mises_mpa": 1.595,
+      "safety_factor_pla": 28.21
     },
     "abuse_overload_2000g": {
       "elements": 2296,
-      "max_deflection_mm": 3.72,
-      "max_von_mises_mpa": 10.722,
-      "safety_factor_pla": 4.2
+      "max_deflection_mm": 3.695,
+      "max_von_mises_mpa": 10.845,
+      "safety_factor_pla": 4.15
     },
+    "tenon_cross_section_mm2": 50.42,
+    "tenon_strength_gain_vs_hollow_arch_x": 3.65,
     "estimated_single_shelf_yield_load": {
-      "yield_force_n": 82.3,
-      "yield_mass_kg": 8.39
+      "yield_force_n": 81.4,
+      "yield_mass_kg": 8.3
     }
   },
-  "model_b_v3_connectors": {
-    "flush_spring_arch_tenon": {
-      "seated_0.08mm": {
-        "deflection_mm": 0.08,
-        "normal_force_per_wall_n": 10.01,
-        "max_s1_mpa": 9.01,
-        "max_vm_mpa": 6.52,
-        "safety_factor_pla": 4.99,
-        "push_in_n": 21.3,
-        "pull_out_n": 10.0
+  "model_b_v4_connectors": {
+    "rear_rail_extension_mm": 7.0,
+    "rear_stopper_bead_hw_mm": 5.68,
+    "solid_friction_tenon": {
+      "cad_nominal_0.06mm": {
+        "interference_per_side_mm": 0.06,
+        "normal_force_per_rib_n": 10.86,
+        "max_contact_vm_mpa": 9.91,
+        "safety_factor_pla": 4.54,
+        "safety_factor_comp_65mpa": 6.56,
+        "push_in_n": 31.2,
+        "pull_out_n": 21.7,
+        "pull_out_to_cd_weight_ratio": 22.1
       },
-      "tight_0.14mm": {
-        "deflection_mm": 0.14,
-        "normal_force_per_wall_n": 17.53,
-        "max_s1_mpa": 15.77,
-        "max_vm_mpa": 11.41,
-        "safety_factor_pla": 2.85,
-        "push_in_n": 37.3,
-        "pull_out_n": 17.5
+      "mk3s_printed_0.10mm": {
+        "interference_per_side_mm": 0.1,
+        "normal_force_per_rib_n": 18.1,
+        "max_contact_vm_mpa": 16.51,
+        "safety_factor_pla": 2.73,
+        "safety_factor_comp_65mpa": 3.94,
+        "push_in_n": 52.0,
+        "pull_out_n": 36.2,
+        "pull_out_to_cd_weight_ratio": 36.9
       },
-      "worst_0.18mm": {
-        "deflection_mm": 0.18,
-        "normal_force_per_wall_n": 22.53,
-        "max_s1_mpa": 20.28,
-        "max_vm_mpa": 14.67,
-        "safety_factor_pla": 2.22,
-        "push_in_n": 48.0,
-        "pull_out_n": 22.5
+      "tight_worst_0.14mm": {
+        "interference_per_side_mm": 0.14,
+        "normal_force_per_rib_n": 25.34,
+        "max_contact_vm_mpa": 23.12,
+        "safety_factor_pla": 1.95,
+        "safety_factor_comp_65mpa": 2.81,
+        "push_in_n": 72.7,
+        "pull_out_n": 50.7,
+        "pull_out_to_cd_weight_ratio": 51.7
       }
     },
     "tower_52mm_rib_dovetail": {
       "engagement_depth_mm": 52.0,
       "hidden_ribs_count": 6,
+      "dovetail_clearance_mm": 0.12,
+      "base_socket_clearance_mm": 0.15,
       "rib_interference_mm": 0.06,
-      "rib_contact_stress_mpa": 13.83,
-      "safety_factor_pla": 3.25,
-      "rib_normal_force_n": 253.9,
-      "rib_friction_drag_n": 63.5,
-      "tower_press_in_force_n": 55.7,
-      "tower_pull_apart_force_n": 77.5,
-      "tower_pull_apart_kg": 7.9
+      "rib_contact_stress_mpa": 14.07,
+      "safety_factor_pla": 3.2,
+      "rib_normal_force_n": 258.4,
+      "rib_friction_drag_n": 64.6,
+      "tower_press_in_force_n": 56.5,
+      "tower_pull_apart_force_n": 78.6,
+      "tower_pull_apart_kg": 8.0
+    },
+    "base_puzzle_dovetail_25N_bump": {
+      "key_dims_mm": "14x14x20x16 (3.8 mm solid top cap)",
+      "clearance_mm": 0.12,
+      "joint_shear_force_n": 140.3,
+      "peak_shear_stress_mpa": 0.94,
+      "shear_safety_factor": 27.64,
+      "bearing_stress_mpa": 0.8,
+      "bearing_safety_factor": 56.0,
+      "min_safety_factor": 27.64
     },
     "design_target_passed": true
   },
   "model_c_base_fea": {
-    "full_3_8ft_66cd_static": {
-      "elements": 2516,
-      "max_deflection_mm": 0.116,
-      "max_von_mises_mpa": 0.762,
-      "safety_factor_pla": 59.02
+    "full_3_86ft_66cd_static": {
+      "elements": 2544,
+      "max_deflection_mm": 0.113,
+      "max_von_mises_mpa": 0.446,
+      "safety_factor_pla": 100.89
     },
-    "full_3_8ft_plus_20N_bump": {
-      "elements": 2516,
-      "max_deflection_mm": 0.404,
-      "max_von_mises_mpa": 3.285,
-      "safety_factor_pla": 13.7
+    "full_3_86ft_plus_20N_rear_bump": {
+      "elements": 2544,
+      "max_deflection_mm": 0.363,
+      "max_von_mises_mpa": 1.549,
+      "safety_factor_pla": 29.05
+    },
+    "full_3_86ft_plus_25N_side_bump": {
+      "elements": 2544,
+      "max_deflection_mm": 0.171,
+      "max_von_mises_mpa": 1.151,
+      "safety_factor_pla": 39.09
     },
     "overload_150N_downward": {
-      "elements": 2516,
-      "max_deflection_mm": 0.194,
-      "max_von_mises_mpa": 1.278,
-      "safety_factor_pla": 35.2
+      "elements": 2544,
+      "max_deflection_mm": 0.205,
+      "max_von_mises_mpa": 0.792,
+      "safety_factor_pla": 56.8
     }
   },
   "model_d_tower_and_cog": {
+    "base_od_mm": 400.0,
+    "tilt_angle_deg": 6.0,
+    "seat_y_mm": 8.0,
+    "footprint_containment": {
+      "base_outer_radius_mm": 200.0,
+      "beam_y_bounds_mm": [
+        -40.0,
+        40.0
+      ],
+      "plinth_y_bounds_mm": [
+        -11.4,
+        32.7
+      ],
+      "tower_top_6seg_y_back_mm": -123.2,
+      "tower_top_6seg_rear_margin_inside_rim_mm": 76.8,
+      "tower_top_6seg_rail_back_mm": -130.2,
+      "tower_top_6seg_rail_rear_margin_inside_rim_mm": 69.8,
+      "tower_top_7seg_y_back_mm": -142.8,
+      "tower_top_7seg_rear_margin_inside_rim_mm": 57.2,
+      "bottom_cd_y_front_mm": 145.2,
+      "bottom_cd_front_margin_inside_rim_mm": 54.8,
+      "top_cd_6seg_y_front_mm": 29.0,
+      "all_inside_base_footprint": true
+    },
     "scenarios": [
       {
-        "label": "3.8ft Empty Tower",
-        "height_mm": 1165.4,
-        "height_ft": 3.82,
-        "total_mass_kg": 1.47,
+        "label": "Empty 6-seg (66 Shelves)",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 3.25,
         "cog_mm": [
           0.0,
-          -65.3,
-          469.2
+          -22.3,
+          505.6
         ],
         "tip_angles_deg": {
-          "backward": 11.4,
-          "forward": 25.7,
-          "lateral": 18.8,
-          "minimum": 11.4
+          "backward": 19.4,
+          "forward": 23.7,
+          "lateral": 21.6,
+          "minimum": 19.4
         },
-        "dovetail_stress_mpa": 0.52,
-        "spine_stress_mpa": 0.15,
-        "safety_factor_pla": 86.45
+        "top_push_to_tip_n": {
+          "backward": 4.8,
+          "forward": 6.0,
+          "lateral": 5.4,
+          "minimum": 4.8,
+          "minimum_lbf": 1.08
+        },
+        "overturning_sf_10N_bump": 0.48,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.44,
+        "spine_stress_mpa": 0.13,
+        "safety_factor_pla": 101.16
       },
       {
-        "label": "3.8ft Full 66 CDs (Alternating L/R)",
-        "height_mm": 1165.4,
-        "height_ft": 3.82,
-        "total_mass_kg": 9.26,
+        "label": "Full 66 CDs (Alt L/R)",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 9.85,
         "cog_mm": [
           0.0,
-          -23.9,
-          602.1
+          9.3,
+          589.7
         ],
         "tip_angles_deg": {
-          "backward": 12.7,
-          "forward": 17.0,
-          "lateral": 14.9,
-          "minimum": 12.7
+          "backward": 19.5,
+          "forward": 17.9,
+          "lateral": 18.7,
+          "minimum": 17.9
         },
-        "dovetail_stress_mpa": 1.56,
-        "spine_stress_mpa": 0.44,
-        "safety_factor_pla": 28.91
+        "top_push_to_tip_n": {
+          "backward": 17.2,
+          "forward": 15.7,
+          "lateral": 16.4,
+          "minimum": 15.7,
+          "minimum_lbf": 3.52
+        },
+        "overturning_sf_10N_bump": 1.57,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.08,
+        "spine_stress_mpa": 0.02,
+        "safety_factor_pla": 532.22
       },
       {
-        "label": "3.8ft Full 66 CDs + 20N Bump",
-        "height_mm": 1165.4,
-        "height_ft": 3.82,
-        "total_mass_kg": 9.26,
+        "label": "Full 66 CDs + 20N Rear Bump",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 9.85,
         "cog_mm": [
           0.0,
-          -23.9,
-          602.1
+          9.3,
+          589.7
         ],
         "tip_angles_deg": {
-          "backward": 12.7,
-          "forward": 17.0,
-          "lateral": 14.9,
-          "minimum": 12.7
+          "backward": 19.5,
+          "forward": 17.9,
+          "lateral": 18.7,
+          "minimum": 17.9
         },
-        "dovetail_stress_mpa": 10.67,
-        "spine_stress_mpa": 3.01,
-        "safety_factor_pla": 4.22
+        "top_push_to_tip_n": {
+          "backward": 17.2,
+          "forward": 15.7,
+          "lateral": 16.4,
+          "minimum": 15.7,
+          "minimum_lbf": 3.52
+        },
+        "overturning_sf_10N_bump": 1.57,
+        "tip_sway_mm": 34.1,
+        "dovetail_stress_mpa": 10.88,
+        "spine_stress_mpa": 3.07,
+        "safety_factor_pla": 4.13
       },
       {
-        "label": "4.4ft Full 77 CDs (Alternating L/R)",
-        "height_mm": 1349.5,
-        "height_ft": 4.43,
-        "total_mass_kg": 10.75,
+        "label": "Full 66 CDs + 20N Side Bump",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 9.85,
+        "cog_mm": [
+          0.0,
+          9.3,
+          589.7
+        ],
+        "tip_angles_deg": {
+          "backward": 19.5,
+          "forward": 17.9,
+          "lateral": 18.7,
+          "minimum": 17.9
+        },
+        "top_push_to_tip_n": {
+          "backward": 17.2,
+          "forward": 15.7,
+          "lateral": 16.4,
+          "minimum": 15.7,
+          "minimum_lbf": 3.52
+        },
+        "overturning_sf_10N_bump": 1.57,
+        "tip_sway_mm": 34.1,
+        "dovetail_stress_mpa": 10.88,
+        "spine_stress_mpa": 3.07,
+        "safety_factor_pla": 4.13
+      },
+      {
+        "label": "TOP-HEAVY: Top 33 CDs Only",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 6.55,
+        "cog_mm": [
+          -0.3,
+          -13.3,
+          709.4
+        ],
+        "tip_angles_deg": {
+          "backward": 14.7,
+          "forward": 16.7,
+          "lateral": 15.7,
+          "minimum": 14.7
+        },
+        "top_push_to_tip_n": {
+          "backward": 10.2,
+          "forward": 11.7,
+          "lateral": 10.9,
+          "minimum": 10.2,
+          "minimum_lbf": 2.29
+        },
+        "overturning_sf_10N_bump": 1.02,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.64,
+        "spine_stress_mpa": 0.18,
+        "safety_factor_pla": 70.37
+      },
+      {
+        "label": "TOP-HEAVY: Top 22 CDs Only",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 5.45,
+        "cog_mm": [
+          0.0,
+          -19.1,
+          706.4
+        ],
+        "tip_angles_deg": {
+          "backward": 14.4,
+          "forward": 17.2,
+          "lateral": 15.8,
+          "minimum": 14.4
+        },
+        "top_push_to_tip_n": {
+          "backward": 8.2,
+          "forward": 10.0,
+          "lateral": 9.1,
+          "minimum": 8.2,
+          "minimum_lbf": 1.85
+        },
+        "overturning_sf_10N_bump": 0.82,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.68,
+        "spine_stress_mpa": 0.19,
+        "safety_factor_pla": 66.5
+      },
+      {
+        "label": "TOP-HEAVY: Top 11 CDs Only",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 4.35,
+        "cog_mm": [
+          -0.5,
+          -22.8,
+          654.9
+        ],
+        "tip_angles_deg": {
+          "backward": 15.1,
+          "forward": 18.8,
+          "lateral": 16.9,
+          "minimum": 15.1
+        },
+        "top_push_to_tip_n": {
+          "backward": 6.4,
+          "forward": 8.1,
+          "lateral": 7.2,
+          "minimum": 6.4,
+          "minimum_lbf": 1.45
+        },
+        "overturning_sf_10N_bump": 0.64,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.61,
+        "spine_stress_mpa": 0.17,
+        "safety_factor_pla": 73.56
+      },
+      {
+        "label": "EXTREME TOP-HEAVY: 16 Fatboxes (6.08kg)",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 9.33,
+        "cog_mm": [
+          14.3,
+          -11.1,
+          773.6
+        ],
+        "tip_angles_deg": {
+          "backward": 13.7,
+          "forward": 15.3,
+          "lateral": 13.5,
+          "minimum": 13.5
+        },
+        "top_push_to_tip_n": {
+          "backward": 14.7,
+          "forward": 16.4,
+          "lateral": 14.4,
+          "minimum": 14.4,
+          "minimum_lbf": 3.25
+        },
+        "overturning_sf_10N_bump": 1.44,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.82,
+        "spine_stress_mpa": 0.23,
+        "safety_factor_pla": 54.62
+      },
+      {
+        "label": "ONE-SIDED: 33 Left-Lip CDs Only",
+        "height_mm": 1177.3,
+        "height_ft": 3.86,
+        "total_mass_kg": 6.55,
+        "cog_mm": [
+          11.1,
+          1.9,
+          564.6
+        ],
+        "tip_angles_deg": {
+          "backward": 19.7,
+          "forward": 19.3,
+          "lateral": 18.5,
+          "minimum": 18.5
+        },
+        "top_push_to_tip_n": {
+          "backward": 11.0,
+          "forward": 10.8,
+          "lateral": 10.3,
+          "minimum": 10.3,
+          "minimum_lbf": 2.32
+        },
+        "overturning_sf_10N_bump": 1.03,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.17,
+        "spine_stress_mpa": 0.05,
+        "safety_factor_pla": 270.72
+      },
+      {
+        "label": "Tall 7-seg (4.47 ft): Full 77 CDs",
+        "height_mm": 1363.3,
+        "height_ft": 4.47,
+        "total_mass_kg": 11.39,
         "cog_mm": [
           0.2,
-          -39.7,
-          694.4
+          0.1,
+          682.9
         ],
         "tip_angles_deg": {
-          "backward": 9.8,
-          "forward": 16.0,
-          "lateral": 13.0,
-          "minimum": 9.8
+          "backward": 16.3,
+          "forward": 16.3,
+          "lateral": 16.3,
+          "minimum": 16.3
         },
-        "dovetail_stress_mpa": 2.62,
-        "spine_stress_mpa": 0.74,
-        "safety_factor_pla": 17.19
+        "top_push_to_tip_n": {
+          "backward": 16.4,
+          "forward": 16.4,
+          "lateral": 16.4,
+          "minimum": 16.4,
+          "minimum_lbf": 3.69
+        },
+        "overturning_sf_10N_bump": 1.64,
+        "tip_sway_mm": 0.0,
+        "dovetail_stress_mpa": 0.4,
+        "spine_stress_mpa": 0.11,
+        "safety_factor_pla": 111.98
+      }
+    ],
+    "tall_7seg_top22_check": {
+      "label": "Tall 7-seg TOP-HEAVY: Top 22 CDs Only",
+      "height_mm": 1363.3,
+      "height_ft": 4.47,
+      "total_mass_kg": 5.89,
+      "cog_mm": [
+        0.0,
+        -32.1,
+        818.0
+      ],
+      "tip_angles_deg": {
+        "backward": 11.6,
+        "forward": 15.8,
+        "lateral": 13.7,
+        "minimum": 11.6
+      },
+      "top_push_to_tip_n": {
+        "backward": 7.1,
+        "forward": 9.8,
+        "lateral": 8.5,
+        "minimum": 7.1,
+        "minimum_lbf": 1.6
+      },
+      "overturning_sf_10N_bump": 0.71,
+      "tip_sway_mm": 0.0,
+      "dovetail_stress_mpa": 1.1,
+      "spine_stress_mpa": 0.31,
+      "safety_factor_pla": 40.98
+    },
+    "per_joint_extreme_top_heavy_20N_bump": [
+      {
+        "joint_index": 0,
+        "location": "Base plinth socket",
+        "z_local_mm": 0.0,
+        "moment_nmm": 27928.2,
+        "dovetail_stress_mpa": 13.51,
+        "safety_factor_pla": 3.33
+      },
+      {
+        "joint_index": 1,
+        "location": "Seg 0 -> Seg 1",
+        "z_local_mm": 187.0,
+        "moment_nmm": 23042.8,
+        "dovetail_stress_mpa": 11.15,
+        "safety_factor_pla": 4.04
+      },
+      {
+        "joint_index": 2,
+        "location": "Seg 1 -> Seg 2",
+        "z_local_mm": 374.0,
+        "moment_nmm": 18157.4,
+        "dovetail_stress_mpa": 8.79,
+        "safety_factor_pla": 5.12
+      },
+      {
+        "joint_index": 3,
+        "location": "Seg 2 -> Seg 3",
+        "z_local_mm": 561.0,
+        "moment_nmm": 13272.1,
+        "dovetail_stress_mpa": 6.42,
+        "safety_factor_pla": 7.01
+      },
+      {
+        "joint_index": 4,
+        "location": "Seg 3 -> Seg 4",
+        "z_local_mm": 748.0,
+        "moment_nmm": 8386.7,
+        "dovetail_stress_mpa": 4.06,
+        "safety_factor_pla": 11.09
+      },
+      {
+        "joint_index": 5,
+        "location": "Seg 4 -> Seg 5",
+        "z_local_mm": 935.0,
+        "moment_nmm": 3719.5,
+        "dovetail_stress_mpa": 1.8,
+        "safety_factor_pla": 25.0
       }
     ]
   }

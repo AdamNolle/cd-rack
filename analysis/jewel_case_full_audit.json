@@ -1,0 +1,42 @@
+{
+  "rack_version": "v4.0",
+  "total_slots": 66,
+  "clearances_mm": {
+    "slot_pitch_mm": 17.0,
+    "clear_slot_height_mm": 12.4,
+    "headroom_iso_10_4_mm": 2.0,
+    "headroom_vintage_10_8_mm": 1.6,
+    "lip_to_next_shelf_underside_mm": 5.4,
+    "plinth_top_to_bottom_shelf_k0_mm": 6.08,
+    "shelf_depth_mm": 114.0,
+    "depth_support_pct": 91.2,
+    "front_finger_grab_overhang_mm": 11.0,
+    "open_side_overhang_mm": 44.0,
+    "case_cog_margin_inside_outer_u_arm_mm": 27.0,
+    "dovetail_to_shelf_hole_wall_mm": 13.9
+  },
+  "iso_standard_jewel_case": {
+    "dims_mm": [
+      142.0,
+      125.0,
+      10.4
+    ],
+    "slots_tested": 66,
+    "seated_collisions": [],
+    "swept_pullout_collisions": [],
+    "passed": true
+  },
+  "vintage_thick_jewel_case": {
+    "dims_mm": [
+      142.5,
+      125.5,
+      10.8
+    ],
+    "slots_tested": 66,
+    "seated_collisions": [],
+    "swept_pullout_collisions": [],
+    "passed": true
+  },
+  "design_changes_needed": false,
+  "all_passed": true
+}

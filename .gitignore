@@ -1,5 +1,11 @@
 slicer_verification/*.gcode
 *.blend1
+*.wav
 .DS_Store
+scripts/__pycache__/
 renders/anim_frames/
 renders/anim_test_frame_*.png
+renders/instr_frames/
+renders/instr_overlay_frames/
+renders/instr_test_*.png
+renders/cd_artwork/
