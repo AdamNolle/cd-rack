@@ -50,6 +50,11 @@ def load_slicer_masses_kg():
     m_seg = p["tower_segment"]["pla_mass_g"] / 1000.0
     m_top = p["tower_top"]["pla_mass_g"] / 1000.0
     m_shelf = 0.5 * (p["u_shelf_left_lip"]["pla_mass_g"] + p["u_shelf_right_lip"]["pla_mass_g"]) / 1000.0
+    m_dvd_shelf = (
+        0.5 * (p["u_shelf_dvd_left_lip"]["pla_mass_g"] + p["u_shelf_dvd_right_lip"]["pla_mass_g"]) / 1000.0
+        if "u_shelf_dvd_left_lip" in p and "u_shelf_dvd_right_lip" in p
+        else 0.029
+    )
     return {
         "base": m_base,
         "base_hub": m_hub,
@@ -58,6 +63,7 @@ def load_slicer_masses_kg():
         "seg": m_seg,
         "top": m_top,
         "shelf": m_shelf,
+        "dvd_shelf": m_dvd_shelf,
     }
 
 
@@ -671,6 +677,175 @@ def run_model_d_tower_and_cog(masses):
     }
 
 
+def run_model_e_dvd_bluray_shelf_fea(masses):
+    """
+    3D Hex8 FEA of the asymmetric DVD/Blu-ray U-shelf (X in [-67, +52], Y in [-28, +124], Z in [0, 11.6])
+    plus lateral balance margins and 6-seg tipping checks (33 single DVDs & 66 stacked DVDs).
+    """
+    dx, dy, dz = 2.0, 4.0, 1.5333
+    x0, y0 = -67.0, -28.0
+    nx, ny, nz = 60, 38, 7  # X: -67..+53, Y: -28..+124
+    mask = np.zeros((nx, ny, nz), dtype=bool)
+    for i in range(nx):
+        xc = x0 + (i + 0.5) * dx
+        for j in range(ny):
+            yc = y0 + (j + 0.5) * dy
+            for k in range(nz):
+                if k < 3:
+                    is_tenon = yc <= 0.0 and ((-48.0 <= xc <= -37.0) or (37.0 <= xc <= 48.0))
+                    is_right_arm = yc > 0.0 and (35.0 <= xc <= 52.0)
+                    is_left_arm = yc > 0.0 and (-67.0 <= xc <= -53.0)
+                    is_crossbar = yc >= 110.0 and (-67.0 <= xc <= 52.0)
+                    is_shoulder = 0.0 < yc <= 14.0 and (-67.0 <= xc <= -35.0)
+                    if is_tenon or is_right_arm or is_left_arm or is_crossbar or is_shoulder:
+                        mask[i, j, k] = True
+                else:
+                    if yc >= 0.0 and (49.0 <= xc <= 52.0):
+                        mask[i, j, k] = True
+
+    def nidx(i, j, k):
+        return (i * (ny + 1) + j) * (nz + 1) + k
+
+    fixed = []
+    for i in range(nx + 1):
+        xn = x0 + i * dx
+        for j in range(ny + 1):
+            yn = y0 + j * dy
+            if yn <= 0.0 and ((-49.0 <= xn <= -36.0) or (36.0 <= xn <= 49.0)):
+                for k in range(4):
+                    if (yn >= -4.0 and k == 0) or (yn <= -20.0 and k == 3):
+                        fixed.append((nidx(i, j, k), 2))
+                    if abs(yn) <= 0.5:
+                        fixed.append((nidx(i, j, k), 1))
+                    if abs(yn + 24.0) <= 2.5 and (abs(xn - 42.5) <= 2.5 or abs(xn + 42.5) <= 2.5):
+                        fixed.append((nidx(i, j, k), 0))
+
+    tilt = math.radians(TILT_DEG)
+
+    def load_nodes(mass_kg, x_center, width_x):
+        W = mass_kg * 9.81
+        Fz, Fy = -W * math.cos(tilt), -W * math.sin(tilt)
+        x_lo, x_hi = max(-67.0, x_center - width_x / 2.0), min(49.0, x_center + width_x / 2.0)
+        cand = []
+        for i in range(nx + 1):
+            xn = x0 + i * dx
+            if not (x_lo <= xn <= x_hi):
+                continue
+            for j in range(ny + 1):
+                yn = y0 + j * dy
+                on_floor = (
+                    (8.0 <= yn <= 122.0 and ((35.0 <= xn <= 49.0) or (-67.0 <= xn <= -53.0)))
+                    or (110.0 <= yn <= 122.0 and -67.0 <= xn <= 49.0)
+                    or (8.0 <= yn <= 14.0 and -67.0 <= xn <= -35.0)
+                )
+                if on_floor:
+                    cand.append((i, j, 2, xn))
+        xs = np.array([c[3] for c in cand])
+        x_m = float(np.mean(xs))
+        var_x = float(np.var(xs)) + 1e-6
+        w = 1.0 + ((min(max(x_center, -58.0), 40.0) - x_m) / var_x) * (xs - x_m)
+        w = np.clip(w, 0.1, None)
+        w /= np.sum(w)
+        return [(nidx(i, j, k), np.array([0.0, Fy * w[idx], Fz * w[idx]])) for idx, (i, j, k, _) in enumerate(cand)]
+
+    cases = {
+        "standard_dvd_120g": load_nodes(0.120, -46.0, 190.0),
+        "standard_bluray_100g": load_nodes(0.100, -36.75, 171.5),
+        "collector_multidisc_450g": load_nodes(0.450, -51.0, 200.0),
+        "abuse_overload_2000g": load_nodes(2.000, -46.0, 190.0),
+    }
+    res = {}
+    for k, f in cases.items():
+        sol = solve_voxel_hex8(mask, dx, dy, dz, MAT_PLA["E"], MAT_PLA["nu"], fixed, {}, f)
+        res[k] = {
+            "elements": sol["n_elements"],
+            "max_deflection_mm": round(sol["max_disp_mm"], 3),
+            "max_von_mises_mpa": round(sol["max_vm_mpa"], 3),
+            "safety_factor_pla": round(MAT_PLA["sigma_y_xy"] / max(sol["max_vm_mpa"], 1e-6), 2),
+        }
+
+    yield_n = (2.0 * 9.81) * (MAT_PLA["sigma_y_xy"] / res["abuse_overload_2000g"]["max_von_mises_mpa"])
+
+    # Lateral balance margins inside outer left edge X = -67.0 mm (right-lip shelf)
+    balance_margins = {
+        "dvd_190mm_margin_mm": round(-46.0 - (-67.0), 2),
+        "bluray_171_5mm_margin_mm": round(-36.75 - (-67.0), 2),
+        "collector_200mm_margin_mm": round(-51.0 - (-67.0), 2),
+        "cd_142mm_margin_mm": round(-22.0 - (-67.0), 2),
+    }
+
+    # 6-seg tower footprint & tipping checks for 2-pitch DVD/Blu-ray loads
+    def t2w(xl, yl, zl):
+        return (
+            xl,
+            SEAT_Y + yl * math.cos(tilt) - zl * math.sin(tilt),
+            SEAT_Z + yl * math.sin(tilt) + zl * math.cos(tilt),
+        )
+
+    y_bot_dvd_front = t2w(0.0, 14.0 + 135.0, 10.0)[1]
+    base_front_margin = round(BASE_R - y_bot_dvd_front, 1)
+
+    def dvd_tip_scenario(label, cases_per_shelf, m_case=0.120, h_case=14.0):
+        items = [(masses["base"], 0.0, 0.0, 10.0)]
+        for s in range(6):
+            items.append((masses["top"] if s == 5 else masses["seg"], *t2w(0.0, 0.0, (s + 0.5) * SEG_LEN)))
+        for idx, k in enumerate(range(0, 66, 2)):
+            side = -1.0 if (idx % 2 == 0) else 1.0  # left-lip on even idx -> case CoG shifted toward +X
+            zs = 8.5 + k * 17.0
+            items.append((masses["dvd_shelf"], *t2w(side * 7.5, 50.0, zs)))
+            x_cg = -side * (49.0 - 190.0 / 2.0)  # lip at -49 -> CoG at +46
+            items.append((m_case * cases_per_shelf, *t2w(x_cg, 14.0 + 135.0 / 2.0, zs + 4.6 + (h_case * cases_per_shelf) / 2.0)))
+        M = sum(it[0] for it in items)
+        xcg = sum(it[0] * it[1] for it in items) / M
+        ycg = sum(it[0] * it[2] for it in items) / M
+        zcg = sum(it[0] * it[3] for it in items) / M
+        tip_b = math.degrees(math.atan2(BASE_R + ycg, zcg))
+        tip_f = math.degrees(math.atan2(BASE_R - ycg, zcg))
+        tip_x = math.degrees(math.atan2(BASE_R - abs(xcg), zcg))
+        h_top = SEAT_Z + 6 * SEG_LEN * math.cos(tilt)
+        f_min = min(
+            M * 9.81 * (BASE_R + ycg) / h_top,
+            M * 9.81 * (BASE_R - ycg) / h_top,
+            M * 9.81 * (BASE_R - abs(xcg)) / h_top,
+        )
+        return {
+            "label": label,
+            "total_mass_kg": round(M, 2),
+            "cog_mm": [round(xcg, 1), round(ycg, 1), round(zcg, 1)],
+            "tip_angles_deg": {
+                "backward": round(tip_b, 1),
+                "forward": round(tip_f, 1),
+                "lateral": round(tip_x, 1),
+                "minimum": round(min(tip_b, tip_f, tip_x), 1),
+            },
+            "min_top_push_to_tip_n": round(f_min, 1),
+        }
+
+    tip_33 = dvd_tip_scenario("33 Single DVDs (2-pitch, alt L/R)", 1)
+    tip_66 = dvd_tip_scenario("66 Stacked DVDs (2 per shelf, 2-pitch, alt L/R)", 2)
+    dvd_passed = bool(
+        res["standard_dvd_120g"]["safety_factor_pla"] >= 20.0
+        and res["standard_dvd_120g"]["max_deflection_mm"] <= 0.6
+        and res["standard_bluray_100g"]["safety_factor_pla"] >= 20.0
+        and res["collector_multidisc_450g"]["safety_factor_pla"] >= 10.0
+        and tip_33["tip_angles_deg"]["minimum"] >= 14.0
+        and tip_66["tip_angles_deg"]["minimum"] >= 14.0
+        and base_front_margin > 0.0
+    )
+
+    return {
+        **res,
+        "estimated_single_shelf_yield_load": {
+            "yield_force_n": round(yield_n, 1),
+            "yield_mass_kg": round(yield_n / 9.81, 2),
+        },
+        "balance_margins_mm": balance_margins,
+        "bottom_135mm_case_front_margin_inside_rim_mm": base_front_margin,
+        "tip_scenarios": [tip_33, tip_66],
+        "passed": dvd_passed,
+    }
+
+
 def make_plots(ra, rb, rc, rd):
     plt.rcParams.update({"font.size": 9.5, "axes.grid": True, "grid.alpha": 0.28})
     fig, axes = plt.subplots(2, 2, figsize=(14, 9.8), dpi=180)
@@ -755,6 +930,7 @@ def main():
     rb = run_model_b_v4_friction_connectors_fea()
     rc = run_model_c_base_fea(masses)
     rd = run_model_d_tower_and_cog(masses)
+    re_dvd = run_model_e_dvd_bluray_shelf_fea(masses)
 
     out = {
         "version": "v4.0",
@@ -764,6 +940,7 @@ def main():
         "model_b_v4_connectors": rb,
         "model_c_base_fea": rc,
         "model_d_tower_and_cog": rd,
+        "model_e_dvd_bluray_shelf_fea": re_dvd,
     }
     (ANALYSIS_DIR / "engineering_results.json").write_text(json.dumps(out, indent=2))
     make_plots(ra, rb, rc, rd)
@@ -773,6 +950,7 @@ def main():
     min_joint_sf = min(j["safety_factor_pla"] for j in rd["per_joint_extreme_top_heavy_20N_bump"])
     passed = bool(
         rb["design_target_passed"]
+        and re_dvd["passed"]
         and rd["footprint_containment"]["all_inside_base_footprint"]
         and min_tip_all >= 11.0
         and min_tip_7_top22 >= 11.0
@@ -805,6 +983,12 @@ def main():
         "tall_7seg_top22_deg": min_tip_7_top22,
         "min_tip_angle_across_all_scenarios_deg": min(min_tip_all, min_tip_7_top22),
         "min_joint_sf_extreme_20N_bump": min_joint_sf,
+        "dvd_bluray_shelf_passed": re_dvd["passed"],
+        "dvd_120g_deflection_mm": re_dvd["standard_dvd_120g"]["max_deflection_mm"],
+        "dvd_120g_SF": re_dvd["standard_dvd_120g"]["safety_factor_pla"],
+        "dvd_shelf_yield_kg": re_dvd["estimated_single_shelf_yield_load"]["yield_mass_kg"],
+        "dvd_33_single_min_tip_deg": re_dvd["tip_scenarios"][0]["tip_angles_deg"]["minimum"],
+        "dvd_66_stacked_min_tip_deg": re_dvd["tip_scenarios"][1]["tip_angles_deg"]["minimum"],
         "passed": passed,
     }
     print(json.dumps(summary, indent=2))

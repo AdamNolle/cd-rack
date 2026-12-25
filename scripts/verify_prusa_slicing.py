@@ -44,6 +44,8 @@ PARTS = [
     "tower_top",
     "u_shelf_right_lip",
     "u_shelf_left_lip",
+    "u_shelf_dvd_right_lip",
+    "u_shelf_dvd_left_lip",
     "tolerance_tension_coupon",
 ]
 
@@ -297,6 +299,20 @@ def main():
             shelf_pair_stl,
         )
 
+        # Combined plate C: 1x u_shelf_dvd_left_lip + 1x u_shelf_dvd_right_lip (6 mm gap -> 244 x 159 mm)
+        dvd_l_stl = STL_DIR / "u_shelf_dvd_left_lip.stl"
+        dvd_r_stl = STL_DIR / "u_shelf_dvd_right_lip.stl"
+        m_dvd = trimesh.load_mesh(str(dvd_l_stl), force="mesh")
+        dvd_sx = float(m_dvd.bounds[1][0] - m_dvd.bounds[0][0])
+        dvd_pair_stl = tmp / "plate_u_shelves_dvd_1L_1R.stl"
+        dvd_pair_size = make_combined_plate_stl(
+            [
+                (dvd_l_stl, 0.0, 0.0, 0.0),
+                (dvd_r_stl, dvd_sx + 6.0, 0.0, 0.0),
+            ],
+            dvd_pair_stl,
+        )
+
         plate_defs = [
             {
                 "id": "00_calibration_tool_print_first",
@@ -394,6 +410,37 @@ def main():
                 "extra_args": [],
                 "part_key": None,
                 "plate_size_override": shelf_pair_size,
+            },
+            {
+                "id": "09_u_shelf_dvd_left_lip_x1",
+                "filename": "09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode",
+                "stl": STL_DIR / "u_shelf_dvd_left_lip.stl",
+                "contents": "1x standalone DVD/Blu-ray left-lip U-shelf (2-pitch spacing)",
+                "qty_6seg": 0,
+                "optional": True,
+                "extra_args": [],
+                "part_key": "u_shelf_dvd_left_lip",
+            },
+            {
+                "id": "10_u_shelf_dvd_right_lip_x1",
+                "filename": "10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode",
+                "stl": STL_DIR / "u_shelf_dvd_right_lip.stl",
+                "contents": "1x standalone DVD/Blu-ray right-lip U-shelf (2-pitch spacing)",
+                "qty_6seg": 0,
+                "optional": True,
+                "extra_args": [],
+                "part_key": "u_shelf_dvd_right_lip",
+            },
+            {
+                "id": "11_u_shelves_dvd_pair_1L_1R",
+                "filename": "11_u_shelves_dvd_pair_1L_1R_MK3S_ELEGOO_PLA.gcode",
+                "stl": dvd_pair_stl,
+                "contents": "1x left-lip + 1x right-lip DVD/Blu-ray U-shelf pair (optional add-on)",
+                "qty_6seg": 0,
+                "optional": True,
+                "extra_args": ["--skirts", "0"],
+                "part_key": None,
+                "plate_size_override": dvd_pair_size,
             },
         ]
 
@@ -533,6 +580,22 @@ def main():
         "3_25_ft_5seg": bom_calc(5, 45),
         "3_86_ft_6seg_hero": bom_calc(6, 54),
         "4_47_ft_7seg_tall": bom_calc(7, 63),
+    }
+    report["dvd_bluray_addon"] = {
+        "fits_existing_tower": True,
+        "recommended_pitch": "2 pitches (34.0 mm center-to-center, 29.4 mm clear height)",
+        "left_lip_mass_g": p["u_shelf_dvd_left_lip"]["pla_mass_g"],
+        "left_lip_time": p["u_shelf_dvd_left_lip"]["estimated_print_time"],
+        "right_lip_mass_g": p["u_shelf_dvd_right_lip"]["pla_mass_g"],
+        "right_lip_time": p["u_shelf_dvd_right_lip"]["estimated_print_time"],
+        "pair_plate_mass_g": report["gcode_plates"]["11_u_shelves_dvd_pair_1L_1R"]["pla_mass_g"],
+        "pair_plate_time": report["gcode_plates"]["11_u_shelves_dvd_pair_1L_1R"]["estimated_print_time"],
+        "pair_plate_size_mm": report["gcode_plates"]["11_u_shelves_dvd_pair_1L_1R"]["plate_size_mm"],
+        "all_33_shelves_6seg_mass_g": round(
+            16 * (p["u_shelf_dvd_left_lip"]["pla_mass_g"] or 0.0)
+            + 17 * (p["u_shelf_dvd_right_lip"]["pla_mass_g"] or 0.0),
+            1,
+        ),
     }
     report["filament_savings_vs_v1_6seg_pct"] = round(
         100.0 * (4142.0 - report["configurations"]["3_86_ft_6seg_hero"]["total_pla_g"]) / 4142.0, 1

@@ -217,6 +217,58 @@
       "estimated_minutes": 101.4,
       "passed": true
     },
+    "u_shelf_dvd_left_lip": {
+      "stl_file": "stl/u_shelf_dvd_left_lip.stl",
+      "gcode_file": "gcode/09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode",
+      "size_mm": [
+        119.0,
+        159.0,
+        11.6
+      ],
+      "min_z_mm": 0.0,
+      "volume_cm3": 30.63,
+      "facets": 300,
+      "parts_shells": 1,
+      "manifold": true,
+      "fits_mk3s_bed": true,
+      "flat_on_bed": true,
+      "no_supports_needed": true,
+      "perimeters": 3,
+      "filament_mm": 8316.5,
+      "filament_cm3": 20.0,
+      "pla_mass_g": 25.2,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 55m 41s",
+      "estimated_minutes": 115.7,
+      "passed": true
+    },
+    "u_shelf_dvd_right_lip": {
+      "stl_file": "stl/u_shelf_dvd_right_lip.stl",
+      "gcode_file": "gcode/10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode",
+      "size_mm": [
+        119.0,
+        159.0,
+        11.6
+      ],
+      "min_z_mm": 0.0,
+      "volume_cm3": 30.63,
+      "facets": 300,
+      "parts_shells": 1,
+      "manifold": true,
+      "fits_mk3s_bed": true,
+      "flat_on_bed": true,
+      "no_supports_needed": true,
+      "perimeters": 3,
+      "filament_mm": 8321.5,
+      "filament_cm3": 20.02,
+      "pla_mass_g": 25.2,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 55m 43s",
+      "estimated_minutes": 115.7,
+      "passed": true
+    },
     "base_hollow_arc": {
       "stl_file": "stl/base_hollow_arc.stl",
       "gcode_file": "gcode/03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode",
@@ -523,8 +575,8 @@
       "pla_mass_g": 44.0,
       "layers": 58,
       "support_toolpaths": 0,
-      "estimated_print_time": "3h 23m 39s",
-      "estimated_minutes": 203.7,
+      "estimated_print_time": "3h 23m 38s",
+      "estimated_minutes": 203.6,
       "extrusion_bounds_mm": {
         "x": [
           16.78,
@@ -533,6 +585,106 @@
         "y": [
           27.28,
           182.72
+        ],
+        "max_z": 11.6
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "09_u_shelf_dvd_left_lip_x1": {
+      "file": "gcode/09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x standalone DVD/Blu-ray left-lip U-shelf (2-pitch spacing)",
+      "qty_for_6seg_build": 0,
+      "optional_or_extra": true,
+      "perimeters": 3,
+      "brim_width_mm": 0.0,
+      "plate_size_mm": null,
+      "file_size_mb": 0.93,
+      "filament_mm": 8316.5,
+      "filament_cm3": 20.0,
+      "pla_mass_g": 25.2,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 55m 41s",
+      "estimated_minutes": 115.7,
+      "extrusion_bounds_mm": {
+        "x": [
+          62.28,
+          187.72
+        ],
+        "y": [
+          22.28,
+          187.72
+        ],
+        "max_z": 11.6
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "10_u_shelf_dvd_right_lip_x1": {
+      "file": "gcode/10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x standalone DVD/Blu-ray right-lip U-shelf (2-pitch spacing)",
+      "qty_for_6seg_build": 0,
+      "optional_or_extra": true,
+      "perimeters": 3,
+      "brim_width_mm": 0.0,
+      "plate_size_mm": null,
+      "file_size_mb": 0.94,
+      "filament_mm": 8321.5,
+      "filament_cm3": 20.02,
+      "pla_mass_g": 25.2,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 55m 43s",
+      "estimated_minutes": 115.7,
+      "extrusion_bounds_mm": {
+        "x": [
+          62.28,
+          187.72
+        ],
+        "y": [
+          22.28,
+          187.72
+        ],
+        "max_z": 11.6
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true
+    },
+    "11_u_shelves_dvd_pair_1L_1R": {
+      "file": "gcode/11_u_shelves_dvd_pair_1L_1R_MK3S_ELEGOO_PLA.gcode",
+      "contents": "1x left-lip + 1x right-lip DVD/Blu-ray U-shelf pair (optional add-on)",
+      "qty_for_6seg_build": 0,
+      "optional_or_extra": true,
+      "perimeters": 3,
+      "brim_width_mm": 0.0,
+      "plate_size_mm": [
+        244.0,
+        159.0,
+        11.6
+      ],
+      "file_size_mb": 1.85,
+      "filament_mm": 16572.9,
+      "filament_cm3": 39.86,
+      "pla_mass_g": 50.2,
+      "layers": 58,
+      "support_toolpaths": 0,
+      "estimated_print_time": "3h 50m 55s",
+      "estimated_minutes": 230.9,
+      "extrusion_bounds_mm": {
+        "x": [
+          3.23,
+          246.78
+        ],
+        "y": [
+          25.73,
+          184.28
         ],
         "max_z": 11.6
       },
@@ -602,6 +754,22 @@
       "total_print_hours": 275.6
     }
   },
+  "dvd_bluray_addon": {
+    "fits_existing_tower": true,
+    "recommended_pitch": "2 pitches (34.0 mm center-to-center, 29.4 mm clear height)",
+    "left_lip_mass_g": 25.2,
+    "left_lip_time": "1h 55m 41s",
+    "right_lip_mass_g": 25.2,
+    "right_lip_time": "1h 55m 43s",
+    "pair_plate_mass_g": 50.2,
+    "pair_plate_time": "3h 50m 55s",
+    "pair_plate_size_mm": [
+      244.0,
+      159.0,
+      11.6
+    ],
+    "all_33_shelves_6seg_mass_g": 831.6
+  },
   "filament_savings_vs_v1_6seg_pct": 27.9,
-  "gcode_total_size_mb": 42.5
+  "gcode_total_size_mb": 46.22
 }
