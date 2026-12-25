@@ -54,6 +54,10 @@ U_THICKNESS = 4.6
 LIP_HEIGHT = 7.0
 LIP_THICKNESS = 3.0
 
+# DVD / Blu-ray extended U-shelf geometry (same tower & tenons, 2-pitch spacing)
+DVD_U_DEPTH = 124.0
+DVD_OPEN_EXT = 18.0
+
 # 35.0 mm 100% SOLID friction-fit tenon (7.0 mm rear extension + tactile rear stopper!)
 PRONG_TOTAL_LEN = 35.0
 PRONG_CORE_HALF_W = 5.45
@@ -401,6 +405,39 @@ def u_shelf_part(lip_side: str = "right") -> m3d.Manifold:
     return shelf
 
 
+def u_shelf_dvd_part(lip_side: str = "right") -> m3d.Manifold:
+    """
+    DVD / Blu-ray extended U-shelf (119 x 159 x 11.6 mm overall).
+    Plugs into the exact same tower holes (+/-42.5 mm) with identical 35.0 mm
+    100% solid friction-fit tenons. Use on 2-pitch (29.4 mm clear) spacing.
+    """
+    right_outer_x = U_SUPPORT_WIDTH / 2.0                    # +49.0
+    dvd_left_outer_x = -U_SUPPORT_WIDTH / 2.0 - DVD_OPEN_EXT # -67.0
+    dvd_floor_span = U_SUPPORT_WIDTH + DVD_OPEN_EXT          # 116.0
+
+    # 1. Asymmetric solid flat-top U-cradle floor (Z in [0, 4.6])
+    floor_cs = (
+        cs_rect(ARM_INNER_X, 0.0, right_outer_x + LIP_THICKNESS, DVD_U_DEPTH)
+        + cs_rect(dvd_left_outer_x, 0.0, dvd_left_outer_x + U_ARM_WIDTH, DVD_U_DEPTH)
+        + cs_rect(dvd_left_outer_x, DVD_U_DEPTH - U_ARM_WIDTH, dvd_left_outer_x + dvd_floor_span + LIP_THICKNESS, DVD_U_DEPTH)
+        + cs_rect(dvd_left_outer_x, 0.0, -ARM_INNER_X, U_ARM_WIDTH)
+    )
+    floor = m3d.Manifold.extrude(floor_cs, U_THICKNESS)
+
+    # 2. Squared-off right-side retaining lip
+    lip = cube(LIP_THICKNESS, DVD_U_DEPTH, LIP_HEIGHT + 0.02).translate(
+        [right_outer_x, 0.0, U_THICKNESS - 0.02]
+    )
+
+    # 3. Twin 35.0 mm 100% SOLID friction-fit tenons (7.0 mm rear extension + stopper)
+    prong = m3d.Manifold.extrude(single_friction_prong_2d(), U_THICKNESS)
+    shelf = floor + lip + prong.translate([-HOLE_CENTER_X, 0, 0]) + prong.translate([HOLE_CENTER_X, 0, 0])
+
+    if lip_side == "left":
+        shelf = shelf.mirror([1, 0, 0])
+    return shelf
+
+
 # ============================================================================
 # Anti-Tipping 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs
 # ============================================================================
@@ -567,11 +604,13 @@ def main():
         ("tower_top", lambda: tower_print_oriented(is_top=True)),
         ("u_shelf_right_lip", lambda: u_shelf_part(lip_side="right")),
         ("u_shelf_left_lip", lambda: u_shelf_part(lip_side="left")),
+        ("u_shelf_dvd_right_lip", lambda: u_shelf_dvd_part(lip_side="right")),
+        ("u_shelf_dvd_left_lip", lambda: u_shelf_dvd_part(lip_side="left")),
         ("tolerance_tension_coupon", tolerance_tension_coupon_part),
     ]
     for name, fn in builders:
         export_part(name, fn())
-    print("ALL 8 V4.0 STLS EXPORTED TO:", STL_DIR)
+    print(f"ALL {len(builders)} V4.0 STLS EXPORTED TO:", STL_DIR)
 
 
 if __name__ == "__main__":

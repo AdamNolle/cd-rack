@@ -25,6 +25,7 @@
 /* [Build Target] */
 // "assembly", "base_center_hub", "base_side_junction", "base_hollow_arc",
 // "tower_segment", "tower_top", "u_shelf_right_lip", "u_shelf_left_lip",
+// "u_shelf_dvd_right_lip", "u_shelf_dvd_left_lip",
 // "tolerance_tension_coupon", "parts_plate"
 part = "assembly";
 
@@ -67,6 +68,10 @@ u_arm_width = 14.0;          // Arm width -> 70 mm central gap (< 80 mm Mini-CD)
 u_thickness = 4.6;           // Solid flat-top shelf & tenon Z thickness (mm = 23 x 0.20 mm layers)
 lip_height = 7.0;            // One-sided retaining lip height above floor (mm)
 lip_thickness = 3.0;         // One-sided retaining lip wall thickness (mm)
+
+/* [DVD / Blu-ray Extended U-Shelf Geometry (Same Tower & Tenons, 2-Pitch Spacing)] */
+dvd_u_depth = 124.0;         // +10 mm deeper than CD shelf -> 11 mm front overhang on 135 mm cases
+dvd_open_ext = 18.0;         // Extends open side to -67 mm (116 mm floor, 119 mm total width)
 
 /* [35 mm 100% Solid Friction-Fit Tenon Geometry (7 mm Rear Extension + Stopper)] */
 prong_total_len = 35.0;      // Extends 7.0 mm past 28.0 mm tower back face (matches 7 mm front lip)
@@ -478,6 +483,55 @@ module u_shelf_part(lip_side = "right") {
 }
 
 // ============================================================================
+// DVD / Blu-ray Extended U-Shelves (Left-Lip & Right-Lip)
+// Plugs into the exact same tower holes (+/-42.5 mm) and uses identical
+// 35.0 mm 100% solid friction-fit tenons. Install on 2-pitch (29.4 mm clear)
+// spacing for DVDs, Blu-rays, 4K UHDs, Steelbooks, and multi-disc boxes.
+// ============================================================================
+module u_shelf_dvd_right_lip_part() {
+    right_outer_x = u_support_width / 2;                    // +49.0 mm
+    dvd_left_outer_x = -u_support_width / 2 - dvd_open_ext; // -67.0 mm
+    dvd_floor_span = u_support_width + dvd_open_ext;        // 116.0 mm
+
+    union() {
+        // 1. Asymmetric solid flat-top squared-off U-cradle floor (Z in [0, 4.6])
+        linear_extrude(height = u_thickness) {
+            // Right arm (under retaining lip)
+            translate([arm_inner_x, 0])
+                square([u_arm_width + lip_thickness, dvd_u_depth]);
+            // Extended left outer arm
+            translate([dvd_left_outer_x, 0])
+                square([u_arm_width, dvd_u_depth]);
+            // Front crossbar
+            translate([dvd_left_outer_x, dvd_u_depth - u_arm_width])
+                square([dvd_floor_span + lip_thickness, u_arm_width]);
+            // Rear-left shoulder bar (links left tenon at X=-42.5 to extended arm)
+            translate([dvd_left_outer_x, 0])
+                square([-arm_inner_x - dvd_left_outer_x, u_arm_width]);
+        }
+
+        // 2. Squared-off right-side retaining lip (X in [+49, +52], Y in [0, 124], Z in [4.6, 11.6])
+        translate([right_outer_x, 0.0, u_thickness - 0.02])
+            cube([lip_thickness, dvd_u_depth, lip_height + 0.02]);
+
+        // 3. Twin 35.0 mm 100% SOLID friction-fit tenons (7 mm rear extension + stopper)
+        for (sx = [-1, 1]) {
+            translate([sx * hole_center_x, 0, 0])
+                linear_extrude(height = u_thickness)
+                    single_friction_prong_2d();
+        }
+    }
+}
+
+module u_shelf_dvd_part(lip_side = "right") {
+    if (lip_side == "left") {
+        mirror([1, 0, 0]) u_shelf_dvd_right_lip_part();
+    } else {
+        u_shelf_dvd_right_lip_part();
+    }
+}
+
+// ============================================================================
 // Anti-Tipping 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs
 // ============================================================================
 module base_center_hub_part() {
@@ -721,6 +775,10 @@ if (part == "assembly") {
     u_shelf_part(lip_side = "right");
 } else if (part == "u_shelf_left_lip") {
     u_shelf_part(lip_side = "left");
+} else if (part == "u_shelf_dvd_right_lip") {
+    u_shelf_dvd_part(lip_side = "right");
+} else if (part == "u_shelf_dvd_left_lip") {
+    u_shelf_dvd_part(lip_side = "left");
 } else if (part == "tolerance_tension_coupon") {
     tolerance_tension_coupon_part();
 } else if (part == "parts_plate") {

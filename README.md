@@ -48,9 +48,12 @@ Sliced with PrusaSlicer 2.9.8 using [profiles/mk3s_elegoo_pla_black.ini](profile
 | [05_tower_top_x1_MK3S_ELEGOO_PLA.gcode](gcode/05_tower_top_x1_MK3S_ELEGOO_PLA.gcode) | `1` | `192.7 g` | `18h 29m 27s` | `12.45 MB` |
 | [06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional | `22.0 g` | `1h 41m 24s` | `0.84 MB` |
 | [07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional | `22.0 g` | `1h 41m 26s` | `0.85 MB` |
-| [08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode](gcode/08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode) | `27` (54 shelves) | `44.0 g` | `3h 23m 39s` | `1.68 MB` |
+| [08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode](gcode/08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode) | `27` (54 shelves) | `44.0 g` | `3h 23m 38s` | `1.68 MB` |
+| [09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional (DVD/BD) | `25.2 g` | `1h 55m 41s` | `0.93 MB` |
+| [10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional (DVD/BD) | `25.2 g` | `1h 55m 43s` | `0.94 MB` |
+| [11_u_shelves_dvd_pair_1L_1R_MK3S_ELEGOO_PLA.gcode](gcode/11_u_shelves_dvd_pair_1L_1R_MK3S_ELEGOO_PLA.gcode) | optional (1L+1R DVD/BD) | `50.2 g` | `3h 50m 55s` | `1.85 MB` |
 
-All 9 files (`42.50 MB` total) passed automated MK3S+ bed-bound checks (`X: 0..250`, `Y: 0..210`, `Z: 0..210`, including brims), header checks, and `0` support toolpaths. Report: [slicer_verification/prusa_mk3s_report.json](slicer_verification/prusa_mk3s_report.json).
+All 12 files (`46.22 MB` total) passed automated MK3S+ bed-bound checks (`X: 0..250`, `Y: 0..210`, `Z: 0..210`, including brims), header checks, and `0` support toolpaths. Report: [slicer_verification/prusa_mk3s_report.json](slicer_verification/prusa_mk3s_report.json).
 
 ## STL Parts & Build Sizes
 
@@ -63,6 +66,8 @@ All 9 files (`42.50 MB` total) passed automated MK3S+ bed-bound checks (`X: 0..2
 | [stl/tower_top.stl](stl/tower_top.stl) | `239.0 x 104.0 x 28.0` | `192.7 g` | `18h 29m` | `1` | `1` | `1` |
 | [stl/u_shelf_left_lip.stl](stl/u_shelf_left_lip.stl) | `101.0 x 149.0 x 11.6` | `22.0 g` | `1h 41m` | `23` | `27` | `32` |
 | [stl/u_shelf_right_lip.stl](stl/u_shelf_right_lip.stl) | `101.0 x 149.0 x 11.6` | `22.0 g` | `1h 41m` | `22` | `27` | `31` |
+| [stl/u_shelf_dvd_left_lip.stl](stl/u_shelf_dvd_left_lip.stl) | `119.0 x 159.0 x 11.6` | `25.2 g` | `1h 56m` | opt. | opt. | opt. |
+| [stl/u_shelf_dvd_right_lip.stl](stl/u_shelf_dvd_right_lip.stl) | `119.0 x 159.0 x 11.6` | `25.2 g` | `1h 56m` | opt. | opt. | opt. |
 | [stl/tolerance_tension_coupon.stl](stl/tolerance_tension_coupon.stl) | `132.0 x 57.0 x 28.0` | `29.3 g` | `2h 35m` | opt. | opt. | opt. |
 
 | Build | Height | Max Slots | Shelves Shown | Total PLA | 1 kg Spools | Print Time |
@@ -122,14 +127,23 @@ Sources: [analysis/engineering_results.json](analysis/engineering_results.json),
 
 Standalone jewel case 3D model: [blender/standard_cd_jewel_case.glb](blender/standard_cd_jewel_case.glb).
 
+### DVD / Blu-ray U-Shelf Add-On (Existing Tower, 2-Pitch Spacing)
+
+Uses the same tower holes (`±42.5 mm`) and `35 mm` solid friction-fit tenons (`7 mm` rear stop). The floor extends `+18 mm` on the open side (`116 x 124 mm` floor, `119 x 159 x 11.6 mm` overall) and deepens `+10 mm` so DVDs and Blu-rays keep the `11 mm` front finger-grab overhang. Mount on 2-pitch spacing (`34.0 mm` center-to-center, `29.4 mm` clear height). Audit: [analysis/dvd_bluray_audit.json](analysis/dvd_bluray_audit.json).
+
+- Strength (`20%` cubic, `3` perimeters): `7.18 kg` (`70.5 N`) yield load; `120 g` DVD deflection `0.382 mm`, `SF = 59.86×`; `100 g` Blu-ray `0.300 mm`, `SF = 77.6×`; `450 g` collector box `1.453 mm`, `SF = 15.67×`.
+- Lateral balance margin inside outer edge: `+21.0 mm` (`190 mm` DVD), `+30.25 mm` (`171.5 mm` Blu-ray), `+16.0 mm` (`200 mm` box), `+45.0 mm` (`142 mm` CD).
+- Stability (6-segment tower, `400 mm` base): bottom `135 mm` case sits `44.9 mm` inside front rim; `33` single DVDs min tip angle `18.6°` (`10.5 N`); `66` stacked DVDs (`2` per shelf) min tip angle `17.1°` (`16.2 N`).
+- Blender BVH check: `0` shoulder-to-tower overlaps, exact `7.0 mm` rear protrusion, `0` seated and `0` pull-out (`+145 mm`) collisions for standard DVD (`190 x 135 x 14 mm`), US Blu-ray (`171.5 x 135 x 12.5 mm`), EU Blu-ray (`171.5 x 135 x 14 mm`), collector box (`200 x 140 x 28 mm`), stacked `2x` DVDs (`28 mm`), and mixed CD-above-DVD spacing (`5.4 mm` lip gap).
+
 ## Files
 
 ```text
 sketch/               Original hand sketch
 openscad/             Parametric OpenSCAD source (modular_cd_rack.scad)
-stl/                  8 watertight STLs (min_z = 0.000)
+stl/                  10 watertight STLs (min_z = 0.000)
 profiles/             PrusaSlicer profile (mk3s_elegoo_pla_black.ini)
-gcode/                9 MK3S+ ELEGOO PLA Black G-code plates (42.5 MB total)
+gcode/                12 MK3S+ ELEGOO PLA Black G-code plates (46.2 MB total)
 blender/              .blend and .glb files (rack + standalone jewel case)
 renders/              Renders, before/after graphic, silent MP4/GIF
 analysis/             FEA JSON, stability data, jewel case audit, plots

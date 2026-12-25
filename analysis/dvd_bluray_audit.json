@@ -1,0 +1,80 @@
+{
+  "shelf_dims_mm": [
+    119.0,
+    159.0,
+    11.6
+  ],
+  "floor_span_mm": [
+    116.0,
+    124.0
+  ],
+  "shoulder_tower_overlaps": [],
+  "rear_rail_protrusion_mm": [
+    7.0,
+    7.0,
+    7.0,
+    7.0,
+    7.0
+  ],
+  "rear_protrusion_exact_7mm": true,
+  "mixed_1pitch_cd_above_dvd_collisions": [],
+  "mixed_lip_to_next_shelf_clearance_mm": 5.4,
+  "formats": {
+    "standard_dvd": {
+      "dims_mm": [
+        190.0,
+        135.0,
+        14.0
+      ],
+      "headroom_2pitch_mm": 15.4,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
+    "us_bluray_4k": {
+      "dims_mm": [
+        171.5,
+        135.0,
+        12.5
+      ],
+      "headroom_2pitch_mm": 16.9,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
+    "eu_bluray": {
+      "dims_mm": [
+        171.5,
+        135.0,
+        14.0
+      ],
+      "headroom_2pitch_mm": 15.4,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
+    "collector_multidisc_box": {
+      "dims_mm": [
+        200.0,
+        140.0,
+        28.0
+      ],
+      "headroom_2pitch_mm": 1.4,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
+    "stacked_2x_dvd": {
+      "dims_mm": [
+        190.0,
+        135.0,
+        28.0
+      ],
+      "headroom_2pitch_mm": 1.4,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    }
+  },
+  "all_passed": true
+}
