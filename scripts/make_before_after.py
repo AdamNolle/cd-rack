@@ -112,7 +112,7 @@ def main():
     hero_fit = ImageOps.fit(hero_crop, (hero_x1 - hero_x0, img_bot - img_top), method=Image.Resampling.LANCZOS)
     canvas.paste(hero_fit, (hero_x0, img_top))
     d.rectangle((hero_x0, img_top, hero_x1, img_bot), outline=RULE, width=1)
-    d.text((hero_x0, img_bot + 14), "6-segment tower (3.86 ft)", font=f_cap, fill=MUTED)
+    d.text((hero_x0, img_bot + 14), "6-segment tower (3.82 ft · 48 airy slots)", font=f_cap, fill=MUTED)
 
     img_close = ImageOps.fit(Image.open(close_src).convert("RGB"), (in_x1 - in_x0, in_h), method=Image.Resampling.LANCZOS, centering=(0.50, 0.50))
     canvas.paste(img_close, (in_x0, img_top))
@@ -122,17 +122,17 @@ def main():
     img_rear = ImageOps.fit(Image.open(rear_src).convert("RGB"), (in_x1 - in_x0, img_bot - in_bot_y0), method=Image.Resampling.LANCZOS, centering=(0.48, 0.52))
     canvas.paste(img_rear, (in_x0, in_bot_y0))
     d.rectangle((in_x0, in_bot_y0, in_x1, img_bot), outline=RULE, width=1)
-    d.text((in_x0, img_bot + 14), "Jewel cases, solid tenons, 400 mm base", font=f_cap, fill=MUTED)
+    d.text((in_x0, img_bot + 14), "Spine-centered CDs, Blu-rays & DVDs · 400 mm base", font=f_cap, fill=MUTED)
 
     # Editorial bottom hairline spec ledger (zero rounded pills!)
     foot_rule_y = 1158
     d.line((margin, foot_rule_y, W - margin, foot_rule_y), fill=RULE_DARK, width=1)
     specs = [
-        ("HEIGHT", "1,177 mm / 3.86 ft"),
-        ("BASE", "400 mm · 17.9° tip"),
-        ("FILAMENT", "2,983 g PLA · 0 sup"),
-        ("SHELF LOAD", "8.3 kg yield"),
-        ("TOWER JOINT", "78.6 N dovetail"),
+        ("HEIGHT", "1,163 mm / 3.82 ft"),
+        ("BASE", "400 mm · 7 pieces"),
+        ("SLOT PITCH", "23 mm · 19 mm clear"),
+        ("FORMATS", "CD · Blu-ray · DVD"),
+        ("FILAMENT", "2,883 g PLA · 0 sup"),
     ]
     col_w = (W - 2 * margin) / len(specs)
     for i, (k, val) in enumerate(specs):

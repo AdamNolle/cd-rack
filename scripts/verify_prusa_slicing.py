@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """
-PrusaSlicer 2.9.8 MK3S+ Verification & Production G-Code Generator (v4.0)
+PrusaSlicer 2.9.8 MK3S+ Verification & Production G-Code Generator (v5.1)
 Profile: profiles/mk3s_elegoo_pla_black.ini
   - Printer:  Original Prusa i3 MK3S & MK3S+ (0.4 mm nozzle, 250x210x210 mm)
   - Filament: ELEGOO PLA 1.75mm Black 1KG (ASIN: B0BM739JRF, +/-0.02mm, 1.26 g/cm3)
 
 Outputs:
-  - Production SD-card G-code plates -> gcode/*.gcode (9 files, tracked in git!)
-    * 00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode is STRICTLY standalone!
+  - Production SD-card G-code plates -> gcode/*.gcode (10 files, tracked in git)
+    * 00_calibration.gcode is STRICTLY standalone!
+    * 03_base_2arcs_x2.gcode holds 2 arcs per plate (print 2x = 4 arcs)!
   - Full verification metrics & BOM -> slicer_verification/prusa_mk3s_report.json
-  - Deletes any stale *.gcode files inside slicer_verification/
-
-Run via:
-  uv run --with trimesh python3 scripts/verify_prusa_slicing.py
 """
 import json
 import math
@@ -21,7 +18,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import numpy as np
 import trimesh
 
 PRUSA_SLICER = "/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer"
@@ -35,6 +31,10 @@ VERIFY_DIR.mkdir(parents=True, exist_ok=True)
 
 MK3S_BED = (250.0, 210.0, 210.0)
 TILT_DEG = 6.0
+SEG_LEN = 184.0
+TOP_EXTRA = 4.0
+SEAT_Z = 60.0
+TOWER_HALF_D = 14.0
 
 PARTS = [
     "base_center_hub",
@@ -42,10 +42,10 @@ PARTS = [
     "base_hollow_arc",
     "tower_segment",
     "tower_top",
-    "u_shelf_right_lip",
     "u_shelf_left_lip",
-    "u_shelf_dvd_right_lip",
+    "u_shelf_right_lip",
     "u_shelf_dvd_left_lip",
+    "u_shelf_dvd_right_lip",
     "tolerance_tension_coupon",
 ]
 
@@ -55,13 +55,9 @@ def parse_info(text: str) -> dict:
     for line in text.splitlines():
         if "=" in line:
             k, v = line.split("=", 1)
-            k = k.strip()
-            v = v.strip()
+            k, v = k.strip(), v.strip()
             try:
-                if "." in v or "e" in v.lower():
-                    info[k] = float(v)
-                else:
-                    info[k] = int(v)
+                info[k] = float(v) if ("." in v or "e" in v.lower()) else int(v)
             except ValueError:
                 info[k] = v
     return info
@@ -96,7 +92,6 @@ def parse_gcode_stats_and_validate(gcode_path: Path, check_bounds: bool = True) 
     layer_changes = len(re.findall(r"^;LAYER_CHANGE", text, re.MULTILINE))
     support_blocks = len(re.findall(r"^;TYPE:Support", text, re.MULTILINE))
 
-    # Header checks (ELEGOO PLA Black + Official MK3S+)
     required_tokens = [
         'M862.3 P "MK3S"',
         "M104 S215",
@@ -108,7 +103,6 @@ def parse_gcode_stats_and_validate(gcode_path: Path, check_bounds: bool = True) 
     ]
     missing_tokens = [tok for tok in required_tokens if tok not in text]
 
-    # Extrusion bounds check (ignore start_gcode purge line before first ;LAYER_CHANGE)
     min_x, max_x = float("inf"), float("-inf")
     min_y, max_y = float("inf"), float("-inf")
     max_z = 0.0
@@ -173,12 +167,7 @@ def parse_gcode_stats_and_validate(gcode_path: Path, check_bounds: bool = True) 
     }
 
 
-def make_combined_plate_stl(items, out_path: Path, bed_center=(125.0, 105.0)) -> tuple:
-    """
-    Combine multiple positioned STLs into a single plate STL centered on the MK3S+ bed.
-    `items`: list of (stl_path, rot_z_deg, offset_xy_after_placement) or explicit transform mode.
-    Returns (plate_size_xyz, min_gap_info).
-    """
+def make_combined_plate_stl(items, out_path: Path, bed_center=(125.0, 105.0)) -> list:
     meshes = []
     for stl_path, tx, ty, rot_deg in items:
         m = trimesh.load_mesh(str(stl_path), force="mesh")
@@ -219,16 +208,11 @@ def slice_stl(stl_path: Path, gcode_path: Path, extra_args=None):
 
 
 def main():
-    if not PROFILE_PATH.exists():
-        raise FileNotFoundError(f"Missing profile: {PROFILE_PATH}")
-
-    # Clean stale *.gcode inside slicer_verification/
     for old in VERIFY_DIR.glob("*.gcode"):
         old.unlink()
-        print("Removed stale verification gcode:", old.name)
 
     report = {
-        "version": "v4.0",
+        "version": "v5.1",
         "printer": "Original Prusa i3 MK3S & MK3S+",
         "filament": {
             "name": "ELEGOO PLA 1.75mm Black 1KG",
@@ -247,7 +231,7 @@ def main():
             "layer_height_mm": 0.2,
             "perimeters": "3 (4 on base_center_hub)",
             "infill": "20% cubic",
-            "anti_warp_brim": "3.5-5.0 mm outer_only (0.15 mm gap) on base & tower plates",
+            "anti_warp_brim": "3.0-5.0 mm outer_only (0.15 mm gap) on base & tower plates",
             "external_perimeters_first": True,
             "elefant_foot_compensation_mm": 0.2,
             "seam_position": "rear",
@@ -258,7 +242,6 @@ def main():
         "all_passed": True,
     }
 
-    # 1. Inspect & verify every single STL individually
     part_infos = {}
     for part in PARTS:
         stl_path = STL_DIR / f"{part}.stl"
@@ -268,11 +251,10 @@ def main():
         )
         part_infos[part] = parse_info(res_info.stdout)
 
-    # 2. Build production SD-card G-code plates inside gcode/
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
 
-        # Combined plate A: 2x base_hollow_arc (stacked cleanly in Y with 12 mm gap -> ~210 x 123 mm)
+        # Combined plate: ALL 2 seamless front/back base_hollow_arc pieces on ONE plate!
         arc_stl = STL_DIR / "base_hollow_arc.stl"
         m_arc = trimesh.load_mesh(str(arc_stl), force="mesh")
         arc_sy = float(m_arc.bounds[1][1] - m_arc.bounds[0][1])
@@ -280,171 +262,125 @@ def main():
         arc_plate_size = make_combined_plate_stl(
             [
                 (arc_stl, 0.0, 0.0, 0.0),
-                (arc_stl, 0.0, arc_sy + 12.0, 0.0),
+                (arc_stl, 0.0, arc_sy + 10.0, 0.0),
             ],
             arc_plate_stl,
-        )
-
-        # Combined plate B: 1x u_shelf_left_lip + 1x u_shelf_right_lip (side by side, 8 mm gap -> ~210 x 142 mm)
-        sh_l_stl = STL_DIR / "u_shelf_left_lip.stl"
-        sh_r_stl = STL_DIR / "u_shelf_right_lip.stl"
-        m_sh = trimesh.load_mesh(str(sh_l_stl), force="mesh")
-        sh_sx = float(m_sh.bounds[1][0] - m_sh.bounds[0][0])
-        shelf_pair_stl = tmp / "plate_u_shelves_1L_1R.stl"
-        shelf_pair_size = make_combined_plate_stl(
-            [
-                (sh_l_stl, 0.0, 0.0, 0.0),
-                (sh_r_stl, sh_sx + 8.0, 0.0, 0.0),
-            ],
-            shelf_pair_stl,
-        )
-
-        # Combined plate C: 1x u_shelf_dvd_left_lip + 1x u_shelf_dvd_right_lip (6 mm gap -> 244 x 159 mm)
-        dvd_l_stl = STL_DIR / "u_shelf_dvd_left_lip.stl"
-        dvd_r_stl = STL_DIR / "u_shelf_dvd_right_lip.stl"
-        m_dvd = trimesh.load_mesh(str(dvd_l_stl), force="mesh")
-        dvd_sx = float(m_dvd.bounds[1][0] - m_dvd.bounds[0][0])
-        dvd_pair_stl = tmp / "plate_u_shelves_dvd_1L_1R.stl"
-        dvd_pair_size = make_combined_plate_stl(
-            [
-                (dvd_l_stl, 0.0, 0.0, 0.0),
-                (dvd_r_stl, dvd_sx + 6.0, 0.0, 0.0),
-            ],
-            dvd_pair_stl,
         )
 
         plate_defs = [
             {
                 "id": "00_calibration_tool_print_first",
-                "filename": "00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode",
+                "filename": "00_calibration.gcode",
                 "stl": STL_DIR / "tolerance_tension_coupon.stl",
-                "contents": "1x standalone 2-in-1 calibration coupon (shelf hole/tenon + base dovetail)",
+                "contents": "1x standalone 2-in-1 calibration coupon (34 mm progressive shelf tenon + 400 mm base dovetail)",
                 "qty_6seg": 1,
                 "optional": True,
                 "extra_args": [],
                 "part_key": "tolerance_tension_coupon",
+                "brim_width_mm": 0.0,
             },
             {
                 "id": "01_base_center_hub_x1",
-                "filename": "01_base_center_hub_x1_MK3S_ELEGOO_PLA.gcode",
+                "filename": "01_base_hub_x1.gcode",
                 "stl": STL_DIR / "base_center_hub.stl",
-                "contents": "1x base_center_hub (4 perimeters for plinth rigidity & ballast)",
+                "contents": "1x base_center_hub (original 400 mm 7-piece base, 4 perimeters)",
                 "qty_6seg": 1,
                 "optional": False,
-                "extra_args": ["--perimeters", "4", "--brim-width", "4", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
+                "extra_args": ["--perimeters", "4", "--brim-width", "5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "base_center_hub",
-                "brim_width_mm": 4.0,
+                "brim_width_mm": 5.0,
             },
             {
                 "id": "02_base_side_junction_x1",
-                "filename": "02_base_side_junction_x1_print2_MK3S_ELEGOO_PLA.gcode",
+                "filename": "02_base_side_x2.gcode",
                 "stl": STL_DIR / "base_side_junction.stl",
-                "contents": "1x base_side_junction (print 2x)",
+                "contents": "1x base_side_junction (original 400 mm base; print 2x)",
                 "qty_6seg": 2,
                 "optional": False,
-                "extra_args": ["--brim-width", "5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
+                "extra_args": ["--brim-width", "4.0", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "base_side_junction",
-                "brim_width_mm": 5.0,
+                "brim_width_mm": 4.0,
             },
             {
                 "id": "03_base_hollow_arc_x2",
-                "filename": "03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode",
+                "filename": "03_base_2arcs_x2.gcode",
                 "stl": arc_plate_stl,
-                "contents": "2x base_hollow_arc per plate (print 2 plates = 4 arcs)",
+                "contents": "2x base_hollow_arc per plate (original 400 mm base; print 2x = 4 arcs)",
                 "qty_6seg": 2,
                 "optional": False,
-                "extra_args": ["--brim-width", "5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
+                "extra_args": ["--brim-width", "4.0", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": None,
                 "plate_size_override": arc_plate_size,
-                "brim_width_mm": 5.0,
+                "brim_width_mm": 4.0,
             },
             {
                 "id": "04_tower_segment_x1",
-                "filename": "04_tower_segment_x1_print5_MK3S_ELEGOO_PLA.gcode",
+                "filename": "04_tower_seg_x5.gcode",
                 "stl": STL_DIR / "tower_segment.stl",
-                "contents": "1x tower_segment (print 5x for 6-seg build)",
+                "contents": "1x tower_segment (104x28 mm, 8 airy 23 mm slots; print 5x for 6-seg build)",
                 "qty_6seg": 5,
                 "optional": False,
-                "extra_args": ["--brim-width", "3.5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
+                "extra_args": ["--brim-width", "4.0", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "tower_segment",
-                "brim_width_mm": 3.5,
+                "brim_width_mm": 4.0,
             },
             {
                 "id": "05_tower_top_x1",
-                "filename": "05_tower_top_x1_MK3S_ELEGOO_PLA.gcode",
+                "filename": "05_tower_top_x1.gcode",
                 "stl": STL_DIR / "tower_top.stl",
-                "contents": "1x tower_top",
+                "contents": "1x tower_top (104x28 mm, 8 airy 23 mm slots + 4 mm crown header)",
                 "qty_6seg": 1,
                 "optional": False,
-                "extra_args": ["--brim-width", "3.5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
+                "extra_args": ["--brim-width", "3.0", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
                 "part_key": "tower_top",
-                "brim_width_mm": 3.5,
+                "brim_width_mm": 3.0,
             },
             {
-                "id": "06_u_shelf_left_lip_x1",
-                "filename": "06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode",
+                "id": "06_u_shelf_cd_left_lip_x1",
+                "filename": "06_cd_shelf_L.gcode",
                 "stl": STL_DIR / "u_shelf_left_lip.stl",
-                "contents": "1x standalone u_shelf_left_lip (for custom spacing)",
-                "qty_6seg": 0,
-                "optional": True,
-                "extra_args": [],
-                "part_key": "u_shelf_left_lip",
-            },
-            {
-                "id": "07_u_shelf_right_lip_x1",
-                "filename": "07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode",
-                "stl": STL_DIR / "u_shelf_right_lip.stl",
-                "contents": "1x standalone u_shelf_right_lip (for custom spacing)",
-                "qty_6seg": 0,
-                "optional": True,
-                "extra_args": [],
-                "part_key": "u_shelf_right_lip",
-            },
-            {
-                "id": "08_u_shelves_pair_1L_1R",
-                "filename": "08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode",
-                "stl": shelf_pair_stl,
-                "contents": "1x left-lip + 1x right-lip U-shelf (print 27 plates = 54 shelves)",
-                "qty_6seg": 27,
+                "contents": "1x spine-centered CD U-shelf (left lip at -62.8 mm, open right side)",
+                "qty_6seg": 16,
                 "optional": False,
                 "extra_args": [],
-                "part_key": None,
-                "plate_size_override": shelf_pair_size,
+                "part_key": "u_shelf_left_lip",
+                "brim_width_mm": 0.0,
             },
             {
-                "id": "09_u_shelf_dvd_left_lip_x1",
-                "filename": "09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode",
+                "id": "07_u_shelf_cd_right_lip_x1",
+                "filename": "07_cd_shelf_R.gcode",
+                "stl": STL_DIR / "u_shelf_right_lip.stl",
+                "contents": "1x spine-centered CD U-shelf (right lip at +62.8 mm, open left side)",
+                "qty_6seg": 16,
+                "optional": False,
+                "extra_args": [],
+                "part_key": "u_shelf_right_lip",
+                "brim_width_mm": 0.0,
+            },
+            {
+                "id": "08_u_shelf_dvd_left_lip_x1",
+                "filename": "08_dvd_shelf_L.gcode",
                 "stl": STL_DIR / "u_shelf_dvd_left_lip.stl",
-                "contents": "1x standalone DVD/Blu-ray left-lip U-shelf (2-pitch spacing)",
-                "qty_6seg": 0,
-                "optional": True,
+                "contents": "1x spine-centered DVD/Blu-ray U-shelf (left lip at -95.3 mm, open right side)",
+                "qty_6seg": 6,
+                "optional": False,
                 "extra_args": [],
                 "part_key": "u_shelf_dvd_left_lip",
+                "brim_width_mm": 0.0,
             },
             {
-                "id": "10_u_shelf_dvd_right_lip_x1",
-                "filename": "10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode",
+                "id": "09_u_shelf_dvd_right_lip_x1",
+                "filename": "09_dvd_shelf_R.gcode",
                 "stl": STL_DIR / "u_shelf_dvd_right_lip.stl",
-                "contents": "1x standalone DVD/Blu-ray right-lip U-shelf (2-pitch spacing)",
-                "qty_6seg": 0,
-                "optional": True,
+                "contents": "1x spine-centered DVD/Blu-ray U-shelf (right lip at +95.3 mm, open left side)",
+                "qty_6seg": 6,
+                "optional": False,
                 "extra_args": [],
                 "part_key": "u_shelf_dvd_right_lip",
-            },
-            {
-                "id": "11_u_shelves_dvd_pair_1L_1R",
-                "filename": "11_u_shelves_dvd_pair_1L_1R_MK3S_ELEGOO_PLA.gcode",
-                "stl": dvd_pair_stl,
-                "contents": "1x left-lip + 1x right-lip DVD/Blu-ray U-shelf pair (optional add-on)",
-                "qty_6seg": 0,
-                "optional": True,
-                "extra_args": ["--skirts", "0"],
-                "part_key": None,
-                "plate_size_override": dvd_pair_size,
+                "brim_width_mm": 0.0,
             },
         ]
 
-        # Clear any old .gcode in gcode/ not matching our 9 targets
         expected_names = {pd["filename"] for pd in plate_defs}
         for existing in GCODE_DIR.glob("*.gcode"):
             if existing.name not in expected_names:
@@ -459,7 +395,7 @@ def main():
             report["gcode_plates"][pd["id"]] = {
                 "file": f"gcode/{pd['filename']}",
                 "contents": pd["contents"],
-                "qty_for_6seg_build": pd["qty_6seg"],
+                "qty_for_6seg_mixed_build": pd["qty_6seg"],
                 "optional_or_extra": pd["optional"],
                 "perimeters": 4 if "--perimeters" in pd["extra_args"] else 3,
                 "brim_width_mm": pd.get("brim_width_mm", 0.0),
@@ -506,12 +442,12 @@ def main():
                     "passed": passed,
                 }
 
-        # Slice single base_hollow_arc in memory/temp solely for exact per-part BOM mass/time
+        # Single arc BOM check
         tmp_arc_gc = tmp / "single_base_hollow_arc.gcode"
         slice_stl(
             arc_stl,
             tmp_arc_gc,
-            extra_args=["--brim-width", "5", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
+            extra_args=["--brim-width", "3.0", "--brim-type", "outer_only", "--brim-separation", "0.15", "--skirts", "0"],
         )
         arc_stats = parse_gcode_stats_and_validate(tmp_arc_gc, check_bounds=True)
         info_a = part_infos["base_hollow_arc"]
@@ -522,7 +458,7 @@ def main():
         flat_on_bed = abs(min_z) <= 0.05
         report["parts"]["base_hollow_arc"] = {
             "stl_file": "stl/base_hollow_arc.stl",
-            "gcode_file": "gcode/03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode",
+            "gcode_file": "gcode/03_base_2arcs_x2.gcode",
             "size_mm": [round(sx, 2), round(sy, 2), round(sz, 2)],
             "min_z_mm": round(min_z, 3),
             "volume_cm3": round(float(info_a.get("volume", 0)) / 1000.0, 2),
@@ -545,29 +481,31 @@ def main():
 
     p = report["parts"]
 
-    def bom_calc(n_segs, n_shelves):
+    def bom_calc(n_segs, n_cd_shelves, n_dvd_shelves):
         n_mid = n_segs - 1
-        n_right = n_shelves // 2
-        n_left = n_shelves - n_right
         counts = {
             "base_center_hub": 1,
             "base_side_junction": 2,
             "base_hollow_arc": 4,
             "tower_segment": n_mid,
             "tower_top": 1,
-            "u_shelf_right_lip": n_right,
-            "u_shelf_left_lip": n_left,
+            "u_shelf_left_lip": n_cd_shelves - (n_cd_shelves // 2),
+            "u_shelf_right_lip": n_cd_shelves // 2,
+            "u_shelf_dvd_left_lip": n_dvd_shelves - (n_dvd_shelves // 2),
+            "u_shelf_dvd_right_lip": n_dvd_shelves // 2,
         }
         mass_g = sum((p[k]["pla_mass_g"] or 0.0) * v for k, v in counts.items())
         mins = sum((p[k]["estimated_minutes"] or 0.0) * v for k, v in counts.items())
         height_mm = round(
-            60.0 + (n_segs * 187.0) * math.cos(math.radians(TILT_DEG)) + 14.0 * math.sin(math.radians(TILT_DEG)),
+            SEAT_Z + (n_segs * SEG_LEN + TOP_EXTRA) * math.cos(math.radians(TILT_DEG))
+            + TOWER_HALF_D * math.sin(math.radians(TILT_DEG)),
             1,
         )
         return {
             "segments": n_segs,
-            "max_cd_slots": n_segs * 11,
-            "example_shelves": n_shelves,
+            "max_universal_slots": n_segs * 8,
+            "cd_shelves": n_cd_shelves,
+            "dvd_bluray_shelves": n_dvd_shelves,
             "height_mm": height_mm,
             "height_ft": round(height_mm / 304.8, 2),
             "counts": counts,
@@ -577,28 +515,14 @@ def main():
         }
 
     report["configurations"] = {
-        "3_25_ft_5seg": bom_calc(5, 45),
-        "3_86_ft_6seg_hero": bom_calc(6, 54),
-        "4_47_ft_7seg_tall": bom_calc(7, 63),
-    }
-    report["dvd_bluray_addon"] = {
-        "fits_existing_tower": True,
-        "recommended_pitch": "2 pitches (34.0 mm center-to-center, 29.4 mm clear height)",
-        "left_lip_mass_g": p["u_shelf_dvd_left_lip"]["pla_mass_g"],
-        "left_lip_time": p["u_shelf_dvd_left_lip"]["estimated_print_time"],
-        "right_lip_mass_g": p["u_shelf_dvd_right_lip"]["pla_mass_g"],
-        "right_lip_time": p["u_shelf_dvd_right_lip"]["estimated_print_time"],
-        "pair_plate_mass_g": report["gcode_plates"]["11_u_shelves_dvd_pair_1L_1R"]["pla_mass_g"],
-        "pair_plate_time": report["gcode_plates"]["11_u_shelves_dvd_pair_1L_1R"]["estimated_print_time"],
-        "pair_plate_size_mm": report["gcode_plates"]["11_u_shelves_dvd_pair_1L_1R"]["plate_size_mm"],
-        "all_33_shelves_6seg_mass_g": round(
-            16 * (p["u_shelf_dvd_left_lip"]["pla_mass_g"] or 0.0)
-            + 17 * (p["u_shelf_dvd_right_lip"]["pla_mass_g"] or 0.0),
-            1,
-        ),
+        "3_19_ft_5seg_mixed": bom_calc(5, 24, 12),
+        "3_79_ft_6seg_mixed_default": bom_calc(6, 32, 12),
+        "3_79_ft_6seg_all_cd": bom_calc(6, 44, 0),
+        "3_79_ft_6seg_all_dvd_bluray": bom_calc(6, 0, 44),
+        "4_39_ft_7seg_mixed": bom_calc(7, 36, 16),
     }
     report["filament_savings_vs_v1_6seg_pct"] = round(
-        100.0 * (4142.0 - report["configurations"]["3_86_ft_6seg_hero"]["total_pla_g"]) / 4142.0, 1
+        100.0 * (4142.0 - report["configurations"]["3_79_ft_6seg_mixed_default"]["total_pla_g"]) / 4142.0, 1
     )
 
     total_gc_mb = round(sum(v["file_size_mb"] for v in report["gcode_plates"].values()), 2)
@@ -608,10 +532,10 @@ def main():
     report_path.write_text(json.dumps(report, indent=2))
     print(f"\nSaved report: {report_path}")
     print(f"Total G-code size: {total_gc_mb:.2f} MB across {len(report['gcode_plates'])} files")
+    cfg = report["configurations"]["3_79_ft_6seg_mixed_default"]
     print(
-        f"6-seg hero (3.86 ft): {report['configurations']['3_86_ft_6seg_hero']['total_pla_g']:.0f} g ELEGOO PLA Black "
-        f"({report['configurations']['3_86_ft_6seg_hero']['total_spools_1kg']} spools, "
-        f"{report['configurations']['3_86_ft_6seg_hero']['total_print_hours']} h, "
+        f"6-seg mixed default (3.79 ft, 32 CD + 12 DVD/BD): {cfg['total_pla_g']:.0f} g ELEGOO PLA Black "
+        f"({cfg['total_spools_1kg']} spools, {cfg['total_print_hours']} h, "
         f"{report['filament_savings_vs_v1_6seg_pct']}% savings vs v1)"
     )
     if not report["all_passed"]:

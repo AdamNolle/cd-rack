@@ -1,6 +1,8 @@
 {
-  "version": "v4.0",
-  "total_height_mm": 1177.3,
+  "version": "v5.1",
+  "total_height_mm": 1163.4,
+  "base_od_mm": 400.0,
+  "base_pieces": 7,
   "base_hub_to_side_engagement_mm": [
     14.0,
     14.0
@@ -8,86 +10,86 @@
   "base_continuous_to_outer_rim": true,
   "base_overlaps": [],
   "disc_collisions": [],
-  "total_shelves": 49,
-  "total_discs": 48,
+  "total_shelves": 45,
+  "total_discs": 45,
   "all_passed": true,
   "format_sizing": {
-    "DeluxeBoxSet": {
+    "DVDCase": {
       "dims_mm": [
-        158.0,
-        133.0,
-        34.0
+        190.0,
+        135.0,
+        14.0
       ],
-      "slot_pitch_span": 3,
-      "clear_slot_height_mm": 46.4,
-      "headroom_mm": 12.4,
-      "open_side_overhang_mm": 60.0
+      "slot_pitch_span": 1,
+      "clear_slot_height_mm": 19.0,
+      "headroom_mm": 5.0,
+      "centerline_offset_mm": 0.3
     },
-    "QuadFatbox": {
+    "DVDBoxSet": {
       "dims_mm": [
-        142.0,
-        125.0,
-        24.0
+        192.0,
+        136.0,
+        32.0
       ],
       "slot_pitch_span": 2,
-      "clear_slot_height_mm": 29.4,
-      "headroom_mm": 5.4,
-      "open_side_overhang_mm": 44.0
+      "clear_slot_height_mm": 42.0,
+      "headroom_mm": 10.0,
+      "centerline_offset_mm": 0.7
+    },
+    "BluRay": {
+      "dims_mm": [
+        171.5,
+        135.0,
+        12.5
+      ],
+      "slot_pitch_span": 1,
+      "clear_slot_height_mm": 19.0,
+      "headroom_mm": 6.5,
+      "centerline_offset_mm": 0.0
     },
     "StdJewel": {
       "dims_mm": [
-        142.0,
         125.0,
+        142.0,
         10.4
       ],
       "slot_pitch_span": 1,
-      "clear_slot_height_mm": 12.4,
-      "headroom_mm": 2.0,
-      "open_side_overhang_mm": 44.0
+      "clear_slot_height_mm": 19.0,
+      "headroom_mm": 8.6,
+      "centerline_offset_mm": 0.3
+    },
+    "QuadFatbox": {
+      "dims_mm": [
+        125.0,
+        142.0,
+        24.0
+      ],
+      "slot_pitch_span": 2,
+      "clear_slot_height_mm": 42.0,
+      "headroom_mm": 18.0,
+      "centerline_offset_mm": 0.3
     },
     "Digipak6P": {
       "dims_mm": [
-        140.0,
         126.0,
-        11.5
+        140.0,
+        12.0
       ],
       "slot_pitch_span": 1,
-      "clear_slot_height_mm": 12.4,
-      "headroom_mm": 0.9,
-      "open_side_overhang_mm": 42.0
+      "clear_slot_height_mm": 19.0,
+      "headroom_mm": 7.0,
+      "centerline_offset_mm": 0.2
     },
-    "MiniLP_JP": {
-      "dims_mm": [
-        135.0,
-        135.0,
-        6.5
-      ],
-      "slot_pitch_span": 1,
-      "clear_slot_height_mm": 12.4,
-      "headroom_mm": 5.9,
-      "open_side_overhang_mm": 37.0
-    },
-    "Slimline": {
+    "WidePaper": {
       "dims_mm": [
         142.0,
-        125.0,
-        5.2
+        138.0,
+        11.0
       ],
       "slot_pitch_span": 1,
-      "clear_slot_height_mm": 12.4,
-      "headroom_mm": 7.2,
-      "open_side_overhang_mm": 44.0
-    },
-    "MiniCD_3in": {
-      "dims_mm": [
-        80.0,
-        80.0,
-        4.0
-      ],
-      "slot_pitch_span": 1,
-      "clear_slot_height_mm": 12.4,
-      "headroom_mm": 8.4,
-      "open_side_overhang_mm": 0.0
+      "clear_slot_height_mm": 19.0,
+      "headroom_mm": 8.0,
+      "centerline_offset_mm": 8.2
     }
   }
 }

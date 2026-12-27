@@ -1,25 +1,24 @@
 // ============================================================================
-// Parametric Modular 3.86 ft (1,177 mm) 1990s-Style 6-Deg Tilted CD Tower
-// v4.0 Final Prusa i3 MK3S+ / ELEGOO PLA Black Edition:
-//   - 6.0 deg backward tilt + seat_y=+8.0 mm on 400 mm OD (15.75 in) 7-piece
-//     hollow circular base (3 unique STLs) — ENTIRE tower stays strictly inside
-//     the base footprint (76.8 mm rear clearance on 6-seg, 57.2 mm on 7-seg!)
-//   - 100% SOLID squared-off friction-fit U-shelf tenons (ZERO clips, ZERO
-//     hollow spring cutouts!) w/ twin solid micro friction ribs per sidewall
-//   - Monolithic 10 deg -> 6 deg plinth fits strictly inside 80 mm beam ([-11.4, +32.7])
-//   - Dedicated MK3S+ XY-shrinkage tolerances for ELEGOO PLA 1.75 mm Black:
-//       * Tower through-holes: 11.20 x 4.88 mm (prong_clearance_x=0.10, z=0.14)
-//       * Tower 52 mm dovetail: clearance 0.14 mm, upper wedge +0.04 mm, 6 hidden ribs
-//       * Base vertical plinth socket: dedicated 0.18 mm clearance + smooth mouth chamfer
-//       * Base closed-top-cap puzzle dovetails: 0.14 mm clearance, 16.5 mm pocket (3.5 mm cap)
-//   - Standalone 2-in-1 calibration coupon (shelf tenon + base dovetail pair)
-//   - 100% pure friction-fit (zero pins, clips, screws, or glue)
-//   - 100% squared-off everywhere besides the hollow circular base
-//
-// Modular Tower Heights (Prusa i3 MK3S+ 250 x 210 x 210 mm, zero supports):
-//   - 5 segments (4x tower_segment + 1x tower_top):   991 mm (3.25 ft, 55 CDs)
-//   - 6 segments (5x tower_segment + 1x tower_top): 1,177 mm (3.86 ft, 66 CDs) [DEFAULT]
-//   - 7 segments (6x tower_segment + 1x tower_top): 1,363 mm (4.47 ft, 77 CDs)
+// Parametric Modular 3.81 ft (1,162 mm) Spine-Centered CD, Blu-ray & DVD Tower
+// v5.1 — Compatible with Original 400 mm 7-Piece Base + Airy 23 mm Universal Slots
+//   - ORIGINAL 400 mm OD (15.75 in) 7-piece hollow circular base (6.0 deg tilt,
+//     seat_y = +8.0 mm, seat_z = 60.0 mm, 104 x 28 mm plinth socket) — 100%
+//     drop-in compatible with existing v4.0 base prints!
+//   - Airy 23.0 mm universal slot pitch (8 slots/seg = 48 slots on 6-seg tower)
+//     with sleek 4.0 mm solid flat-top shelf blades -> 19.0 mm clear height per
+//     single slot (8.6 mm above CDs, 6.5 mm above Blu-rays, 5.0 mm above DVDs,
+//     3.5 mm above Steelbooks/slipcovers)
+//   - Spine-centered media display: both CD (128.2 x 160.0 x 10.0 mm) and
+//     DVD/Blu-ray (193.2 x 155.0 x 10.0 mm) open-side U-shelves align disc
+//     spines within +/-0.25 mm of X = 0 down the center of the tower while
+//     keeping the opposite side completely open for wide paper/gatefold cases
+//   - Upgraded joints (100% friction fit, zero screws, clips, glue, or supports):
+//       * Tower: 52.0 mm twin dovetail matching the original base plinth socket,
+//         upgraded with 12 mm smooth -0.38 mm entry pilot, 6 hidden longitudinal
+//         ribs, and hidden 0.06 mm seating snap-detent
+//       * Shelves: 34.0 mm 100% solid progressive self-piloting tenons extending
+//         6.0 mm past the 28.0 mm tower back face (matching the 6.0 mm lip)
+//       * Base: original 7-piece closed-top-cap puzzle dovetail ring
 // ============================================================================
 
 /* [Build Target] */
@@ -31,25 +30,26 @@ part = "assembly";
 
 /* [Resolution & Assembly Count] */
 $fn = 96;
-assembly_segments = 6;       // 6 segments = 1,177 mm (3.86 ft) tall, 66 slots
+assembly_segments = 6;       // 6 segments = 1,162 mm (3.81 ft) tall, 48 universal slots
 
-/* [Lightened Tower Geometry — Squared-Off 104 x 28 mm Spine] */
-tilt_angle_deg = 6.0;        // Backward tilt from vertical (strictly inside 400 mm base!)
-hole_pitch = 17.0;           // Vertical hole pitch (mm): 17 - 4.6 = 12.4 mm clear gap
-holes_per_segment = 11;      // 11 rows * 17 mm = 187 mm active segment length
-tower_width = 104.0;         // X width of tower spine (mm)
-tower_depth = 28.0;          // Y thickness of tower spine (mm)
-hole_center_x = 42.5;        // +/- X center of dual shelf mortises (mm)
+/* [Tower Geometry — 104 x 28 mm Spine Matching Original 400 mm Base Plinth] */
+tilt_angle_deg = 6.0;        // Backward tilt matching original 400 mm base plinth
+hole_pitch = 23.0;           // Airy universal slot pitch (23.0 - 4.0 = 19.0 mm clear height!)
+holes_per_segment = 8;       // 8 rows * 23 mm = 184 mm active segment length
+top_crown_extra = 4.0;       // Clean +4 mm solid top crown header on tower_top (240 mm print len)
+tower_width = 104.0;         // X width matching original v4.0 base plinth (mm)
+tower_depth = 28.0;          // Y thickness matching original v4.0 base plinth (mm)
+window_width = 48.0;         // Open architectural truss windows (mm)
+hole_center_x = 42.5;        // +/-42.5 mm dual shelf mortises (mm)
 hole_w = 11.0;               // Nominal tenon width (mm)
-hole_h = 4.6;                // Nominal tenon / shelf thickness (mm)
+hole_h = 4.0;                // Nominal sleek tenon / shelf blade thickness (mm)
 prong_clearance_x = 0.10;    // Per-side X hole clearance -> 11.20 mm wide
-prong_clearance_z = 0.14;    // Per-side Z hole clearance -> 4.88 mm tall (MK3S+ XY shrinkage)
+prong_clearance_z = 0.14;    // Per-side Z hole clearance -> 4.28 mm tall (MK3S+ XY shrinkage)
 dovetail_clearance = 0.14;   // Tower-to-tower female dovetail clearance; male tapers to +0.04 mm
-base_socket_clearance = 0.18;// Dedicated vertical plinth socket clearance (upright XY hole shrinkage)
-tenon_len = 52.0;            // Deep 52 mm sleek slit-free self-wedging dovetail tenon
+base_socket_clearance = 0.18;// Original vertical plinth socket clearance (upright XY shrinkage)
+tenon_len = 52.0;            // 52 mm twin dovetail matching original v4.0 base plinth socket
 
-/* [Hidden Internal Longitudinal Friction Ribs on Tower Dovetail Cheeks] */
-// Completely concealed inside the mated mortise; recessed from back face
+/* [Hidden Internal Longitudinal Friction Ribs + Snap Detent on Tower Dovetail] */
 rib_w = 1.2;                 // Top-face rib width (mm)
 rib_z_ramp_bot = -30.0;      // Bottom lead-in ramp start (z_local)
 rib_z_full_bot = -26.0;      // Full-height rib start (z_local)
@@ -59,58 +59,66 @@ rib_top_peak_y = 6.12;       // Smooth preload against 6.14 mm CAD / bridged fem
 rib_top_x_offsets = [10.5, 15.5]; // Two ribs per cheek top face (4 total)
 rib_inner_y0 = -7.0;         // Recessed 7 mm from back face (-14.0)
 rib_inner_y1 = -3.0;         // Inner vertical rib width = 4.0 mm (2 total)
-rib_inner_peak_x = 2.84;     // 0.02 mm CAD vs +/-2.86 mm pillar (+XY shrinkage preload)
+rib_inner_peak_x = 2.84;     // Smooth preload against +/-2.86 mm central pillar
+detent_z = -8.0;             // Hidden seating snap-detent center along tenon (mm)
+detent_peak = 0.06;          // Gentle 0.06 mm tactile snap bead (compatible with original base socket!)
 
-/* [Alternating Solid Flat-Top Squared-Off U-Shelf Geometry] */
-u_support_width = 98.0;      // Floor span X in [-49, +49] (mm)
-u_depth = 114.0;             // Forward reach from tower front face (mm)
-u_arm_width = 14.0;          // Arm width -> 70 mm central gap (< 80 mm Mini-CD)
-u_thickness = 4.6;           // Solid flat-top shelf & tenon Z thickness (mm = 23 x 0.20 mm layers)
-lip_height = 7.0;            // One-sided retaining lip height above floor (mm)
-lip_thickness = 3.0;         // One-sided retaining lip wall thickness (mm)
+/* [Sleek 4.0 mm Spine-Centered Open-Side U-Shelves — CD & DVD/Blu-ray Sizes] */
+// Real spine-out CD:  125.0 mm wide (X) x 142.0 mm deep (Y) x 10.4 mm thick
+// Real spine-out BD:  171.5 mm wide (X) x 135.0 mm deep (Y) x 12.5 mm thick
+// Real spine-out DVD: 190.0 mm wide (X) x 135.0 mm deep (Y) x 14.0 mm thick
+cd_half_span = 62.8;         // +/-62.8 mm inner lip face -> 125.0 mm CD centers at X = +/-0.3 mm
+cd_u_depth = 126.0;          // 142.0 - 126.0 = 16.0 mm front finger-grab overhang (88.7% support)
+cd_arm_width = 13.0;         // Crisp 13.0 mm arm & crossbar width on CD shelf
 
-/* [DVD / Blu-ray Extended U-Shelf Geometry (Same Tower & Tenons, 2-Pitch Spacing)] */
-dvd_u_depth = 124.0;         // +10 mm deeper than CD shelf -> 11 mm front overhang on 135 mm cases
-dvd_open_ext = 18.0;         // Extends open side to -67 mm (116 mm floor, 119 mm total width)
+dvd_half_span = 95.3;        // +/-95.3 mm inner lip face -> 190.0 mm DVD centers at X = +/-0.3 mm
+dvd_u_depth = 121.0;         // 135.0 - 121.0 = 14.0 mm front finger-grab overhang (89.6% support)
+dvd_arm_width = 20.0;        // 20.0 mm outer arms support BOTH 190 mm DVDs & 171.5 mm Blu-rays
+dvd_bar_width = 15.0;        // 15.0 mm front & rear crossbar width on DVD/Blu-ray shelf
 
-/* [35 mm 100% Solid Friction-Fit Tenon Geometry (7 mm Rear Extension + Stopper)] */
-prong_total_len = 35.0;      // Extends 7.0 mm past 28.0 mm tower back face (matches 7 mm front lip)
-prong_core_half_w = 5.45;    // 10.90 mm solid core (smooth slip in 11.20 mm hole)
-prong_rib_peak_hw = 5.60;    // 11.20 mm across twin internal micro ribs (hand-press fit w/ MK3S+ shrinkage)
-prong_stop_peak_hw = 5.63;   // 11.26 mm solid rear stopper bead (tactile detent behind back face)
-prong_tip_half_w = 4.90;     // Chamfered entry tip width +/-4.90 mm at Y = -35.0
+u_thickness = 4.0;           // Sleek 4.0 mm solid flat-top shelf blade (20 x 0.20 mm layers)
+lip_height = 6.0;            // Crisp 6.0 mm retaining lip height above floor
+lip_thickness = 2.6;         // Refined 2.6 mm retaining lip wall thickness (6 perimeter lines)
 
-/* [Anti-Tipping Segmented 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs] */
-base_od = 400.0;             // Outer ring diameter (mm) = 15.75 in
-base_id = 340.0;             // Inner hollow diameter (mm) -> 30 mm radial ring wall
-base_height = 20.0;          // Rigid 20 mm base ring & diametral bar height
-beam_width = 80.0;           // Centered diametral bar (Y in [-40, +40])
-beam_fillet_r = 12.0;        // Inner gusset fillet blending beam into circular ring
-hub_half_len = 104.0;        // Hub X span in [-104, +104] mm
-puzzle_len = 14.0;           // Beefier trapezoidal puzzle-dovetail key length (mm)
-puzzle_neck = 14.0;          // Puzzle-dovetail neck width (mm)
-puzzle_head = 20.0;          // Puzzle-dovetail head width (mm)
-puzzle_clearance = 0.14;     // Clean hand-press MK3S+ XY clearance (mm)
-key_height = 16.0;           // Male key height (leaves 3.5 mm solid roof on top of base!)
+/* [Upgraded 34 mm Solid Self-Piloting Progressive Tenon (6 mm Rear Extension)] */
+prong_total_len = 34.0;      // Extends 6.0 mm past 28.0 mm tower back face (matches 6 mm front lip)
+prong_pilot_hw = 5.44;       // 10.88 mm smooth entry pilot nose (effortless dual-hole alignment)
+prong_core_half_w = 5.45;    // 10.90 mm solid core
+prong_mid_rib_hw = 5.58;     // Stage-1 guide rib (11.16 mm -> light preload)
+prong_front_rib_hw = 5.61;   // Stage-2 lock rib near front face (11.22 mm -> firm final seat)
+prong_stop_peak_hw = 5.64;   // 11.28 mm rear detent stopper bead behind 28.0 mm tower back face
+prong_tip_half_w = 4.85;     // Chamfered self-piloting tip at Y = -34.0
+
+/* [Original 400 mm (15.75 in) 7-Piece Hollow Circular Base — Unchanged from v4.0] */
+base_od = 400.0;             // Outer ring diameter (mm)
+base_id = 340.0;             // Inner hollow diameter -> 30 mm radial ring width
+base_height = 20.0;          // Ring & diametral bar height (mm)
+beam_width = 80.0;           // Central diametral bar width (mm)
+beam_fillet_r = 12.0;        // Corner gusset fillet blending diametral beam into circular ring
+hub_half_len = 104.0;        // Hub bar X in [-104, +104] -> 236 mm total with keys
+puzzle_len = 14.0;           // Closed-top-cap puzzle-dovetail key length (mm)
+puzzle_neck = 14.0;          // Puzzle key neck width (mm)
+puzzle_head = 20.0;          // Puzzle key flared head width (mm)
+puzzle_clearance = 0.14;     // Dedicated MK3S+ ELEGOO PLA clearance per side
+key_height = 16.0;           // Male key height (leaves 3.5 mm solid top roof on female pocket!)
 key_bevel_h = 0.6;           // Lead-in bevel height at top of male & bottom of female
 key_bevel_inset = 0.5;       // Male top lead-in inset (mm)
-pocket_height = 16.5;        // Closed-top-cap female pocket depth from Z=0 (0.50 mm bridge clearance)
+pocket_height = 16.5;        // Closed-top-cap female pocket depth from Z=0
 seat_y = 8.0;                // Counterbalanced socket Y in base frame (plinth in [-11.4, +32.7])
 seat_z = 60.0;               // Tower socket origin Z (6.0 mm solid floor under 52.6 mm socket)
 
 // ============================================================================
 // Derived Dimensions
 // ============================================================================
-seg_len = holes_per_segment * hole_pitch;        // 187.0 mm
+seg_len = holes_per_segment * hole_pitch;        // 184.0 mm
 hole_w_cut = hole_w + 2 * prong_clearance_x;     // 11.20 mm
-hole_h_cut = hole_h + 2 * prong_clearance_z;     // 4.88 mm
-arm_inner_x = u_support_width / 2 - u_arm_width; // 35.0 mm (70.0 mm central gap)
+hole_h_cut = hole_h + 2 * prong_clearance_z;     // 4.28 mm
 r_out = base_od / 2;                             // 200.0 mm
 r_in = base_id / 2;                              // 170.0 mm
 r_mid = (r_out + r_in) / 2;                      // 185.0 mm
 
 // ============================================================================
-// 2D Helper Profiles (All Non-Base Geometry Strictly Squared Off)
+// 2D Helper Profiles (Original 400 mm Base Puzzle Keys + Twin Dovetail Cheeks)
 // ============================================================================
 module ring_sector_2d(r1, r2, a0, a1) {
     intersection() {
@@ -129,7 +137,6 @@ module ring_sector_2d(r1, r2, a0, a1) {
     }
 }
 
-// Crisp squared-off trapezoidal puzzle-dovetail key pointing along +X
 module puzzle_key_2d(clr = 0.0) {
     hn = puzzle_neck / 2;
     hh = puzzle_head / 2;
@@ -147,7 +154,6 @@ module puzzle_key_2d(clr = 0.0) {
         ]);
 }
 
-// Convex sub-profiles for exact concave-safe lead-in bevels
 module puzzle_neck_2d(clr = 0.0) {
     hn = puzzle_neck / 2;
     offset(delta = clr)
@@ -174,9 +180,6 @@ module puzzle_head_2d(clr = 0.0) {
         ]);
 }
 
-// Closed-top-cap puzzle key with concave-safe 0.6 mm lead-in bevels:
-//   male: Z in [0, key_height] with top inset bevel
-//   female pocket: Z in [-0.1, pocket_height] with bottom mouth chamfer
 module puzzle_key_3d(clr = 0.0) {
     if (clr == 0.0) {
         union() {
@@ -216,7 +219,7 @@ module puzzle_key_3d(clr = 0.0) {
     }
 }
 
-// Half-cheek profile of Twin Flush-Back Peaked Sliding-Dovetail (tower_depth = 28 mm)
+// Half-cheek profile of Twin Flush-Back Peaked Sliding-Dovetail (104 x 28 mm spine)
 module dovetail_cheek_2d(side = 1, clr = 0.0) {
     yb = -tower_depth / 2; // -14.0 mm
     pts_right = [
@@ -240,8 +243,7 @@ module twin_dovetail_2d(clr = 0.0) {
 }
 
 // ============================================================================
-// Squared-Off Tower Segment & Tower Top (Canonical Local Frame)
-// x in [-52, +52], y_local in [-14, +14], z_local in [-52, 187]
+// Airy 23 mm Tower Segment & Tower Top (Matches Original 104 x 28 mm Base Plinth)
 // ============================================================================
 module tower_through_hole_cut(z_pos) {
     translate([0, 0, z_pos]) {
@@ -250,10 +252,10 @@ module tower_through_hole_cut(z_pos) {
                 cube([hole_w_cut, tower_depth + 0.4, hole_h_cut], center = true);
                 for (sy = [-1, 1]) {
                     hull() {
-                        translate([0, sy * (tower_depth / 2 - 0.50), 0])
+                        translate([0, sy * (tower_depth / 2 - 0.55), 0])
                             cube([hole_w_cut, 0.02, hole_h_cut], center = true);
                         translate([0, sy * (tower_depth / 2 + 0.02), 0])
-                            cube([hole_w_cut + 1.0, 0.02, hole_h_cut + 1.0], center = true);
+                            cube([hole_w_cut + 1.1, 0.02, hole_h_cut + 1.1], center = true);
                     }
                 }
             }
@@ -265,10 +267,9 @@ module tower_window_cut(z0, z1) {
     cz = (z0 + z1) / 2;
     wh = z1 - z0;
     translate([0, 0, cz])
-        cube([48.0, tower_depth + 0.6, wh], center = true);
+        cube([window_width, tower_depth + 0.6, wh], center = true);
 }
 
-// Single tapered longitudinal friction rib along Z (YZ profile extruded in X)
 module top_friction_rib_3d(xc) {
     pts_yz = [
         [5.50, rib_z_ramp_bot],
@@ -284,14 +285,15 @@ module top_friction_rib_3d(xc) {
             polygon(pts_yz);
 }
 
-// Single tapered longitudinal friction rib along Z (XZ profile extruded in Y)
-// Note: rotate([-90, 0, 0]) maps (u, v, w) -> (u, w, -v), so v = -z_target
 module inner_friction_rib_3d(sx) {
     pts_xz_right = [
         [3.40, -rib_z_ramp_bot],
         [3.40, -rib_z_ramp_top],
         [3.10, -rib_z_ramp_top],
         [rib_inner_peak_x, -rib_z_full_top],
+        [rib_inner_peak_x, -(detent_z + 2.2)],
+        [rib_inner_peak_x - detent_peak, -detent_z],
+        [rib_inner_peak_x, -(detent_z - 2.2)],
         [rib_inner_peak_x, -rib_z_full_bot],
         [3.30, -rib_z_ramp_bot]
     ];
@@ -302,11 +304,10 @@ module inner_friction_rib_3d(sx) {
             else mirror([1, 0, 0]) polygon(pts_xz_right);
 }
 
-// Sleek slit-free 52 mm tapered twin sliding dovetails + 6 hidden internal friction ribs
+// Upgraded 52 mm self-piloting twin dovetail (drops straight into original v4.0 base socket!)
 module male_dovetail_tenon_3d(length = tenon_len) {
     union() {
         for (sx = [-1, 1]) {
-            // Upper friction-wedge taper: z = -14.0 (0.00) -> z = +0.05 (+0.04 snug fit)
             hull() {
                 translate([0, 0, -14.0])
                     linear_extrude(height = 0.01)
@@ -321,12 +322,11 @@ module male_dovetail_tenon_3d(length = tenon_len) {
                             translate([-40, -tower_depth / 2]) square([80, 40]);
                         }
             }
-            // Lower lead-in taper: z = -length (-0.30) -> z = -14.0 (0.00)
             hull() {
-                translate([0, 0, -length])
+                translate([0, 0, -40.0])
                     linear_extrude(height = 0.01)
                         intersection() {
-                            dovetail_cheek_2d(sx, -0.30);
+                            dovetail_cheek_2d(sx, -0.12);
                             translate([-40, -tower_depth / 2]) square([80, 40]);
                         }
                 translate([0, 0, -14.0])
@@ -336,14 +336,39 @@ module male_dovetail_tenon_3d(length = tenon_len) {
                             translate([-40, -tower_depth / 2]) square([80, 40]);
                         }
             }
+            hull() {
+                translate([0, 0, -length])
+                    linear_extrude(height = 0.01)
+                        intersection() {
+                            dovetail_cheek_2d(sx, -0.38);
+                            translate([-40, -tower_depth / 2]) square([80, 40]);
+                        }
+                translate([0, 0, -40.0])
+                    linear_extrude(height = 0.01)
+                        intersection() {
+                            dovetail_cheek_2d(sx, -0.12);
+                            translate([-40, -tower_depth / 2]) square([80, 40]);
+                        }
+            }
 
-            // 2 hidden longitudinal friction ribs on each cheek top flat face (y = +6.0)
             for (ox = rib_top_x_offsets) {
                 top_friction_rib_3d(sx * ox);
             }
-
-            // 1 hidden longitudinal friction rib on each cheek inner vertical face (x = +/-3.0)
             inner_friction_rib_3d(sx);
+        }
+    }
+}
+
+module female_dovetail_detent_pocket(z_top, clr) {
+    zc = z_top + detent_z;
+    yc = 0.5 * (rib_inner_y0 + rib_inner_y1);
+    yh = (rib_inner_y1 - rib_inner_y0) + 0.6;
+    for (sx = [-1, 1]) {
+        hull() {
+            translate([sx * (3.0 - clr + 0.02), yc, zc])
+                cube([0.24, yh, 1.8], center = true);
+            translate([sx * (3.0 - clr + 0.25), yc, zc])
+                cube([0.10, yh, 4.4], center = true);
         }
     }
 }
@@ -355,7 +380,7 @@ module female_dovetail_mortise_cut(depth = tenon_len + 0.6) {
             twin_dovetail_2d(dovetail_clearance);
     for (sx = [-1, 1]) {
         hull() {
-            translate([0, 0, seg_len - 0.6])
+            translate([0, 0, seg_len - 0.65])
                 linear_extrude(height = 0.01)
                     dovetail_cheek_2d(sx, dovetail_clearance);
             translate([0, 0, seg_len + 0.05])
@@ -363,38 +388,35 @@ module female_dovetail_mortise_cut(depth = tenon_len + 0.6) {
                     dovetail_cheek_2d(sx, dovetail_clearance + 0.45);
         }
     }
+    female_dovetail_detent_pocket(seg_len, dovetail_clearance);
 }
 
 module tower_segment_local(is_top = false) {
+    active_h = is_top ? (seg_len + top_crown_extra) : seg_len;
     difference() {
         union() {
             translate([-tower_width / 2, -tower_depth / 2, 0])
-                cube([tower_width, tower_depth, seg_len]);
+                cube([tower_width, tower_depth, active_h]);
             male_dovetail_tenon_3d(tenon_len);
         }
 
-        // 11 rows of paired squared-off through-holes at 17 mm pitch
+        // 8 rows of paired squared-off through-holes at airy 23.0 mm universal pitch
         for (k = [0 : holes_per_segment - 1]) {
             tower_through_hole_cut(hole_pitch / 2 + k * hole_pitch);
         }
 
         if (!is_top) {
             female_dovetail_mortise_cut(tenon_len + 0.6);
-        }
-
-        // Enlarged 48 mm wide squared-off truss lightening windows
-        if (!is_top) {
-            tower_window_cut(18.0, 72.0);
-            tower_window_cut(82.0, 128.0);
+            tower_window_cut(16.0, 68.0);
+            tower_window_cut(78.0, 124.0);
         } else {
-            tower_window_cut(18.0, 66.0);
-            tower_window_cut(76.0, 124.0);
-            tower_window_cut(134.0, 174.0);
+            tower_window_cut(16.0, 64.0);
+            tower_window_cut(74.0, 122.0);
+            tower_window_cut(132.0, 174.0);
         }
     }
 }
 
-// Print orientation: back face (y_local = -14) flat on Z=0; 239 mm length along X (250 mm bed)
 module tower_print_oriented(is_top = false) {
     translate([tenon_len, tower_width / 2, tower_depth / 2])
         rotate([0, 0, 90])
@@ -403,69 +425,74 @@ module tower_print_oriented(is_top = false) {
 }
 
 // ============================================================================
-// Alternating Solid Flat-Top Squared-Off U-Shelves (Left-Lip & Right-Lip)
-// 100% SOLID 35.0 mm Friction-Fit Tenons (7 mm Rear Extension + Tactile Stopper)
+// Sleek 4.0 mm Spine-Centered Open-Side U-Shelves (CD & DVD/Blu-ray Sizes)
+// Self-Piloting 34.0 mm 100% Solid Progressive Tenons (6 mm Rear Rail + Stopper)
 // ============================================================================
 module single_friction_prong_2d() {
-    hc = prong_core_half_w;   // 5.45 mm (10.90 mm solid core)
-    hr = prong_rib_peak_hw;   // 5.60 mm (11.20 mm twin internal micro friction ribs)
-    hs = prong_stop_peak_hw;  // 5.63 mm (11.26 mm solid rear stopper bead behind back face)
-    ht = prong_tip_half_w;    // 4.90 mm chamfered entry tip
+    hp = prong_pilot_hw;      // 5.44 mm smooth pilot nose
+    hc = prong_core_half_w;   // 5.45 mm solid core
+    hm = prong_mid_rib_hw;    // 5.58 mm stage-1 guide rib
+    hf = prong_front_rib_hw;  // 5.61 mm stage-2 final lock rib
+    hs = prong_stop_peak_hw;  // 5.64 mm rear stopper detent behind 28.0 mm back face
+    ht = prong_tip_half_w;    // 4.85 mm chamfered self-piloting tip
 
     polygon([
         [-ht, -prong_total_len],
         [ht,  -prong_total_len],
-        [hc,  -33.2],
-        [hc,  -30.4],
-        [hs,  -29.6],
-        [hs,  -28.6],
-        [hc,  -28.0],
-        [hc,  -20.2],
-        [hr,  -18.8],
-        [hr,  -17.6],
-        [hc,  -16.2],
-        [hc,   -9.6],
-        [hr,   -8.2],
-        [hr,   -7.0],
-        [hc,   -5.6],
+        [hp,  -31.8],
+        [hp,  -30.3],
+        [hs,  -29.5],
+        [hs,  -28.5],
+        [hc,  -27.9],
+        [hc,  -20.8],
+        [hm,  -19.3],
+        [hm,  -18.1],
+        [hc,  -16.6],
+        [hc,   -8.9],
+        [hf,   -7.4],
+        [hf,   -6.1],
+        [hc,   -4.6],
         [hc,    0.5],
         [-hc,   0.5],
-        [-hc,  -5.6],
-        [-hr,  -7.0],
-        [-hr,  -8.2],
-        [-hc,  -9.6],
-        [-hc, -16.2],
-        [-hr, -17.6],
-        [-hr, -18.8],
-        [-hc, -20.2],
-        [-hc, -28.0],
-        [-hs, -28.6],
-        [-hs, -29.6],
-        [-hc, -30.4],
-        [-hc, -33.2]
+        [-hc,  -4.6],
+        [-hf,  -6.1],
+        [-hf,  -7.4],
+        [-hc,  -8.9],
+        [-hc, -16.6],
+        [-hm, -18.1],
+        [-hm, -19.3],
+        [-hc, -20.8],
+        [-hc, -27.9],
+        [-hs, -28.5],
+        [-hs, -29.5],
+        [-hp, -30.3],
+        [-hp, -31.8]
     ]);
 }
 
-module u_shelf_right_lip_part() {
-    right_outer_x = u_support_width / 2; // +49.0 mm
-    left_outer_x = -u_support_width / 2; // -49.0 mm
+module centered_u_shelf_right_lip(half_span, depth, arm_w, bar_w) {
+    inner_gap_half = min(half_span - arm_w, 35.0); // Rear shoulder covers X = +/-42.5 mm tenons cleanly
 
     union() {
-        // 1. Solid flat-top squared-off U-cradle floor (Z in [0, 4.6], ZERO carveouts!)
+        // 1. Sleek 4.0 mm solid flat-top squared-off U-cradle floor (ZERO carveouts)
         linear_extrude(height = u_thickness) {
-            translate([left_outer_x, 0])
-                square([u_arm_width, u_depth]);
-            translate([arm_inner_x, 0])
-                square([u_arm_width + lip_thickness, u_depth]);
-            translate([left_outer_x, u_depth - u_arm_width])
-                square([u_support_width + lip_thickness, u_arm_width]);
+            translate([-half_span, 0])
+                square([arm_w, depth]);
+            translate([half_span - arm_w, 0])
+                square([arm_w + lip_thickness, depth]);
+            translate([-half_span, depth - bar_w])
+                square([2 * half_span + lip_thickness, bar_w]);
+            translate([-half_span, 0])
+                square([half_span - inner_gap_half, bar_w]);
+            translate([inner_gap_half, 0])
+                square([half_span + lip_thickness - inner_gap_half, bar_w]);
         }
 
-        // 2. Squared-off right-side retaining lip (X in [+49, +52], Y in [0, 114], Z in [4.6, 11.6])
-        translate([right_outer_x, 0.0, u_thickness - 0.02])
-            cube([lip_thickness, u_depth, lip_height + 0.02]);
+        // 2. Crisp 6.0 x 2.6 mm right-side retaining lip
+        translate([half_span, 0.0, u_thickness - 0.02])
+            cube([lip_thickness, depth, lip_height + 0.02]);
 
-        // 3. Twin 35.0 mm 100% SOLID friction-fit tenons (7 mm rear extension + stopper)
+        // 3. Twin 34.0 mm 100% SOLID progressive tenons (6.0 mm rear extension + stopper)
         for (sx = [-1, 1]) {
             translate([sx * hole_center_x, 0, 0])
                 linear_extrude(height = u_thickness)
@@ -476,63 +503,24 @@ module u_shelf_right_lip_part() {
 
 module u_shelf_part(lip_side = "right") {
     if (lip_side == "left") {
-        mirror([1, 0, 0]) u_shelf_right_lip_part();
+        mirror([1, 0, 0])
+            centered_u_shelf_right_lip(cd_half_span, cd_u_depth, cd_arm_width, cd_arm_width);
     } else {
-        u_shelf_right_lip_part();
-    }
-}
-
-// ============================================================================
-// DVD / Blu-ray Extended U-Shelves (Left-Lip & Right-Lip)
-// Plugs into the exact same tower holes (+/-42.5 mm) and uses identical
-// 35.0 mm 100% solid friction-fit tenons. Install on 2-pitch (29.4 mm clear)
-// spacing for DVDs, Blu-rays, 4K UHDs, Steelbooks, and multi-disc boxes.
-// ============================================================================
-module u_shelf_dvd_right_lip_part() {
-    right_outer_x = u_support_width / 2;                    // +49.0 mm
-    dvd_left_outer_x = -u_support_width / 2 - dvd_open_ext; // -67.0 mm
-    dvd_floor_span = u_support_width + dvd_open_ext;        // 116.0 mm
-
-    union() {
-        // 1. Asymmetric solid flat-top squared-off U-cradle floor (Z in [0, 4.6])
-        linear_extrude(height = u_thickness) {
-            // Right arm (under retaining lip)
-            translate([arm_inner_x, 0])
-                square([u_arm_width + lip_thickness, dvd_u_depth]);
-            // Extended left outer arm
-            translate([dvd_left_outer_x, 0])
-                square([u_arm_width, dvd_u_depth]);
-            // Front crossbar
-            translate([dvd_left_outer_x, dvd_u_depth - u_arm_width])
-                square([dvd_floor_span + lip_thickness, u_arm_width]);
-            // Rear-left shoulder bar (links left tenon at X=-42.5 to extended arm)
-            translate([dvd_left_outer_x, 0])
-                square([-arm_inner_x - dvd_left_outer_x, u_arm_width]);
-        }
-
-        // 2. Squared-off right-side retaining lip (X in [+49, +52], Y in [0, 124], Z in [4.6, 11.6])
-        translate([right_outer_x, 0.0, u_thickness - 0.02])
-            cube([lip_thickness, dvd_u_depth, lip_height + 0.02]);
-
-        // 3. Twin 35.0 mm 100% SOLID friction-fit tenons (7 mm rear extension + stopper)
-        for (sx = [-1, 1]) {
-            translate([sx * hole_center_x, 0, 0])
-                linear_extrude(height = u_thickness)
-                    single_friction_prong_2d();
-        }
+        centered_u_shelf_right_lip(cd_half_span, cd_u_depth, cd_arm_width, cd_arm_width);
     }
 }
 
 module u_shelf_dvd_part(lip_side = "right") {
     if (lip_side == "left") {
-        mirror([1, 0, 0]) u_shelf_dvd_right_lip_part();
+        mirror([1, 0, 0])
+            centered_u_shelf_right_lip(dvd_half_span, dvd_u_depth, dvd_arm_width, dvd_bar_width);
     } else {
-        u_shelf_dvd_right_lip_part();
+        centered_u_shelf_right_lip(dvd_half_span, dvd_u_depth, dvd_arm_width, dvd_bar_width);
     }
 }
 
 // ============================================================================
-// Anti-Tipping 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs
+// Original 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs (Unchanged!)
 // ============================================================================
 module base_center_hub_part() {
     difference() {
@@ -548,7 +536,7 @@ module base_center_hub_part() {
                 rotate([0, 0, 180])
                 puzzle_key_3d(0.0);
 
-            // Clean monolithic squared 6-deg architectural plinth (114 x 38 x 62 mm)
+            // Original monolithic squared 6-deg plinth (114 x 38 x 62 mm)
             intersection() {
                 translate([-hub_half_len + 2.0, -beam_width / 2, 0])
                     cube([2 * hub_half_len - 4.0, beam_width, 100.0]);
@@ -560,7 +548,7 @@ module base_center_hub_part() {
             }
         }
 
-        // Subtract 6-deg tilted 52.6 mm deep sleek twin dovetail socket (0.18 mm MK3S+ clearance)
+        // Subtract 6-deg tilted 52.6 mm deep twin dovetail socket (0.18 mm MK3S+ clearance)
         translate([0, seat_y, seat_z])
             rotate([tilt_angle_deg, 0, 0]) {
                 translate([0, 0, -(tenon_len + 0.6)])
@@ -576,12 +564,10 @@ module base_center_hub_part() {
                                 dovetail_cheek_2d(sx, base_socket_clearance + 0.45);
                     }
                 }
-                // Crisp 0.3 mm recessed shoulder seat
                 translate([-(tower_width / 2 + 0.12), -(tower_depth / 2 + 0.12), -0.3])
                     cube([tower_width + 0.24, tower_depth + 0.24, 0.5]);
             }
 
-        // Clip bottom dead-flat at Z = 0
         translate([-240, -240, -30])
             cube([480, 480, 30]);
     }
@@ -592,14 +578,10 @@ module base_side_junction_canonical() {
         union() {
             linear_extrude(height = base_height) {
                 union() {
-                    // Outer circular ring sector [-30, +30]
                     ring_sector_2d(r_in, r_out, -30.0, 30.0);
-
-                    // UNBROKEN solid diametral bridge stub connecting X=104 solidly into R=185
                     translate([hub_half_len, -beam_width / 2])
                         square([r_mid - hub_half_len, beam_width]);
 
-                    // Subtle 12 mm gusset corners blending diametral beam into inner ring wall
                     for (sy = [-1, 1]) {
                         intersection() {
                             circle(r = r_mid);
@@ -614,20 +596,17 @@ module base_side_junction_canonical() {
                 }
             }
 
-            // Closed-top-cap MALE puzzle key on +30 deg face (CCW into arc [30, 90])
             rotate([0, 0, 30.0])
                 translate([r_mid, 0, 0])
                 rotate([0, 0, 90.0])
                 puzzle_key_3d(0.0);
         }
 
-        // Closed-top-cap FEMALE puzzle pocket on -30 deg face (receives key from [270, 330])
         rotate([0, 0, -30.0])
             translate([r_mid, 0, 0])
             rotate([0, 0, 90.0])
             puzzle_key_3d(puzzle_clearance);
 
-        // Closed-top-cap FEMALE puzzle pocket at X = +104.0 (Z in [-0.1, 16.5], solid 3.5 mm top roof!)
         translate([hub_half_len, 0, 0])
             puzzle_key_3d(puzzle_clearance);
     }
@@ -645,14 +624,12 @@ module base_hollow_arc_canonical() {
             linear_extrude(height = base_height)
                 ring_sector_2d(r_in, r_out, 30.0, 90.0);
 
-            // Closed-top-cap MALE puzzle key on +90 deg face (CCW)
             rotate([0, 0, 90.0])
                 translate([r_mid, 0, 0])
                 rotate([0, 0, 90.0])
                 puzzle_key_3d(0.0);
         }
 
-        // Closed-top-cap FEMALE puzzle pocket on +30 deg face (CCW)
         rotate([0, 0, 30.0])
             translate([r_mid, 0, 0])
             rotate([0, 0, 90.0])
@@ -662,16 +639,15 @@ module base_hollow_arc_canonical() {
 
 module base_hollow_arc_print() {
     translate([0, -173.5, 0])
-        rotate([0, 0, 30.0])
+        rotate([0, 0, 30])
         base_hollow_arc_canonical();
 }
 
 // ============================================================================
-// Standalone 2-in-1 Friction-Fit Calibration Tool (Print FIRST!)
-// Tests BOTH shelf solid-tenon fit AND base closed-top-cap puzzle dovetail fit
+// Standalone 2-in-1 Friction-Fit Calibration Coupon
 // ============================================================================
 module tolerance_tension_coupon_part() {
-    // (A) Tower mortise test block (32 x 28 x 24 mm, printed flat-on-back)
+    // (A) 28 mm tower mortise test block (11.20 x 4.28 mm hole)
     translate([16.0, 14.0, tower_depth / 2])
         rotate([90, 0, 0])
         difference() {
@@ -679,88 +655,70 @@ module tolerance_tension_coupon_part() {
             cube([hole_w_cut, tower_depth + 0.4, hole_h_cut], center = true);
             for (sy = [-1, 1]) {
                 hull() {
-                    translate([0, sy * (tower_depth / 2 - 0.50), 0])
+                    translate([0, sy * (tower_depth / 2 - 0.55), 0])
                         cube([hole_w_cut, 0.02, hole_h_cut], center = true);
                     translate([0, sy * (tower_depth / 2 + 0.02), 0])
-                        cube([hole_w_cut + 1.0, 0.02, hole_h_cut + 1.0], center = true);
+                        cube([hole_w_cut + 1.1, 0.02, hole_h_cut + 1.1], center = true);
                 }
             }
         }
 
-    // (B) 100% solid friction-fit tenon test plug (X in [42, 58], Y in [2, 57], Z in [0, 4.6])
-    translate([50.0, 37.0, 0])
+    // (B) 34 mm progressive solid shelf tenon test plug (4.0 mm thick, 6 mm rear stop)
+    translate([50.0, 36.0, 0])
         linear_extrude(height = u_thickness) {
-            union() {
-                single_friction_prong_2d();
-                translate([-8.0, 0])
-                    square([16.0, 20.0]);
-            }
+            single_friction_prong_2d();
+            translate([-8.0, 0]) square([16.0, 20.0]);
         }
 
-    // (C1) Mini base puzzle-dovetail MALE key block (X in [68, 96], Y in [0, 28], Z in [0, 20])
-    translate([68.0, 0.0, 0.0]) {
+    // (C1) Original 400 mm base puzzle-dovetail MALE key block
+    translate([68.0, 0.0, 0]) {
         cube([14.0, 28.0, base_height]);
-        translate([14.0, 14.0, 0.0])
-            puzzle_key_3d(0.0);
+        translate([14.0, 14.0, 0]) puzzle_key_3d(0.0);
     }
 
-    // (C2) Mini base closed-top-cap FEMALE pocket block (X in [106, 132], Y in [0, 32], Z in [0, 20])
-    translate([106.0, 0.0, 0.0])
+    // (C2) Original 400 mm base closed-top-cap FEMALE pocket block
+    translate([106.0, 0.0, 0])
         difference() {
             cube([26.0, 32.0, base_height]);
-            translate([0.0, 16.0, 0.0])
-                puzzle_key_3d(puzzle_clearance);
+            translate([0.0, 16.0, 0]) puzzle_key_3d(puzzle_clearance);
         }
 }
 
 // ============================================================================
-// Full 6-Segment (3.86 ft / 1,177 mm) Assembly with Alternating L/R U-Shelves
+// Full Assembled Preview (6 Segments = 1,162 mm / 3.81 ft)
 // ============================================================================
-module full_assembly() {
-    color([0.16, 0.20, 0.25]) base_center_hub_part();
-    color([0.20, 0.25, 0.31]) base_side_junction_canonical();
-    color([0.20, 0.25, 0.31]) rotate([0, 0, 180]) base_side_junction_canonical();
+module full_assembly(n_segments = assembly_segments) {
+    base_center_hub_part();
+    base_side_junction_canonical();
+    rotate([0, 0, 180]) base_side_junction_canonical();
     for (ang = [0, 60, 180, 240]) {
-        color([0.24, 0.29, 0.36]) rotate([0, 0, ang]) base_hollow_arc_canonical();
+        rotate([0, 0, ang]) base_hollow_arc_canonical();
     }
 
     translate([0, seat_y, seat_z])
         rotate([tilt_angle_deg, 0, 0]) {
-            for (s = [0 : assembly_segments - 1]) {
-                translate([0, 0, s * seg_len]) {
-                    is_top_seg = (s == assembly_segments - 1);
-                    color(s % 2 == 0 ? [0.28, 0.34, 0.40] : [0.34, 0.41, 0.48])
-                        tower_segment_local(is_top = is_top_seg);
-                }
+            for (s = [0 : n_segments - 1]) {
+                translate([0, 0, s * seg_len])
+                    tower_segment_local(is_top = (s == n_segments - 1));
             }
-
-            rows = [0, 1, 2, 4, 6, 9, 11, 13, 15, 18, 22, 25, 29, 33, 37, 41, 45, 49, 53, 57, 61, 64];
-            for (idx = [0 : len(rows) - 1]) {
-                k = rows[idx];
-                side = (idx % 2 == 0) ? "left" : "right";
-                translate([0, tower_depth / 2, hole_pitch / 2 - hole_h_cut / 2 + k * hole_pitch])
-                    color(side == "left" ? [0.16, 0.62, 0.56] : [0.90, 0.40, 0.12])
-                        u_shelf_part(lip_side = side);
+            for (k = [0 : 11]) {
+                z_s = hole_pitch / 2 - hole_h_cut / 2 + k * hole_pitch;
+                translate([0, tower_depth / 2, z_s])
+                    u_shelf_dvd_part(lip_side = (k % 2 == 0) ? "left" : "right");
+            }
+            for (k = [13 : n_segments * holes_per_segment - 1]) {
+                z_s = hole_pitch / 2 - hole_h_cut / 2 + k * hole_pitch;
+                translate([0, tower_depth / 2, z_s])
+                    u_shelf_part(lip_side = (k % 2 == 0) ? "left" : "right");
             }
         }
 }
 
-module parts_plate_view() {
-    translate([0, 0, 0]) base_center_hub_part();
-    translate([0, 95, 0]) base_hollow_arc_print();
-    translate([0, -100, 0]) base_side_junction_print();
-    translate([160, -120, 0]) tower_print_oriented(is_top = false);
-    translate([160, 20, 0]) tower_print_oriented(is_top = true);
-    translate([-180, -30, 0]) u_shelf_part(lip_side = "right");
-    translate([-310, -30, 0]) u_shelf_part(lip_side = "left");
-    translate([-240, 145, 0]) tolerance_tension_coupon_part();
-}
-
 // ============================================================================
-// Dispatch Target
+// Dispatch
 // ============================================================================
 if (part == "assembly") {
-    full_assembly();
+    full_assembly(assembly_segments);
 } else if (part == "base_center_hub") {
     base_center_hub_part();
 } else if (part == "base_side_junction") {
@@ -781,8 +739,4 @@ if (part == "assembly") {
     u_shelf_dvd_part(lip_side = "left");
 } else if (part == "tolerance_tension_coupon") {
     tolerance_tension_coupon_part();
-} else if (part == "parts_plate") {
-    parts_plate_view();
-} else {
-    echo(str("UNKNOWN PART: ", part));
 }

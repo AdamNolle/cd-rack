@@ -1,19 +1,12 @@
 #!/usr/bin/env python3
 """
-Photorealistic Blender 5.3.1 Cycles Metal Assembly Instruction Video (v3):
-  - Sunlit wide-plank natural oak floor (open room for 360-deg orbits)
-  - All-black Matte PLA throughout (print any section in the color you prefer):
-      * Base & Tower: Matte Black PLA (#0d0e11) + Graphite Black PLA (#181a20)
-      * Left-Lip & Right-Lip U-Shelves: Matte Black PLA (#101216)
-  - 360 frames @ 24 fps = 15.0 s (4 deliberate photoreal acts):
-      Act 1 (f   1.. 84): Base drop-in close-up on sunlit oak floor
-      Act 2 (f  85..174): Rear-3/4 close-up of 52 mm twin dovetail + 6-seg stack
-      Act 3 (f 175..264): Close-up of alternating black solid U-shelves sliding flush
-      Act 4 (f 265..360): Real multi-part CDs glide onto rack + hero reveal orbit
-
-Usage:
-  blender -b -P scripts/render_instruction_video.py -- --test-frame 200 --res 1120x840 --samples 20
-  blender -b -P scripts/render_instruction_video.py -- --res 960x720 --samples 16
+Photorealistic Blender 5.3.1 Cycles Metal Assembly Instruction Video (v5.0):
+  - All-Black Matte PLA on sunlit wide-plank oak floor
+  - 360 frames @ 24 fps = 15.0 s (zero audio):
+      Act 1 (f   1.. 84): 5-piece 332 mm gravity-locked base assembly
+      Act 2 (f  85..174): 6-segment 96x26 mm 5-deg detent-dovetail tower stack
+      Act 3 (f 175..264): Centered DVD/Blu-ray & CD U-shelves sliding into airy 23 mm slots
+      Act 4 (f 265..360): Spine-out DVDs, Blu-rays & CDs glide in dead-center down X = 0
 """
 import argparse
 import math
@@ -35,8 +28,8 @@ FRAMES_DIR.mkdir(parents=True, exist_ok=True)
 BLENDER_DIR.mkdir(parents=True, exist_ok=True)
 
 TOTAL_FRAMES = 360
-# Representative 22 alternating shelves + real CDs loaded cleanly onto them in Act 4!
-ACT_SHELF_INDICES = [0, 2, 4, 6, 8, 11, 13, 15, 18, 20, 22, 25, 27, 29, 31, 34, 37, 40, 43, 46, 50, 54]
+# Representative 22 indices across DISC_SPECS (lower DVDs, mid Blu-rays, upper CDs!)
+ACT_SHELF_INDICES = [0, 2, 4, 6, 8, 10, 12, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 40]
 
 
 def ease_in_out_cubic(t: float) -> float:
@@ -58,8 +51,8 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--test-frame", type=int, default=0)
     p.add_argument("--frame-start", type=int, default=1)
-    p.add_argument("--res", default="1120x840")
-    p.add_argument("--samples", type=int, default=20)
+    p.add_argument("--res", default="960x720")
+    p.add_argument("--samples", type=int, default=14)
     p.add_argument("--skip-blend", action="store_true")
     return p.parse_args(argv)
 
@@ -109,51 +102,51 @@ def animate_slide(obj, m_final: Matrix, offset_world: Vector, f_start: int, f_en
 
 
 def camera_pose_for_frame(f: int):
-    # Act 1 (1..84): Base close-up on sunlit oak floor (wider r=640 for 400mm OD ring!)
+    # Act 1 (1..84): Original 400 mm 7-piece base close-up
     if f <= 84:
         s = ease_in_out_cubic((f - 1) / 83.0)
         yaw = 135.0 - 75.0 * s
         return polar_pos(640.0, yaw, 285.0), Vector((0.0, 0.0, 24.0))
 
-    # Act 2 (85..174): Rear-3/4 close-up on monolithic plinth -> pull back up 6 segments
-    p_plinth = Vector((360.0, -390.0, 230.0))
-    t_plinth = Vector((0.0, 4.0, 120.0))
-    p_rear_hi = Vector((620.0, -880.0, 680.0))
+    # Act 2 (85..174): Plinth & 6-deg detent-dovetail stack
+    p_plinth = Vector((360.0, -400.0, 235.0))
+    t_plinth = Vector((0.0, 5.0, 120.0))
+    p_rear_hi = Vector((620.0, -880.0, 675.0))
     t_rear_hi = Vector((0.0, -25.0, 530.0))
     if f <= 94:
         s = (f - 84) / 10.0
         return lerp_vec(polar_pos(640.0, 60.0, 285.0), p_plinth, s), lerp_vec(Vector((0.0, 0.0, 24.0)), t_plinth, s)
     elif f <= 122:
         s = ease_in_out_cubic((f - 94) / 28.0)
-        return p_plinth.lerp(Vector((300.0, -380.0, 240.0)), s), t_plinth
+        return p_plinth.lerp(Vector((280.0, -350.0, 230.0)), s), t_plinth
     elif f <= 174:
         s = (f - 122) / 52.0
-        return lerp_vec(Vector((300.0, -380.0, 240.0)), p_rear_hi, s), lerp_vec(t_plinth, t_rear_hi, s)
+        return lerp_vec(Vector((280.0, -350.0, 230.0)), p_rear_hi, s), lerp_vec(t_plinth, t_rear_hi, s)
 
-    # Act 3 (175..264): Front-left close-up centered on alternating black solid U-shelves rows 0..4 -> ascending wave
-    p_sh_low = Vector((-340.0, 410.0, 235.0))
-    t_sh_low = Vector((0.0, 40.0, 118.0))
-    p_sh_hi = Vector((350.0, 540.0, 760.0))
-    t_sh_hi = Vector((0.0, 15.0, 620.0))
+    # Act 3 (175..264): Centered DVD/Blu-ray & CD U-shelves sliding into airy 23 mm slots
+    p_sh_low = Vector((-330.0, 420.0, 235.0))
+    t_sh_low = Vector((0.0, 40.0, 125.0))
+    p_sh_hi = Vector((340.0, 540.0, 750.0))
+    t_sh_hi = Vector((0.0, 15.0, 610.0))
     if f <= 188:
         s = (f - 174) / 14.0
         return lerp_vec(p_rear_hi, p_sh_low, s), lerp_vec(t_rear_hi, t_sh_low, s)
     elif f <= 224:
         s = ease_in_out_cubic((f - 188) / 36.0)
-        return p_sh_low.lerp(Vector((-320.0, 430.0, 285.0)), s), t_sh_low.lerp(Vector((0.0, 35.0, 175.0)), s)
+        return p_sh_low.lerp(Vector((-310.0, 440.0, 295.0)), s), t_sh_low.lerp(Vector((0.0, 35.0, 195.0)), s)
     elif f <= 264:
         s = (f - 224) / 40.0
-        return lerp_vec(Vector((-320.0, 430.0, 285.0)), p_sh_hi, s), lerp_vec(Vector((0.0, 35.0, 175.0)), t_sh_hi, s)
+        return lerp_vec(Vector((-310.0, 440.0, 295.0)), p_sh_hi, s), lerp_vec(Vector((0.0, 35.0, 195.0)), t_sh_hi, s)
 
-    # Act 4 (265..360): Real CDs glide onto rack -> slow hero reveal orbit showcasing loaded stand!
-    t_hero = Vector((0.0, -10.0, 580.0))
+    # Act 4 (265..360): Spine-centered DVDs, Blu-rays & CDs glide in -> hero front orbit
+    t_hero = Vector((0.0, -5.0, 565.0))
     if f <= 284:
         s = (f - 264) / 20.0
-        return lerp_vec(p_sh_hi, polar_pos(2240.0, -38.0, 800.0), s), lerp_vec(t_sh_hi, t_hero, s)
+        return lerp_vec(p_sh_hi, polar_pos(2180.0, -34.0, 780.0), s), lerp_vec(t_sh_hi, t_hero, s)
     else:
         s = ease_in_out_cubic((f - 284) / float(TOTAL_FRAMES - 284))
-        yaw = -38.0 + 76.0 * s  # smooth front-left -> front -> front-right hero showcase
-        return polar_pos(2240.0, yaw, 800.0), t_hero
+        yaw = -34.0 + 68.0 * s
+        return polar_pos(2180.0, yaw, 780.0), t_hero
 
 
 def main():
@@ -173,34 +166,30 @@ def main():
     scene.frame_end = TOTAL_FRAMES
     scene.render.fps = 24
 
-    # Open sunlit oak room so 360-deg rear-3/4 shots never hit a close wall
     lib.build_architectural_room(include_close_wall=False)
     lib.setup_sunlit_studio_lighting(scene, world_strength=0.68)
 
-    # All-black Matte PLA (users can print any section in whatever color they prefer)
     mat_black = lib.make_pla_material("MatteBlackPLA", lib.hex_to_linear("#0d0e11"), roughness=0.44, layer_strength=0.05)
     mat_graphite = lib.make_pla_material("GraphiteBlackPLA", lib.hex_to_linear("#181a20"), roughness=0.42, layer_strength=0.045)
     mat_shelf_black = lib.make_pla_material("MatteBlackPLA_Shelf", lib.hex_to_linear("#101216"), roughness=0.40, layer_strength=0.045)
-
     mat_acrylic, mat_tray, mat_disc, art_sets = lib.make_cd_materials()
 
-    # Act 1: 7-Piece 400 mm OD Anti-Tipping Hollow Base (f 1..84)
-    base_objs = lib.assemble_400mm_base(mat_black, mat_graphite, mat_black)
-    base_hub, side_r, side_l = base_objs[0], base_objs[1], base_objs[2]
-    arcs = base_objs[3:]
-
+    # Act 1: Original 400 mm 7-piece base (hub + 2 side junctions + 4 outer arcs)
+    base_objs = lib.assemble_v5_base(mat_black, mat_graphite, mat_black)
+    base_hub, side_r, side_l, arc0, arc1, arc2, arc3 = base_objs
     keyframe_matrix(base_hub, 1, Matrix.Identity(4))
     keyframe_matrix(base_hub, TOTAL_FRAMES, Matrix.Identity(4))
     drop_z = Vector((0.0, 0.0, 72.0))
-    animate_slide(side_r, side_r.matrix_world.copy(), drop_z, 10, 34, show_early=5)
-    animate_slide(side_l, side_l.matrix_world.copy(), drop_z, 10, 34, show_early=5)
-    for i, aobj in enumerate(arcs):
-        f0 = 38 + i * 4
-        animate_slide(aobj, aobj.matrix_world.copy(), drop_z, f0, f0 + 20, show_early=f0 - 4)
+    animate_slide(side_r, side_r.matrix_world.copy(), drop_z, 8, 30, show_early=4)
+    animate_slide(side_l, side_l.matrix_world.copy(), drop_z, 8, 30, show_early=4)
+    animate_slide(arc0, arc0.matrix_world.copy(), drop_z, 34, 56, show_early=30)
+    animate_slide(arc1, arc1.matrix_world.copy(), drop_z, 40, 62, show_early=36)
+    animate_slide(arc2, arc2.matrix_world.copy(), drop_z, 46, 68, show_early=42)
+    animate_slide(arc3, arc3.matrix_world.copy(), drop_z, 52, 74, show_early=48)
 
-    # Act 2: 6-Segment Tower Cascade (f 85..174)
+    # Act 2: 6-segment 96x26 mm tower stack
     tower_axis = (Euler((math.radians(lib.TILT_DEG), 0.0, 0.0), "XYZ").to_matrix() @ Vector((0.0, 0.0, 1.0))).normalized()
-    tower_drop = tower_axis * 135.0
+    tower_drop = tower_axis * 130.0
     proto_seg = lib.import_stl(STL_DIR / "tower_segment.stl", "Tower_Seg_0", mat_graphite)
     proto_top = lib.import_stl(STL_DIR / "tower_top.stl", "Tower_Top_5", mat_black)
     for s in range(lib.N_SEGMENTS):
@@ -215,31 +204,29 @@ def main():
             f0 = 120 + (s - 1) * 9
             animate_slide(proto_top, m_seg, tower_drop, f0, f0 + 14, show_early=f0 - 3)
 
-    # Act 3: All-black solid U-shelves + Act 4 Real CDs!
+    # Act 3 & Act 4: Spine-centered DVD/Blu-ray & CD U-shelves + media cases
     shelf_normal = (Euler((math.radians(lib.TILT_DEG), 0.0, 0.0), "XYZ").to_matrix() @ Vector((0.0, 1.0, 0.0))).normalized()
     shelf_slide = shelf_normal * 135.0
     cd_slide = shelf_normal * 165.0
 
-    proto_l = lib.import_stl(STL_DIR / "u_shelf_left_lip.stl", "UShelf_L_00", mat_shelf_black)
-    proto_r = lib.import_stl(STL_DIR / "u_shelf_right_lip.stl", "UShelf_R_00", mat_shelf_black)
-    used_l = used_r = False
+    proto_cd_l = lib.import_stl(STL_DIR / "u_shelf_left_lip.stl", "UShelf_CD_L", mat_shelf_black)
+    proto_cd_r = lib.import_stl(STL_DIR / "u_shelf_right_lip.stl", "UShelf_CD_R", mat_shelf_black)
+    proto_dvd_l = lib.import_stl(STL_DIR / "u_shelf_dvd_left_lip.stl", "UShelf_DVD_L", mat_shelf_black)
+    proto_dvd_r = lib.import_stl(STL_DIR / "u_shelf_dvd_right_lip.stl", "UShelf_DVD_R", mat_shelf_black)
+    used = {"cd_l": False, "cd_r": False, "dvd_l": False, "dvd_r": False}
 
     for pos, disc_idx in enumerate(ACT_SHELF_INDICES):
         k, span, kind, (w, d, h) = lib.DISC_SPECS[disc_idx]
         lip_left = (pos % 2 == 0)
+        is_dvd = lib.is_dvd_shelf_kind(kind)
         z_shelf = lib.HOLE_PITCH / 2.0 - lib.HOLE_H_CUT / 2.0 + k * lib.HOLE_PITCH
         m_shelf = lib.M_TOWER_BASE @ Matrix.Translation((0.0, lib.TOWER_DEPTH / 2.0, z_shelf))
 
-        if lip_left:
-            sobj = proto_l if not used_l else lib.duplicate_obj(proto_l, f"UShelf_L_k{k:02d}", mat_shelf_black)
-            used_l = True
-            sobj.name = f"UShelf_L_k{k:02d}"
-            x_center = -lib.SHELF_LIP_X + w / 2.0 + 0.3
-        else:
-            sobj = proto_r if not used_r else lib.duplicate_obj(proto_r, f"UShelf_R_k{k:02d}", mat_shelf_black)
-            used_r = True
-            sobj.name = f"UShelf_R_k{k:02d}"
-            x_center = lib.SHELF_LIP_X - w / 2.0 - 0.3
+        key = f"{'dvd' if is_dvd else 'cd'}_{'l' if lip_left else 'r'}"
+        proto = {"cd_l": proto_cd_l, "cd_r": proto_cd_r, "dvd_l": proto_dvd_l, "dvd_r": proto_dvd_r}[key]
+        sobj = proto if not used[key] else lib.duplicate_obj(proto, f"UShelf_{key}_k{k:02d}", mat_shelf_black)
+        used[key] = True
+        sobj.name = f"UShelf_{key}_k{k:02d}"
 
         if pos < 4:
             sf0 = 178 + pos * 9
@@ -248,18 +235,20 @@ def main():
             sf0 = int(round(218 + (pos - 4) * 2.0))
             animate_slide(sobj, m_shelf, shelf_slide, sf0, sf0 + 12, show_early=sf0 - 3)
 
-        # Act 4: Real multi-part Regular Standard CD Jewel Case slides smoothly onto each bracket!
-        y_center = d / 2.0
-        z_center = lib.SHELF_THICKNESS + h / 2.0 + 0.05
-        m_disc = m_shelf @ Matrix.Translation((x_center, y_center, z_center))
+        x_center = lib.centered_x_for_case(kind, w, lip_left)
+        m_disc = m_shelf @ Matrix.Translation((x_center, d / 2.0, lib.SHELF_THICKNESS + h / 2.0 + 0.05))
         mc, ms, me = art_sets[disc_idx % len(art_sets)]
         cd_root = lib.build_real_cd_assembly(
-            f"AnimCD_{pos:02d}_{kind}", kind, (w, d, h), m_disc,
+            f"AnimMedia_{pos:02d}_{kind}", kind, (w, d, h), m_disc,
             mc, ms, me, mat_acrylic, mat_tray, mat_disc,
-            pull_out=(pos in (9, 13)), clear_tray=(pos % 4 == 1),
+            pull_out=(pos in (9, 14)), clear_tray=(pos % 4 == 1),
         )
         cf0 = int(round(268 + pos * 1.9))
         animate_slide(cd_root, m_disc, cd_slide, cf0, cf0 + 14, show_early=cf0 - 2)
+
+    for key, proto in (("cd_l", proto_cd_l), ("cd_r", proto_cd_r), ("dvd_l", proto_dvd_l), ("dvd_r", proto_dvd_r)):
+        if not used[key]:
+            bpy.data.objects.remove(proto, do_unlink=True)
 
     cam_d = bpy.data.cameras.new("InstrCam")
     cam = bpy.data.objects.new("InstrCam", cam_d)
@@ -277,9 +266,8 @@ def main():
         cam.keyframe_insert(data_path="rotation_euler", frame=f)
 
     if args.test_frame > 0:
-        f = args.test_frame
-        scene.frame_set(f)
-        out = RENDERS_DIR / f"instr_cycles_test_{f:04d}.png"
+        scene.frame_set(args.test_frame)
+        out = RENDERS_DIR / f"instr_cycles_test_{args.test_frame:04d}.png"
         scene.render.filepath = str(out)
         bpy.ops.render.render(write_still=True)
         print("TEST_FRAME_SAVED:", out)

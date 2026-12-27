@@ -1,76 +1,84 @@
 {
+  "rack_version": "v5.1",
   "shelf_dims_mm": [
-    119.0,
-    159.0,
-    11.6
+    193.2,
+    155.0,
+    10.0
   ],
-  "floor_span_mm": [
-    116.0,
-    124.0
-  ],
+  "single_slot_clear_height_mm": 19.0,
   "shoulder_tower_overlaps": [],
   "rear_rail_protrusion_mm": [
-    7.0,
-    7.0,
-    7.0,
-    7.0,
-    7.0
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0
   ],
-  "rear_protrusion_exact_7mm": true,
-  "mixed_1pitch_cd_above_dvd_collisions": [],
-  "mixed_lip_to_next_shelf_clearance_mm": 5.4,
+  "rear_protrusion_exact_6mm": true,
   "formats": {
     "standard_dvd": {
+      "pitch_slots": 1,
       "dims_mm": [
         190.0,
         135.0,
         14.0
       ],
-      "headroom_2pitch_mm": 15.4,
+      "headroom_mm": 5.0,
+      "max_centerline_offset_mm": 0.25,
       "seated_collisions": [],
       "swept_pullout_collisions": [],
       "passed": true
     },
     "us_bluray_4k": {
+      "pitch_slots": 1,
       "dims_mm": [
         171.5,
         135.0,
         12.5
       ],
-      "headroom_2pitch_mm": 16.9,
+      "headroom_mm": 6.5,
+      "max_centerline_offset_mm": 0.0,
       "seated_collisions": [],
       "swept_pullout_collisions": [],
       "passed": true
     },
     "eu_bluray": {
+      "pitch_slots": 1,
       "dims_mm": [
         171.5,
         135.0,
         14.0
       ],
-      "headroom_2pitch_mm": 15.4,
+      "headroom_mm": 5.0,
+      "max_centerline_offset_mm": 0.0,
       "seated_collisions": [],
       "swept_pullout_collisions": [],
       "passed": true
     },
-    "collector_multidisc_box": {
+    "steelbook_slipcover_dvd": {
+      "pitch_slots": 1,
+      "dims_mm": [
+        191.0,
+        136.0,
+        15.5
+      ],
+      "headroom_mm": 3.5,
+      "max_centerline_offset_mm": 0.25,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
+    "collector_box_set_2pitch": {
+      "pitch_slots": 2,
       "dims_mm": [
         200.0,
         140.0,
-        28.0
+        36.0
       ],
-      "headroom_2pitch_mm": 1.4,
-      "seated_collisions": [],
-      "swept_pullout_collisions": [],
-      "passed": true
-    },
-    "stacked_2x_dvd": {
-      "dims_mm": [
-        190.0,
-        135.0,
-        28.0
-      ],
-      "headroom_2pitch_mm": 1.4,
+      "headroom_mm": 6.0,
       "seated_collisions": [],
       "swept_pullout_collisions": [],
       "passed": true

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Shared photorealistic Blender 5.3.1 Cycles Metal library for the v3 Modular CD Rack:
+Shared photorealistic Blender 5.3.1 Cycles Metal library for the v5.0 Spine-Centered
+CD / DVD / Blu-ray Tower:
   - Sunlit wide-plank natural oak floor + warm matte plaster wall & baseboard
-  - Realistic Matte Black / Graphite / Deep Navy (#0e2960) / Warm Bone (#e6e4de) PLA
-    shaders with 0.20 mm horizontal FDM layer-line bump
-  - True multi-part hollow clear polystyrene CD jewel cases (thin 1.25 mm walls,
-    ribbed charcoal inner tray with 8 spine ribs, hollow 120 mm silver-rainbow CD
-    with 15 mm center hole, left-to-right printed spine & full-color booklet)
-  - Beveled matte cardstock Digipaks, Mini-LP sleeves, and Deluxe Box Sets with
-    per-album color-matched edges
+  - Matte Black PLA shaders with 0.20 mm horizontal FDM layer-line texture
+  - Anatomically accurate SPINE-OUT multi-part media cases centered on X = 0:
+      * ISO CD Jewel Cases (125.0 x 142.0 x 10.4 mm, spine facing +Y, 120 mm silver CD)
+      * Double Fatbox CD Cases (125.0 x 142.0 x 24.0 mm) & Digipaks (126.0 x 140.0 x 12.0 mm)
+      * Standard DVD Keep Cases (190.0 x 135.0 x 14.0 mm, charcoal rim + clear jacket + spine)
+      * Blu-ray / 4K UHD Cases (171.5 x 135.0 x 12.5 mm, sapphire header + clear jacket + spine)
 """
 import math
 from pathlib import Path
@@ -22,19 +22,21 @@ STL_DIR = ROOT / "stl"
 RENDERS_DIR = ROOT / "renders"
 ART_DIR = RENDERS_DIR / "cd_artwork"
 
-# v3 Parametric Constants
+# v5.1 Parametric Constants (Original 400 mm 7-Piece Base + Airy 23 mm Tower)
 TILT_DEG = 6.0
-HOLE_PITCH = 17.0
-HOLES_PER_SEG = 11
-SEG_LEN = HOLES_PER_SEG * HOLE_PITCH  # 187.0
+HOLE_PITCH = 23.0
+HOLES_PER_SEG = 8
+SEG_LEN = HOLES_PER_SEG * HOLE_PITCH  # 184.0
+TOP_CROWN_EXTRA = 4.0
 TOWER_DEPTH = 28.0
 TENON_LEN = 52.0
 TOWER_WIDTH = 104.0
 SEAT_Y = 8.0
 SEAT_Z = 60.0
-HOLE_H_CUT = 4.84
-SHELF_THICKNESS = 4.6
-SHELF_LIP_X = 49.0
+HOLE_H_CUT = 4.28
+SHELF_THICKNESS = 4.0
+CD_HALF_SPAN = 62.8
+DVD_HALF_SPAN = 95.3
 N_SEGMENTS = 6
 
 M_TOWER_BASE = (
@@ -48,7 +50,6 @@ M_EXPORT_TOWER = (
 )
 M_PRINT_TO_LOCAL_TOWER = M_EXPORT_TOWER.inverted()
 
-# Matching edge hex colors for the 16 procedural albums in generate_cd_artwork.py
 ALBUM_EDGE_HEX = [
     "#0d2847", "#eae6dd", "#1b1035", "#18181b",
     "#064e3b", "#ebe4d8", "#1e3a8a", "#4c1d3d",
@@ -56,33 +57,52 @@ ALBUM_EDGE_HEX = [
     "#e8e0cf", "#3b0764", "#374151", "#be123c",
 ]
 
-# Clean 55-CD collection focused on Regular ISO Standard CD Jewel Cases:
-#   52 Regular Standard CD Jewel Cases (142.0 x 125.0 x 10.4 mm)
-#    2 Double/Quad Jewel Cases (142.0 x 125.0 x 24.0 mm, 2-slot span)
-#    1 Cardboard Digipak (140.0 x 126.0 x 11.5 mm)
-def _build_regular_disc_specs():
+
+def _build_centered_media_specs():
+    """
+    41 spine-out centered media cases across the 48 universal 23 mm slots:
+      - Rows  0..13: Lower DVD & Blu-ray section (7 DVDs, 1 2-pitch DVD Box, 5 Blu-rays)
+      - Rows 15..47: Upper CD section (26 ISO CD Jewel Cases, 1 Double Fatbox, 1 Digipak)
+    Every single case aligns dead-center down X = 0 of the tower!
+    """
     specs = []
-    # Leave subtle architectural breathing gaps every ~12 cases + 2 double cases + 1 digipak
-    skip_rows = {10, 23, 36, 48, 59, 64, 65}
-    double_rows = {16, 41}
-    digipak_row = 29
-    k = 0
-    while k < 66:
-        if k in skip_rows:
+    # Lower DVD & Blu-ray Zone (uses u_shelf_dvd_*)
+    for k in (0, 1, 2, 3, 4, 5, 6):
+        specs.append((k, 1, "DVDCase", (190.0, 135.0, 14.0)))
+    specs.append((7, 2, "DVDBoxSet", (191.0, 136.0, 28.0)))  # occupies 7..8
+    for k in (9, 10, 11, 12, 13):
+        specs.append((k, 1, "BluRayCase", (171.5, 135.0, 12.5)))
+    # Row 14 intentionally open for clean visual transition from Blu-rays to CDs!
+    skip_cd = {22, 34, 46}
+    k = 15
+    while k < 48:
+        if k in skip_cd:
             k += 1
             continue
-        if k in double_rows and k + 1 < 66:
-            specs.append((k, 2, "QuadFatbox", (142.0, 125.0, 24.0)))
+        if k == 27:
+            specs.append((k, 2, "QuadFatbox", (125.0, 142.0, 24.0)))
             k += 2
-        elif k == digipak_row:
-            specs.append((k, 1, "Digipak6P", (140.0, 126.0, 11.5)))
+        elif k == 38:
+            specs.append((k, 1, "Digipak6P", (126.0, 140.0, 12.0)))
             k += 1
         else:
-            specs.append((k, 1, "StdJewel", (142.0, 125.0, 10.4)))
+            specs.append((k, 1, "StdJewel", (125.0, 142.0, 10.4)))
             k += 1
     return specs
 
-DISC_SPECS = _build_regular_disc_specs()
+
+DISC_SPECS = _build_centered_media_specs()
+
+
+def is_dvd_shelf_kind(kind: str) -> bool:
+    return kind in ("DVDCase", "DVDBoxSet", "BluRayCase")
+
+
+def centered_x_for_case(kind: str, w: float, lip_left: bool) -> float:
+    if kind == "BluRayCase":
+        return 0.0  # Centered on X = 0 across the 20 mm wide DVD/Blu-ray arms
+    half_span = DVD_HALF_SPAN if is_dvd_shelf_kind(kind) else CD_HALF_SPAN
+    return (-half_span + w / 2.0 + 0.05) if lip_left else (half_span - w / 2.0 - 0.05)
 
 
 def srgb_to_linear(c: float) -> float:
@@ -139,7 +159,6 @@ def make_pla_material(name: str, linear_rgb, roughness: float = 0.44, layer_stre
         bsdf.inputs["Coat Roughness"].default_value = 0.34
 
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    # Horizontal 0.20 mm FDM layer lines
     wave = nt.nodes.new("ShaderNodeTexWave")
     wave.wave_type = "BANDS"
     wave.bands_direction = "Z"
@@ -170,7 +189,6 @@ def make_pla_material(name: str, linear_rgb, roughness: float = 0.44, layer_stre
 
 
 def make_oak_floor_material():
-    """Realistic wide-plank satin natural oak wood floor (mm scale)."""
     mat = bpy.data.materials.new("NaturalOakFloor")
     mat.use_nodes = True
     nt = mat.node_tree
@@ -186,7 +204,6 @@ def make_oak_floor_material():
     mapping = nt.nodes.new("ShaderNodeMapping")
     mapping.inputs["Scale"].default_value = (0.0012, 0.0095, 0.004)
 
-    # Plank variation via Brick Texture (180 mm wide planks running along X)
     brick = nt.nodes.new("ShaderNodeTexBrick")
     brick.offset = 0.43
     brick.inputs["Scale"].default_value = 0.0055
@@ -198,7 +215,6 @@ def make_oak_floor_material():
     brick.inputs["Brick Width"].default_value = 1.65
     brick.inputs["Row Height"].default_value = 0.24
 
-    # Fine elongated wood grain wave + noise
     noise = nt.nodes.new("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = 4.2
     noise.inputs["Detail"].default_value = 8.0
@@ -255,7 +271,6 @@ def make_plaster_wall_material():
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["Base Color"].default_value = (0.76, 0.73, 0.68, 1.0)
     bsdf.inputs["Roughness"].default_value = 0.84
-
     tc = nt.nodes.new("ShaderNodeTexCoord")
     noise = nt.nodes.new("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = 0.015
@@ -263,7 +278,6 @@ def make_plaster_wall_material():
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 0.025
     bump.inputs["Distance"].default_value = 0.3
-
     nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
     nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
@@ -281,7 +295,6 @@ def make_baseboard_material():
 
 
 def build_architectural_room(include_close_wall: bool = True):
-    """Build sunlit oak floor + warm matte plaster wall & baseboard."""
     mat_floor = make_oak_floor_material()
     bpy.ops.mesh.primitive_plane_add(size=24000, location=(0, 0, -0.1))
     floor = bpy.context.active_object
@@ -292,7 +305,6 @@ def build_architectural_room(include_close_wall: bool = True):
         mat_wall = make_plaster_wall_material()
         mat_trim = make_baseboard_material()
 
-        # Warm plaster rear wall
         mesh_w = bpy.data.meshes.new("PlasterWall")
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
@@ -300,10 +312,9 @@ def build_architectural_room(include_close_wall: bool = True):
         bm.to_mesh(mesh_w); bm.free()
         wall = bpy.data.objects.new("PlasterWall", mesh_w)
         bpy.context.collection.objects.link(wall)
-        wall.location = (0.0, -520.0, 2100.0)
+        wall.location = (0.0, -460.0, 2100.0)
         wall.data.materials.append(mat_wall)
 
-        # Minimalist painted wood baseboard
         mesh_b = bpy.data.meshes.new("Baseboard")
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
@@ -311,7 +322,7 @@ def build_architectural_room(include_close_wall: bool = True):
         bm.to_mesh(mesh_b); bm.free()
         bb = bpy.data.objects.new("Baseboard", mesh_b)
         bpy.context.collection.objects.link(bb)
-        bb.location = (0.0, -504.0, 54.0)
+        bb.location = (0.0, -444.0, 54.0)
         bb.data.materials.append(mat_trim)
 
 
@@ -325,15 +336,12 @@ def setup_sunlit_studio_lighting(scene, world_strength: float = 0.62):
 
     def add_area(name, loc, target, energy, size, color=(1.0, 1.0, 1.0)):
         ld = bpy.data.lights.new(name=name, type="AREA")
-        ld.energy = energy
-        ld.size = size
-        ld.color = color
+        ld.energy = energy; ld.size = size; ld.color = color
         lo = bpy.data.objects.new(name, ld)
         bpy.context.collection.objects.link(lo)
         lo.location = Vector(loc)
         lo.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 
-    # Warm sunlit window key (front-right), cool sky fill (front-left), crisp rim lights
     add_area("WindowSunKey", (1100, 1350, 1550), (0, -20, 480), 4.6e7, 820, (1.0, 0.94, 0.85))
     add_area("CoolSkyFill", (-1350, 1050, 960), (0, 0, 480), 2.0e7, 1350, (0.84, 0.91, 1.0))
     add_area("RearRimLeft", (-820, -1050, 1180), (0, 0, 480), 3.4e7, 780, (1.0, 0.95, 0.88))
@@ -341,8 +349,6 @@ def setup_sunlit_studio_lighting(scene, world_strength: float = 0.62):
 
 
 def make_cd_materials():
-    # Thin-walled crystal-clear architectural polystyrene acrylic shell
-    # (Transparent + Fresnel Glossy = zero murky refraction washout on spines + 2.5x faster Cycles!)
     mat_acrylic = bpy.data.materials.new("ClearPolystyrene")
     mat_acrylic.use_nodes = True
     nt_a = mat_acrylic.node_tree
@@ -361,13 +367,22 @@ def make_cd_materials():
     nt_a.links.new(glossy.outputs["BSDF"], mix_a.inputs[2])
     nt_a.links.new(mix_a.outputs["Shader"], out_a.inputs["Surface"])
 
+    # Translucent cobalt-sapphire polypropylene for Blu-ray cases
+    mat_bd_blue = bpy.data.materials.new("BluRaySapphire")
+    mat_bd_blue.use_nodes = True
+    bb = mat_bd_blue.node_tree.nodes.get("Principled BSDF")
+    bb.inputs["Base Color"].default_value = (0.015, 0.11, 0.42, 1.0)
+    bb.inputs["Roughness"].default_value = 0.16
+    if "Coat Weight" in bb.inputs:
+        bb.inputs["Coat Weight"].default_value = 0.35
+
     mat_tray = bpy.data.materials.new("MoldedTrayCharcoal")
     mat_tray.use_nodes = True
     bt = mat_tray.node_tree.nodes.get("Principled BSDF")
-    bt.inputs["Base Color"].default_value = (0.032, 0.034, 0.038, 1.0)
-    bt.inputs["Roughness"].default_value = 0.34
+    bt.inputs["Base Color"].default_value = (0.030, 0.032, 0.036, 1.0)
+    bt.inputs["Roughness"].default_value = 0.32
+    mat_tray["bd_blue_mat"] = mat_bd_blue.name
 
-    # Real metallic silver CD with subtle polycarbonate rainbow sheen
     mat_disc = bpy.data.materials.new("OpticalCD_Silver")
     mat_disc.use_nodes = True
     nt = mat_disc.node_tree
@@ -387,7 +402,6 @@ def make_cd_materials():
     nt.links.new(ramp.outputs["Color"], bsdf_d.inputs["Base Color"])
     nt.links.new(bsdf_d.outputs["BSDF"], out.inputs["Surface"])
 
-    # Load all 16 album covers, spines & per-album matched cardstock edge materials
     covers = sorted(ART_DIR.glob("*_cover.jpg"))
     spines = sorted(ART_DIR.glob("*_spine.jpg"))
     assert len(covers) >= 16 and len(spines) >= 16, "Run scripts/generate_cd_artwork.py first!"
@@ -397,9 +411,9 @@ def make_cd_materials():
         mc = bpy.data.materials.new(f"Cover_{i:02d}")
         mc.use_nodes = True
         bc = mc.node_tree.nodes.get("Principled BSDF")
-        bc.inputs["Roughness"].default_value = 0.56
+        bc.inputs["Roughness"].default_value = 0.54
         if "Coat Weight" in bc.inputs:
-            bc.inputs["Coat Weight"].default_value = 0.12
+            bc.inputs["Coat Weight"].default_value = 0.14
         tc_img = mc.node_tree.nodes.new("ShaderNodeTexImage")
         tc_img.image = bpy.data.images.load(str(c), check_existing=True)
         mc.node_tree.links.new(tc_img.outputs["Color"], bc.inputs["Base Color"])
@@ -407,9 +421,9 @@ def make_cd_materials():
         ms = bpy.data.materials.new(f"Spine_{i:02d}")
         ms.use_nodes = True
         bs = ms.node_tree.nodes.get("Principled BSDF")
-        bs.inputs["Roughness"].default_value = 0.52
+        bs.inputs["Roughness"].default_value = 0.48
         if "Coat Weight" in bs.inputs:
-            bs.inputs["Coat Weight"].default_value = 0.10
+            bs.inputs["Coat Weight"].default_value = 0.14
         ts_img = ms.node_tree.nodes.new("ShaderNodeTexImage")
         ts_img.image = bpy.data.images.load(str(s), check_existing=True)
         ms.node_tree.links.new(ts_img.outputs["Color"], bs.inputs["Base Color"])
@@ -418,7 +432,7 @@ def make_cd_materials():
         me.use_nodes = True
         be = me.node_tree.nodes.get("Principled BSDF")
         be.inputs["Base Color"].default_value = (*hex_to_linear(ALBUM_EDGE_HEX[i]), 1.0)
-        be.inputs["Roughness"].default_value = 0.68
+        be.inputs["Roughness"].default_value = 0.66
 
         art_sets.append((mc, ms, me))
 
@@ -437,14 +451,13 @@ def make_uv_box(name: str, dims_xyz, parent, local_mat: Matrix, mat_cover, mat_s
         bm.verts.new((-hx, -hy,  hz)), bm.verts.new(( hx, -hy,  hz)),
         bm.verts.new(( hx,  hy,  hz)), bm.verts.new((-hx,  hy,  hz)),
     ]
-    # +Y spine face mapped left-to-right when viewed from +Y toward -Y!
     faces = [
-        ((v[4], v[5], v[6], v[7]), 0, [(0, 0), (1, 0), (1, 1), (0, 1)]),  # +Z cover
-        ((v[3], v[2], v[6], v[7]), 1, [(1, 0), (0, 0), (0, 1), (1, 1)]),  # +Y spine
-        ((v[0], v[3], v[2], v[1]), 2, [(0, 0), (0, 1), (1, 1), (0, 0)]),  # -Z bottom
-        ((v[0], v[1], v[5], v[4]), 2, [(0, 0), (1, 0), (1, 1), (0, 1)]),  # -Y back
-        ((v[1], v[2], v[6], v[5]), 2, [(0, 0), (1, 0), (1, 1), (0, 1)]),  # +X right
-        ((v[3], v[0], v[4], v[7]), 2, [(0, 0), (1, 0), (1, 1), (0, 1)]),  # -X left
+        ((v[4], v[5], v[6], v[7]), 0, [(0, 0), (1, 0), (1, 1), (0, 1)]),
+        ((v[3], v[2], v[6], v[7]), 1, [(1, 0), (0, 0), (0, 1), (1, 1)]),
+        ((v[0], v[3], v[2], v[1]), 2, [(0, 0), (0, 1), (1, 1), (0, 0)]),
+        ((v[0], v[1], v[5], v[4]), 2, [(0, 0), (1, 0), (1, 1), (0, 1)]),
+        ((v[1], v[2], v[6], v[5]), 2, [(0, 0), (1, 0), (1, 1), (0, 1)]),
+        ((v[3], v[0], v[4], v[7]), 2, [(0, 0), (1, 0), (1, 1), (0, 1)]),
     ]
     for fverts, midx, uvs in faces:
         f = bm.faces.new(fverts)
@@ -471,12 +484,10 @@ def make_uv_box(name: str, dims_xyz, parent, local_mat: Matrix, mat_cover, mat_s
 
 
 def make_hollow_cd_disc(name: str, r_out: float, r_in: float, thickness: float, mat_disc, parent, local_mat: Matrix, segs: int = 64):
-    """True hollow optical CD annulus with center spindle hole."""
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     hz = thickness / 2.0
-    ring_top_out, ring_top_in = [], []
-    ring_bot_out, ring_bot_in = [], []
+    ring_top_out, ring_top_in, ring_bot_out, ring_bot_in = [], [], [], []
     for i in range(segs):
         a = 2.0 * math.pi * i / segs
         ca, sa = math.cos(a), math.sin(a)
@@ -520,13 +531,12 @@ def build_real_cd_assembly(
     include_disc: bool = False,
 ):
     """
-    Returns a root Empty containing ISO-908 CAD-accurate multi-part CD geometry:
-      - Thin 1.25 mm crystal-clear polystyrene shell w/ 0.25 mm lid split seam
-      - 2 molded hinge pins on -X corners + 4 booklet retainer nibs inside lid
-      - Molded inner tray (charcoal OR crystal-clear) w/ 10 vertical spine ribs
-        and 12-petal center snap rosette hub (15 mm dia)
-      - Hollow 120 mm silver-rainbow optical CD with clear inner hub ring
-      - Optional hinged lid open angle (open_lid_deg > 0) for hero display!
+    Builds anatomically accurate SPINE-OUT media cases (+Y = readable spine!):
+      - StdJewel / QuadFatbox: 125.0 mm wide spine facing +Y, 142.0 mm deep,
+        hollow 120 mm silver disc safely centered inside X in [-59.5, +59.5]
+      - DVDCase: 190.0 x 135.0 x 14.0 mm charcoal Amaray keep case + clear sleeve + spine
+      - BluRayCase: 171.5 x 135.0 x 12.5 mm translucent sapphire Blu-ray case + clear sleeve + spine
+      - Digipak6P / DVDBoxSet: beveled cardstock slipcase with +Y spine
     """
     root = bpy.data.objects.new(name, None)
     bpy.context.collection.objects.link(root)
@@ -534,11 +544,10 @@ def build_real_cd_assembly(
     w, d, h = dims
 
     if kind in ("StdJewel", "QuadFatbox", "Slimline"):
-        wall = 1.25
+        wall = 1.20
         tray_mat = mat_acrylic if clear_tray else mat_tray
-        show_disc = pull_out or include_disc or clear_tray or open_lid_deg > 0.0 or kind in ("Slimline", "QuadFatbox")
+        show_disc = pull_out or include_disc or clear_tray or open_lid_deg > 0.0 or kind == "QuadFatbox"
 
-        # Bottom shell base + lower rim strips (always fixed on root)
         bot_rim_h = max(h * 0.56 - wall, 1.5)
         make_uv_box(f"{name}_BaseBot", (w, d, wall), root, Matrix.Translation((0, 0, -h / 2.0 + wall / 2.0)), mat_acrylic, mat_acrylic, mat_acrylic)
         make_uv_box(f"{name}_RimBotF", (w, wall, bot_rim_h), root, Matrix.Translation((0, d / 2.0 - wall / 2.0, -h / 2.0 + wall + bot_rim_h / 2.0)), mat_acrylic, mat_acrylic, mat_acrylic)
@@ -546,56 +555,26 @@ def build_real_cd_assembly(
         make_uv_box(f"{name}_RimBotL", (wall, d - 2 * wall, bot_rim_h), root, Matrix.Translation((-w / 2.0 + wall / 2.0, 0, -h / 2.0 + wall + bot_rim_h / 2.0)), mat_acrylic, mat_acrylic, mat_acrylic)
         make_uv_box(f"{name}_RimBotR", (wall, d - 2 * wall, bot_rim_h), root, Matrix.Translation((w / 2.0 - wall / 2.0, 0, -h / 2.0 + wall + bot_rim_h / 2.0)), mat_acrylic, mat_acrylic, mat_acrylic)
 
-        # 2 molded hinge pins on -X corners
-        for sy in (-1.0, 1.0):
-            make_uv_box(
-                f"{name}_HingePin_{'R' if sy > 0 else 'L'}",
-                (2.2, 4.2, 2.2), root,
-                Matrix.Translation((-w / 2.0 + 1.2, sy * (d / 2.0 - 9.0), h * 0.08)),
-                mat_acrylic, mat_acrylic, mat_acrylic,
-            )
-
-        # Molded inner tray (strictly behind SpinePrint: y <= d/2 - 3.15 -> ZERO Z-fighting!)
         tray_h = h * (0.44 if kind != "QuadFatbox" else 0.72)
         tray_z = -h / 2.0 + wall + tray_h / 2.0
-        make_uv_box(f"{name}_Tray", (w - 3.2, d - 4.6, tray_h), root, Matrix.Translation((0, -0.85, tray_z)), tray_mat, tray_mat, tray_mat)
+        make_uv_box(f"{name}_Tray", (w - 3.2, d - 4.8, tray_h), root, Matrix.Translation((0, -0.9, tray_z)), tray_mat, tray_mat, tray_mat)
 
-        # Iconic 10 fine vertical grip ribs along -X spine strip
-        if kind != "Slimline":
-            for r_i in range(10):
-                ry = -d / 2.0 + 10.0 + r_i * ((d - 20.0) / 9.0)
-                make_uv_box(
-                    f"{name}_Rib{r_i}", (1.3, 1.0, h - 2.6),
-                    root, Matrix.Translation((-w / 2.0 + 8.5, ry, 0)),
-                    tray_mat, tray_mat, tray_mat,
-                )
-
-        # 12-petal center snap rosette hub (15 mm dia) visible when open/clear
-        if show_disc or open_lid_deg > 0.0:
-            hub_z = tray_z + tray_h / 2.0 + 1.25
-            for p_i in range(12):
-                pa = p_i * (2.0 * math.pi / 12.0)
-                make_uv_box(
-                    f"{name}_HubPetal_{p_i:02d}", (2.8, 1.1, 2.2), root,
-                    Matrix.Translation((5.5 + 5.8 * math.cos(pa), 5.8 * math.sin(pa), hub_z))
-                    @ Euler((0, 0, pa), "XYZ").to_matrix().to_4x4(),
-                    tray_mat, tray_mat, tray_mat,
-                )
-
-        # Crisp left-to-right printed front spine strip cleanly visible behind clear rim
+        # Printed 125 mm spine card right behind the front +Y clear polystyrene wall
         make_uv_box(
-            f"{name}_SpinePrint", (w - 3.8, 0.50, h - 2.7),
+            f"{name}_SpinePrint", (w - 3.4, 0.50, h - 2.6),
             root, Matrix.Translation((0, d / 2.0 - wall - 0.35, 0)),
             mat_spine, mat_spine, mat_spine,
         )
 
-        # True hollow 120 mm optical silver-rainbow CD + clear clamping inner ring
+        # Hollow 120 mm silver CD centered at X = 0.0, Y = -5.0 (fits strictly inside 125 x 142 mm!)
+        disc_y = -5.0 if d >= 135.0 else 0.0
+        disc_r = min(59.0, w / 2.0 - 2.5)
         if show_disc:
             disc_z = tray_z + tray_h / 2.0 + 0.65
-            make_hollow_cd_disc(f"{name}_Disc", 59.5, 16.5, 1.15, mat_disc, root, Matrix.Translation((5.5, 0.0, disc_z)))
-            make_hollow_cd_disc(f"{name}_DiscHub", 16.5, 7.5, 1.15, mat_acrylic, root, Matrix.Translation((5.5, 0.0, disc_z)))
+            make_hollow_cd_disc(f"{name}_Disc", disc_r, 16.5, 1.15, mat_disc, root, Matrix.Translation((0.0, disc_y, disc_z)))
+            make_hollow_cd_disc(f"{name}_DiscHub", 16.5, 7.5, 1.15, mat_acrylic, root, Matrix.Translation((0.0, disc_y, disc_z)))
 
-        # Hinged top clear polystyrene lid + 4 booklet retainer nibs + cover booklet
+        # Hinged lid (hinges along +Y spine edge when spine faces +Y, or -X for open floor prop!)
         hinge_pivot = bpy.data.objects.new(f"{name}_LidPivot", None)
         bpy.context.collection.objects.link(hinge_pivot)
         hinge_pivot.parent = root
@@ -605,31 +584,45 @@ def build_real_cd_assembly(
             @ Euler((0.0, -math.radians(open_lid_deg), 0.0), "XYZ").to_matrix().to_4x4()
             @ Matrix.Translation((w / 2.0 - 1.2, 0.0, -h * 0.08))
         )
-
         lid_rim_h = max(h * 0.44 - wall - 0.25, 1.2)
         lid_rim_z = h / 2.0 - wall - lid_rim_h / 2.0
         make_uv_box(f"{name}_LidTop", (w, d, wall), hinge_pivot, Matrix.Translation((0, 0, h / 2.0 - wall / 2.0)), mat_acrylic, mat_acrylic, mat_acrylic)
         make_uv_box(f"{name}_RimTopF", (w, wall, lid_rim_h), hinge_pivot, Matrix.Translation((0, d / 2.0 - wall / 2.0, lid_rim_z)), mat_acrylic, mat_acrylic, mat_acrylic)
         make_uv_box(f"{name}_RimTopB", (w, wall, lid_rim_h), hinge_pivot, Matrix.Translation((0, -d / 2.0 + wall / 2.0, lid_rim_z)), mat_acrylic, mat_acrylic, mat_acrylic)
         make_uv_box(f"{name}_RimTopR", (wall, d - 2 * wall, lid_rim_h), hinge_pivot, Matrix.Translation((w / 2.0 - wall / 2.0, 0, lid_rim_z)), mat_acrylic, mat_acrylic, mat_acrylic)
-        # 4 tiny booklet retainer nibs along top & bottom edges inside front lid
-        for sx in (-28.0, 38.0):
-            for sy in (-1.0, 1.0):
-                make_uv_box(
-                    f"{name}_Nib", (4.5, 1.4, 0.9), hinge_pivot,
-                    Matrix.Translation((sx, sy * (d / 2.0 - 2.3), h / 2.0 - wall - 0.55)),
-                    mat_acrylic, mat_acrylic, mat_acrylic,
-                )
-        # Printed front cover booklet tucked inside clear hinged lid
+        book_w = min(120.0, w - 4.8)
+        book_d = min(120.0, d - 18.0)
         make_uv_box(
-            f"{name}_Booklet", (w - 17.5, d - 5.4, 0.65),
-            hinge_pivot, Matrix.Translation((5.5, -0.35, h / 2.0 - wall - 0.48)),
+            f"{name}_Booklet", (book_w, book_d, 0.65),
+            hinge_pivot, Matrix.Translation((0.0, disc_y, h / 2.0 - wall - 0.48)),
             mat_cover, mat_edge, mat_edge,
+        )
+    elif kind in ("DVDCase", "BluRayCase"):
+        bd_mat = bpy.data.materials.get(mat_tray.get("bd_blue_mat", "")) or mat_tray
+        shell_mat = bd_mat if kind == "BluRayCase" else mat_tray
+        # Molded inner polypropylene keep-case core (recessed on +Y/+Z/-Z so paper wrap sits outside it,
+        # while extending to -Y back clasp and +-X rims, including the 13 mm blue Blu-ray header bar)
+        make_uv_box(
+            f"{name}_KeepCore", (w - 0.8, d - 1.2, h - 1.1), root,
+            Matrix.Translation((0.0, -0.3, 0.0)),
+            shell_mat, shell_mat, shell_mat, bevel_w=0.8,
+        )
+        # Paper artwork insert wrapping outside KeepCore (+Z cover, +Y full readable spine, -Z back)
+        insert_w = w - (16.0 if kind == "BluRayCase" else 5.0)
+        make_uv_box(
+            f"{name}_PaperWrap", (insert_w, d - 1.6, h - 0.5), root,
+            Matrix.Translation((5.5 if kind == "BluRayCase" else 0.0, 0.45, 0.0)),
+            mat_cover, mat_spine, mat_edge, bevel_w=0.35,
+        )
+        # Glossy clear outer acetate film jacket
+        make_uv_box(
+            f"{name}_AcetateFilm", (w, d, h), root,
+            Matrix.Identity(4), mat_acrylic, mat_acrylic, mat_acrylic, bevel_w=0.8,
         )
     else:
         make_uv_box(
             f"{name}_Sleeve", (w, d, h), root, Matrix.Identity(4),
-            mat_cover, mat_spine, mat_edge, bevel_w=0.35,
+            mat_cover, mat_spine, mat_edge, bevel_w=0.45,
         )
 
     return root
@@ -655,22 +648,21 @@ def duplicate_obj(src_obj, name: str, mat):
     return obj
 
 
-def assemble_400mm_base(mat_hub, mat_side, mat_arc):
-    """Assemble the 7-piece 400 mm OD anti-tipping hollow circular base (3 unique STLs)."""
+def assemble_v5_base(mat_hub, mat_side, mat_arc):
+    """Assemble the original 400 mm 7-piece hollow circular base (3 unique STLs)."""
     base_hub = import_stl(STL_DIR / "base_center_hub.stl", "Base_Center_Hub", mat_hub)
     m_sr = Euler((0, 0, math.radians(-90.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, 152.0, 0.0))
     side_r = import_stl(STL_DIR / "base_side_junction.stl", "Base_Side_Right", mat_side)
     side_r.matrix_world = m_sr
-    m_sl = Euler((0, 0, math.radians(180.0)), "XYZ").to_matrix().to_4x4() @ m_sr
     side_l = duplicate_obj(side_r, "Base_Side_Left", mat_side)
-    side_l.matrix_world = m_sl
+    side_l.matrix_world = Euler((0, 0, math.radians(180.0)), "XYZ").to_matrix().to_4x4() @ m_sr
 
     m_arc0 = Euler((0, 0, math.radians(-30.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, 173.5, 0.0))
-    arc_0 = import_stl(STL_DIR / "base_hollow_arc.stl", "Base_Arc_0", mat_arc)
-    arc_0.matrix_world = m_arc0
-    arcs = [arc_0]
+    arc0 = import_stl(STL_DIR / "base_hollow_arc.stl", "Base_Arc_0", mat_arc)
+    arc0.matrix_world = m_arc0
+    arcs = [arc0]
     for i, ang in enumerate((60.0, 180.0, 240.0), start=1):
-        a = duplicate_obj(arc_0, f"Base_Arc_{i}", mat_arc)
+        a = duplicate_obj(arc0, f"Base_Arc_{i}", mat_arc)
         a.matrix_world = Euler((0, 0, math.radians(ang)), "XYZ").to_matrix().to_4x4() @ m_arc0
         arcs.append(a)
     return [base_hub, side_r, side_l] + arcs

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Exact manifold3d STL generator matching openscad/modular_cd_rack.scad (v4.0).
-Exports all 8 watertight binary STLs into stl/ with verified min_z = 0.000.
+Exact manifold3d STL generator matching openscad/modular_cd_rack.scad (v5.1).
+Uses the ORIGINAL 400 mm 7-piece v4.0 base (100% drop-in compatible!) paired
+with the v5.1 airy 23.0 mm universal-slot tower and spine-centered CD &
+DVD/Blu-ray open-side U-shelves.
 
 Run via:
   uv run --with manifold3d --with trimesh python3 scripts/build_stls_manifold.py
@@ -18,23 +20,25 @@ STL_DIR = ROOT / "stl"
 STL_DIR.mkdir(parents=True, exist_ok=True)
 
 # ============================================================================
-# Parametric Constants (100% in sync with openscad/modular_cd_rack.scad v4.0)
+# Parametric Constants (100% in sync with openscad/modular_cd_rack.scad v5.1)
 # ============================================================================
 TILT_ANGLE_DEG = 6.0
-HOLE_PITCH = 17.0
-HOLES_PER_SEGMENT = 11
+HOLE_PITCH = 23.0
+HOLES_PER_SEGMENT = 8
+TOP_CROWN_EXTRA = 4.0
 TOWER_WIDTH = 104.0
 TOWER_DEPTH = 28.0
+WINDOW_WIDTH = 48.0
 HOLE_CENTER_X = 42.5
 HOLE_W = 11.0
-HOLE_H = 4.6
+HOLE_H = 4.0
 PRONG_CLEARANCE_X = 0.10
 PRONG_CLEARANCE_Z = 0.14
 DOVETAIL_CLEARANCE = 0.14
 BASE_SOCKET_CLEARANCE = 0.18
 TENON_LEN = 52.0
 
-# Hidden internal longitudinal friction ribs on tower dovetail cheeks
+# Hidden internal longitudinal friction ribs + seating snap-detent on tower dovetail
 RIB_W = 1.2
 RIB_Z_RAMP_BOT = -30.0
 RIB_Z_FULL_BOT = -26.0
@@ -45,27 +49,33 @@ RIB_TOP_X_OFFSETS = (10.5, 15.5)
 RIB_INNER_Y0 = -7.0
 RIB_INNER_Y1 = -3.0
 RIB_INNER_PEAK_X = 2.84
+DETENT_Z = -8.0
+DETENT_PEAK = 0.06
 
-# Solid flat-top alternating U-shelf geometry (ZERO carveouts)
-U_SUPPORT_WIDTH = 98.0
-U_DEPTH = 114.0
-U_ARM_WIDTH = 14.0
-U_THICKNESS = 4.6
-LIP_HEIGHT = 7.0
-LIP_THICKNESS = 3.0
+# Sleek 4.0 mm spine-centered open-side U-shelves (CD size & DVD/Blu-ray size)
+CD_HALF_SPAN = 62.8
+CD_U_DEPTH = 126.0
+CD_ARM_WIDTH = 13.0
 
-# DVD / Blu-ray extended U-shelf geometry (same tower & tenons, 2-pitch spacing)
-DVD_U_DEPTH = 124.0
-DVD_OPEN_EXT = 18.0
+DVD_HALF_SPAN = 95.3
+DVD_U_DEPTH = 121.0
+DVD_ARM_WIDTH = 20.0
+DVD_BAR_WIDTH = 15.0
 
-# 35.0 mm 100% SOLID friction-fit tenon (7.0 mm rear extension + tactile rear stopper!)
-PRONG_TOTAL_LEN = 35.0
+U_THICKNESS = 4.0
+LIP_HEIGHT = 6.0
+LIP_THICKNESS = 2.6
+
+# Upgraded 34.0 mm solid self-piloting progressive friction-fit tenon (6 mm rear extension + stopper)
+PRONG_TOTAL_LEN = 34.0
+PRONG_PILOT_HW = 5.44
 PRONG_CORE_HALF_W = 5.45
-PRONG_RIB_PEAK_HW = 5.60
-PRONG_STOP_PEAK_HW = 5.63
-PRONG_TIP_HALF_W = 4.90
+PRONG_MID_RIB_HW = 5.58
+PRONG_FRONT_RIB_HW = 5.61
+PRONG_STOP_PEAK_HW = 5.64
+PRONG_TIP_HALF_W = 4.85
 
-# Anti-tipping segmented 400 mm hollow circular base (7 pieces, 3 unique STLs)
+# Original 400 mm (15.75 in) 7-piece hollow circular base (UNCHANGED from v4.0!)
 BASE_OD = 400.0
 BASE_ID = 340.0
 BASE_HEIGHT = 20.0
@@ -84,10 +94,9 @@ SEAT_Y = 8.0
 SEAT_Z = 60.0
 
 # Derived dimensions
-SEG_LEN = HOLES_PER_SEGMENT * HOLE_PITCH          # 187.0
+SEG_LEN = HOLES_PER_SEGMENT * HOLE_PITCH          # 184.0
 HOLE_W_CUT = HOLE_W + 2.0 * PRONG_CLEARANCE_X     # 11.20
-HOLE_H_CUT = HOLE_H + 2.0 * PRONG_CLEARANCE_Z     # 4.88
-ARM_INNER_X = U_SUPPORT_WIDTH / 2.0 - U_ARM_WIDTH # 35.0
+HOLE_H_CUT = HOLE_H + 2.0 * PRONG_CLEARANCE_Z     # 4.28
 R_OUT = BASE_OD / 2.0                             # 200.0
 R_IN = BASE_ID / 2.0                              # 170.0
 R_MID = (R_OUT + R_IN) / 2.0                      # 185.0
@@ -183,7 +192,7 @@ def puzzle_key_3d(clr: float = 0.0) -> m3d.Manifold:
 
 
 def dovetail_cheek_2d(side: int = 1, clr: float = 0.0) -> m3d.CrossSection:
-    yb = -TOWER_DEPTH / 2.0
+    yb = -TOWER_DEPTH / 2.0  # -14.0 (matches original v4.0 base plinth socket!)
     pts_right = [
         (3.0, yb),
         (19.5, yb),
@@ -203,18 +212,17 @@ def twin_dovetail_2d(clr: float = 0.0) -> m3d.CrossSection:
 
 
 # ============================================================================
-# Tower Segment & Tower Top
+# Airy 23 mm Tower Segment & Tower Top (104 x 28 mm, Matches Original Base)
 # ============================================================================
 def tower_through_hole_cut(z_pos: float) -> m3d.Manifold:
     total = None
     for sx in (-1, 1):
-        c_main = cube(HOLE_W_CUT, TOWER_DEPTH + 0.4, HOLE_H_CUT, center=True)
-        part = c_main
+        part = cube(HOLE_W_CUT, TOWER_DEPTH + 0.4, HOLE_H_CUT, center=True)
         for sy in (-1, 1):
             a = cube(HOLE_W_CUT, 0.02, HOLE_H_CUT, center=True).translate(
-                [0, sy * (TOWER_DEPTH / 2.0 - 0.50), 0]
+                [0, sy * (TOWER_DEPTH / 2.0 - 0.55), 0]
             )
-            b = cube(HOLE_W_CUT + 1.0, 0.02, HOLE_H_CUT + 1.0, center=True).translate(
+            b = cube(HOLE_W_CUT + 1.1, 0.02, HOLE_H_CUT + 1.1, center=True).translate(
                 [0, sy * (TOWER_DEPTH / 2.0 + 0.02), 0]
             )
             part = part + m3d.Manifold.hull(a + b)
@@ -224,7 +232,7 @@ def tower_through_hole_cut(z_pos: float) -> m3d.Manifold:
 
 
 def tower_window_cut(z0: float, z1: float) -> m3d.Manifold:
-    return cube(48.0, TOWER_DEPTH + 0.6, z1 - z0, center=True).translate([0, 0, (z0 + z1) / 2.0])
+    return cube(WINDOW_WIDTH, TOWER_DEPTH + 0.6, z1 - z0, center=True).translate([0, 0, (z0 + z1) / 2.0])
 
 
 def top_friction_rib_3d(xc: float) -> m3d.Manifold:
@@ -246,6 +254,9 @@ def inner_friction_rib_3d(sx: int) -> m3d.Manifold:
         (3.40, RIB_Z_RAMP_TOP),
         (3.10, RIB_Z_RAMP_TOP),
         (RIB_INNER_PEAK_X, RIB_Z_FULL_TOP),
+        (RIB_INNER_PEAK_X, DETENT_Z + 2.2),
+        (RIB_INNER_PEAK_X - DETENT_PEAK, DETENT_Z),
+        (RIB_INNER_PEAK_X, DETENT_Z - 2.2),
         (RIB_INNER_PEAK_X, RIB_Z_FULL_BOT),
         (3.30, RIB_Z_RAMP_BOT),
     ]
@@ -261,20 +272,24 @@ def male_dovetail_tenon_3d(length: float = TENON_LEN) -> m3d.Manifold:
     clamp_box = cs_rect(-40.0, -TOWER_DEPTH / 2.0, 40.0, 26.0)
     parts = []
     for sx in (-1, 1):
-        cs_m14 = dovetail_cheek_2d(sx, 0.0) ^ clamp_box
         cs_top = dovetail_cheek_2d(sx, 0.04) ^ clamp_box
-        cs_bot = dovetail_cheek_2d(sx, -0.30) ^ clamp_box
+        cs_m14 = dovetail_cheek_2d(sx, 0.0) ^ clamp_box
+        cs_m40 = dovetail_cheek_2d(sx, -0.12) ^ clamp_box
+        cs_bot = dovetail_cheek_2d(sx, -0.38) ^ clamp_box
 
         upper = m3d.Manifold.hull(
             m3d.Manifold.extrude(cs_m14, 0.01).translate([0, 0, -14.0])
             + m3d.Manifold.extrude(cs_top, 0.01).translate([0, 0, 0.05])
         )
-        lower = m3d.Manifold.hull(
-            m3d.Manifold.extrude(cs_bot, 0.01).translate([0, 0, -length])
+        mid = m3d.Manifold.hull(
+            m3d.Manifold.extrude(cs_m40, 0.01).translate([0, 0, -40.0])
             + m3d.Manifold.extrude(cs_m14, 0.01).translate([0, 0, -14.0])
         )
-        parts.append(upper)
-        parts.append(lower)
+        pilot = m3d.Manifold.hull(
+            m3d.Manifold.extrude(cs_bot, 0.01).translate([0, 0, -length])
+            + m3d.Manifold.extrude(cs_m40, 0.01).translate([0, 0, -40.0])
+        )
+        parts.extend([upper, mid, pilot])
 
         for ox in RIB_TOP_X_OFFSETS:
             parts.append(top_friction_rib_3d(sx * ox))
@@ -286,6 +301,19 @@ def male_dovetail_tenon_3d(length: float = TENON_LEN) -> m3d.Manifold:
     return res
 
 
+def female_dovetail_detent_pocket(z_top: float, clr: float) -> m3d.Manifold:
+    zc = z_top + DETENT_Z
+    yc = 0.5 * (RIB_INNER_Y0 + RIB_INNER_Y1)
+    yh = (RIB_INNER_Y1 - RIB_INNER_Y0) + 0.6
+    out = None
+    for sx in (-1, 1):
+        a = cube(0.24, yh, 1.8, center=True).translate([sx * (3.0 - clr + 0.02), yc, zc])
+        b = cube(0.10, yh, 4.4, center=True).translate([sx * (3.0 - clr + 0.25), yc, zc])
+        d = m3d.Manifold.hull(a + b)
+        out = d if out is None else (out + d)
+    return out
+
+
 def female_dovetail_mortise_cut(depth: float = TENON_LEN + 0.6) -> m3d.Manifold:
     z_start = SEG_LEN - depth
     main_cut = m3d.Manifold.extrude(twin_dovetail_2d(DOVETAIL_CLEARANCE), depth + 0.2).translate(
@@ -294,18 +322,19 @@ def female_dovetail_mortise_cut(depth: float = TENON_LEN + 0.6) -> m3d.Manifold:
     chamfer_cut = None
     for sx in (-1, 1):
         a = m3d.Manifold.extrude(dovetail_cheek_2d(sx, DOVETAIL_CLEARANCE), 0.01).translate(
-            [0, 0, SEG_LEN - 0.6]
+            [0, 0, SEG_LEN - 0.65]
         )
         b = m3d.Manifold.extrude(dovetail_cheek_2d(sx, DOVETAIL_CLEARANCE + 0.45), 0.01).translate(
             [0, 0, SEG_LEN + 0.05]
         )
         ch = m3d.Manifold.hull(a + b)
         chamfer_cut = ch if chamfer_cut is None else (chamfer_cut + ch)
-    return main_cut + chamfer_cut
+    return main_cut + chamfer_cut + female_dovetail_detent_pocket(SEG_LEN, DOVETAIL_CLEARANCE)
 
 
 def tower_segment_local(is_top: bool = False) -> m3d.Manifold:
-    body = cube(TOWER_WIDTH, TOWER_DEPTH, SEG_LEN).translate(
+    active_h = (SEG_LEN + TOP_CROWN_EXTRA) if is_top else SEG_LEN
+    body = cube(TOWER_WIDTH, TOWER_DEPTH, active_h).translate(
         [-TOWER_WIDTH / 2.0, -TOWER_DEPTH / 2.0, 0]
     )
     body = body + male_dovetail_tenon_3d(TENON_LEN)
@@ -315,15 +344,13 @@ def tower_segment_local(is_top: bool = False) -> m3d.Manifold:
 
     if not is_top:
         body = body - female_dovetail_mortise_cut(TENON_LEN + 0.6)
-
-    if not is_top:
-        body = body - tower_window_cut(18.0, 72.0) - tower_window_cut(82.0, 128.0)
+        body = body - tower_window_cut(16.0, 68.0) - tower_window_cut(78.0, 124.0)
     else:
         body = (
             body
-            - tower_window_cut(18.0, 66.0)
-            - tower_window_cut(76.0, 124.0)
-            - tower_window_cut(134.0, 174.0)
+            - tower_window_cut(16.0, 64.0)
+            - tower_window_cut(74.0, 122.0)
+            - tower_window_cut(132.0, 174.0)
         )
     return body
 
@@ -338,108 +365,79 @@ def tower_print_oriented(is_top: bool = False) -> m3d.Manifold:
 
 
 # ============================================================================
-# Solid Flat-Top Squared-Off U-Shelves — 35 mm SOLID Tenons (7 mm Rear Stop)
+# Sleek 4.0 mm Spine-Centered Open-Side U-Shelves — CD & DVD/Blu-ray Sizes
 # ============================================================================
 def single_friction_prong_2d() -> m3d.CrossSection:
-    hc = PRONG_CORE_HALF_W   # 5.45 mm
-    hr = PRONG_RIB_PEAK_HW   # 5.60 mm
-    hs = PRONG_STOP_PEAK_HW  # 5.63 mm
-    ht = PRONG_TIP_HALF_W    # 4.90 mm
+    hp = PRONG_PILOT_HW
+    hc = PRONG_CORE_HALF_W
+    hm = PRONG_MID_RIB_HW
+    hf = PRONG_FRONT_RIB_HW
+    hs = PRONG_STOP_PEAK_HW
+    ht = PRONG_TIP_HALF_W
     return cs_poly([
         (-ht, -PRONG_TOTAL_LEN),
         (ht,  -PRONG_TOTAL_LEN),
-        (hc,  -33.2),
-        (hc,  -30.4),
-        (hs,  -29.6),
-        (hs,  -28.6),
-        (hc,  -28.0),
-        (hc,  -20.2),
-        (hr,  -18.8),
-        (hr,  -17.6),
-        (hc,  -16.2),
-        (hc,   -9.6),
-        (hr,   -8.2),
-        (hr,   -7.0),
-        (hc,   -5.6),
+        (hp,  -31.8),
+        (hp,  -30.3),
+        (hs,  -29.5),
+        (hs,  -28.5),
+        (hc,  -27.9),
+        (hc,  -20.8),
+        (hm,  -19.3),
+        (hm,  -18.1),
+        (hc,  -16.6),
+        (hc,   -8.9),
+        (hf,   -7.4),
+        (hf,   -6.1),
+        (hc,   -4.6),
         (hc,    0.5),
         (-hc,   0.5),
-        (-hc,  -5.6),
-        (-hr,  -7.0),
-        (-hr,  -8.2),
-        (-hc,  -9.6),
-        (-hc, -16.2),
-        (-hr, -17.6),
-        (-hr, -18.8),
-        (-hc, -20.2),
-        (-hc, -28.0),
-        (-hs, -28.6),
-        (-hs, -29.6),
-        (-hc, -30.4),
-        (-hc, -33.2),
+        (-hc,  -4.6),
+        (-hf,  -6.1),
+        (-hf,  -7.4),
+        (-hc,  -8.9),
+        (-hc, -16.6),
+        (-hm, -18.1),
+        (-hm, -19.3),
+        (-hc, -20.8),
+        (-hc, -27.9),
+        (-hs, -28.5),
+        (-hs, -29.5),
+        (-hp, -30.3),
+        (-hp, -31.8),
     ])
 
 
-def u_shelf_part(lip_side: str = "right") -> m3d.Manifold:
-    right_outer_x = U_SUPPORT_WIDTH / 2.0
-    left_outer_x = -U_SUPPORT_WIDTH / 2.0
-
-    # 1. Solid flat-top U-cradle floor (Z in [0, 4.6], ZERO carveouts)
+def centered_u_shelf_part(half_span: float, depth: float, arm_w: float, bar_w: float, lip_side: str = "right") -> m3d.Manifold:
+    inner_gap_half = min(half_span - arm_w, 35.0)
     floor_cs = (
-        cs_rect(left_outer_x, 0.0, left_outer_x + U_ARM_WIDTH, U_DEPTH)
-        + cs_rect(ARM_INNER_X, 0.0, ARM_INNER_X + U_ARM_WIDTH + LIP_THICKNESS, U_DEPTH)
-        + cs_rect(left_outer_x, U_DEPTH - U_ARM_WIDTH, left_outer_x + U_SUPPORT_WIDTH + LIP_THICKNESS, U_DEPTH)
+        cs_rect(-half_span, 0.0, -half_span + arm_w, depth)
+        + cs_rect(half_span - arm_w, 0.0, half_span + LIP_THICKNESS, depth)
+        + cs_rect(-half_span, depth - bar_w, half_span + LIP_THICKNESS, depth)
+        + cs_rect(-half_span, 0.0, -inner_gap_half, bar_w)
+        + cs_rect(inner_gap_half, 0.0, half_span + LIP_THICKNESS, bar_w)
     )
     floor = m3d.Manifold.extrude(floor_cs, U_THICKNESS)
-
-    # 2. Squared-off right-side retaining lip
-    lip = cube(LIP_THICKNESS, U_DEPTH, LIP_HEIGHT + 0.02).translate(
-        [right_outer_x, 0.0, U_THICKNESS - 0.02]
+    lip = cube(LIP_THICKNESS, depth, LIP_HEIGHT + 0.02).translate(
+        [half_span, 0.0, U_THICKNESS - 0.02]
     )
-
-    # 3. Twin 35.0 mm 100% SOLID friction-fit tenons (7.0 mm rear extension + stopper)
     prong = m3d.Manifold.extrude(single_friction_prong_2d(), U_THICKNESS)
     shelf = floor + lip + prong.translate([-HOLE_CENTER_X, 0, 0]) + prong.translate([HOLE_CENTER_X, 0, 0])
-
     if lip_side == "left":
         shelf = shelf.mirror([1, 0, 0])
     return shelf
+
+
+def u_shelf_part(lip_side: str = "right") -> m3d.Manifold:
+    return centered_u_shelf_part(CD_HALF_SPAN, CD_U_DEPTH, CD_ARM_WIDTH, CD_ARM_WIDTH, lip_side=lip_side)
 
 
 def u_shelf_dvd_part(lip_side: str = "right") -> m3d.Manifold:
-    """
-    DVD / Blu-ray extended U-shelf (119 x 159 x 11.6 mm overall).
-    Plugs into the exact same tower holes (+/-42.5 mm) with identical 35.0 mm
-    100% solid friction-fit tenons. Use on 2-pitch (29.4 mm clear) spacing.
-    """
-    right_outer_x = U_SUPPORT_WIDTH / 2.0                    # +49.0
-    dvd_left_outer_x = -U_SUPPORT_WIDTH / 2.0 - DVD_OPEN_EXT # -67.0
-    dvd_floor_span = U_SUPPORT_WIDTH + DVD_OPEN_EXT          # 116.0
-
-    # 1. Asymmetric solid flat-top U-cradle floor (Z in [0, 4.6])
-    floor_cs = (
-        cs_rect(ARM_INNER_X, 0.0, right_outer_x + LIP_THICKNESS, DVD_U_DEPTH)
-        + cs_rect(dvd_left_outer_x, 0.0, dvd_left_outer_x + U_ARM_WIDTH, DVD_U_DEPTH)
-        + cs_rect(dvd_left_outer_x, DVD_U_DEPTH - U_ARM_WIDTH, dvd_left_outer_x + dvd_floor_span + LIP_THICKNESS, DVD_U_DEPTH)
-        + cs_rect(dvd_left_outer_x, 0.0, -ARM_INNER_X, U_ARM_WIDTH)
-    )
-    floor = m3d.Manifold.extrude(floor_cs, U_THICKNESS)
-
-    # 2. Squared-off right-side retaining lip
-    lip = cube(LIP_THICKNESS, DVD_U_DEPTH, LIP_HEIGHT + 0.02).translate(
-        [right_outer_x, 0.0, U_THICKNESS - 0.02]
-    )
-
-    # 3. Twin 35.0 mm 100% SOLID friction-fit tenons (7.0 mm rear extension + stopper)
-    prong = m3d.Manifold.extrude(single_friction_prong_2d(), U_THICKNESS)
-    shelf = floor + lip + prong.translate([-HOLE_CENTER_X, 0, 0]) + prong.translate([HOLE_CENTER_X, 0, 0])
-
-    if lip_side == "left":
-        shelf = shelf.mirror([1, 0, 0])
-    return shelf
+    return centered_u_shelf_part(DVD_HALF_SPAN, DVD_U_DEPTH, DVD_ARM_WIDTH, DVD_BAR_WIDTH, lip_side=lip_side)
 
 
 # ============================================================================
-# Anti-Tipping 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs
+# Original 400 mm Hollow Circular Base — 7 Pieces, 3 Unique STLs (Unchanged!)
 # ============================================================================
 def base_center_hub_part() -> m3d.Manifold:
     bar = cube(2.0 * HUB_HALF_LEN, BEAM_WIDTH, BASE_HEIGHT).translate(
@@ -461,15 +459,10 @@ def base_center_hub_part() -> m3d.Manifold:
 
     hub = bar + key_r + key_l + plinth
 
-    # Subtract 6-deg tilted 52.6 mm deep sleek twin dovetail socket (0.18 mm MK3S+ clearance)
     chamfer_cut = None
     for sx in (-1, 1):
-        a = m3d.Manifold.extrude(dovetail_cheek_2d(sx, BASE_SOCKET_CLEARANCE), 0.01).translate(
-            [0, 0, -0.7]
-        )
-        b = m3d.Manifold.extrude(dovetail_cheek_2d(sx, BASE_SOCKET_CLEARANCE + 0.45), 0.01).translate(
-            [0, 0, 0.2]
-        )
+        a = m3d.Manifold.extrude(dovetail_cheek_2d(sx, BASE_SOCKET_CLEARANCE), 0.01).translate([0, 0, -0.7])
+        b = m3d.Manifold.extrude(dovetail_cheek_2d(sx, BASE_SOCKET_CLEARANCE + 0.45), 0.01).translate([0, 0, 0.2])
         ch = m3d.Manifold.hull(a + b)
         chamfer_cut = ch if chamfer_cut is None else (chamfer_cut + ch)
     sock = (
@@ -483,8 +476,7 @@ def base_center_hub_part() -> m3d.Manifold:
     )
     sock = sock.rotate([TILT_ANGLE_DEG, 0, 0]).translate([0, SEAT_Y, SEAT_Z])
 
-    hub = hub - sock
-    hub = hub - cube(480.0, 480.0, 30.0).translate([-240.0, -240.0, -30.0])
+    hub = hub - sock - cube(480.0, 480.0, 30.0).translate([-240.0, -240.0, -30.0])
     return hub
 
 
@@ -505,17 +497,9 @@ def base_side_junction_print() -> m3d.Manifold:
 
     body = m3d.Manifold.extrude(plan, BASE_HEIGHT)
 
-    # Closed-top-cap MALE key on +30 deg face (CCW)
     k_pos = puzzle_key_3d(0.0).rotate([0, 0, 90.0]).translate([R_MID, 0, 0]).rotate([0, 0, 30.0])
-    body = body + k_pos
-
-    # Closed-top-cap FEMALE pocket on -30 deg face (CCW)
     p_neg = puzzle_key_3d(PUZZLE_CLEARANCE).rotate([0, 0, 90.0]).translate([R_MID, 0, 0]).rotate([0, 0, -30.0])
-    body = body - p_neg
-
-    # Closed-top-cap FEMALE pocket at X = +104.0
-    body = body - puzzle_key_3d(PUZZLE_CLEARANCE).translate([HUB_HALF_LEN, 0, 0])
-
+    body = body + k_pos - p_neg - puzzle_key_3d(PUZZLE_CLEARANCE).translate([HUB_HALF_LEN, 0, 0])
     return body.rotate([0, 0, 90.0]).translate([0, -152.0, 0])
 
 
@@ -523,53 +507,29 @@ def base_hollow_arc_print() -> m3d.Manifold:
     sec = ring_sector_2d(R_IN, R_OUT, 30.0, 90.0, steps=48)
     body = m3d.Manifold.extrude(sec, BASE_HEIGHT)
 
-    # Closed-top-cap MALE key on +90 deg face (CCW)
     k_90 = puzzle_key_3d(0.0).rotate([0, 0, 90.0]).translate([R_MID, 0, 0]).rotate([0, 0, 90.0])
-    body = body + k_90
-
-    # Closed-top-cap FEMALE pocket on +30 deg face (CCW)
     p_30 = puzzle_key_3d(PUZZLE_CLEARANCE).rotate([0, 0, 90.0]).translate([R_MID, 0, 0]).rotate([0, 0, 30.0])
-    body = body - p_30
-
+    body = body + k_90 - p_30
     return body.rotate([0, 0, 30.0]).translate([0, -173.5, 0])
 
 
 def tolerance_tension_coupon_part() -> m3d.Manifold:
-    # (A) Tower mortise test block (X in [0, 32], Y in [0, 28], Z in [0, 28])
     block = cube(32.0, TOWER_DEPTH, 24.0, center=True)
     cut = cube(HOLE_W_CUT, TOWER_DEPTH + 0.4, HOLE_H_CUT, center=True)
     for sy in (-1, 1):
-        a = cube(HOLE_W_CUT, 0.02, HOLE_H_CUT, center=True).translate(
-            [0, sy * (TOWER_DEPTH / 2.0 - 0.50), 0]
-        )
-        b = cube(HOLE_W_CUT + 1.0, 0.02, HOLE_H_CUT + 1.0, center=True).translate(
-            [0, sy * (TOWER_DEPTH / 2.0 + 0.02), 0]
-        )
+        a = cube(HOLE_W_CUT, 0.02, HOLE_H_CUT, center=True).translate([0, sy * (TOWER_DEPTH / 2.0 - 0.55), 0])
+        b = cube(HOLE_W_CUT + 1.1, 0.02, HOLE_H_CUT + 1.1, center=True).translate([0, sy * (TOWER_DEPTH / 2.0 + 0.02), 0])
         cut = cut + m3d.Manifold.hull(a + b)
     block = (block - cut).rotate([90, 0, 0]).translate([16.0, 14.0, TOWER_DEPTH / 2.0])
 
-    # (B) 100% solid friction-fit tenon test plug (X in [42, 58], Y in [2, 57], Z in [0, 4.6])
     tab_cs = single_friction_prong_2d() + cs_rect(-8.0, 0.0, 8.0, 20.0)
-    tab = m3d.Manifold.extrude(tab_cs, U_THICKNESS).translate([50.0, 37.0, 0.0])
+    tab = m3d.Manifold.extrude(tab_cs, U_THICKNESS).translate([50.0, 36.0, 0.0])
 
-    # (C1) Mini base puzzle-dovetail MALE key block (X in [68, 96], Y in [0, 28], Z in [0, 20])
-    c1 = (
-        cube(14.0, 28.0, BASE_HEIGHT)
-        + puzzle_key_3d(0.0).translate([14.0, 14.0, 0.0])
-    ).translate([68.0, 0.0, 0.0])
-
-    # (C2) Mini base closed-top-cap FEMALE pocket block (X in [106, 132], Y in [0, 32], Z in [0, 20])
-    c2 = (
-        cube(26.0, 32.0, BASE_HEIGHT)
-        - puzzle_key_3d(PUZZLE_CLEARANCE).translate([0.0, 16.0, 0.0])
-    ).translate([106.0, 0.0, 0.0])
-
+    c1 = (cube(14.0, 28.0, BASE_HEIGHT) + puzzle_key_3d(0.0).translate([14.0, 14.0, 0.0])).translate([68.0, 0.0, 0.0])
+    c2 = (cube(26.0, 32.0, BASE_HEIGHT) - puzzle_key_3d(PUZZLE_CLEARANCE).translate([0.0, 16.0, 0.0])).translate([106.0, 0.0, 0.0])
     return block + tab + c1 + c2
 
 
-# ============================================================================
-# Export & Sanity Verification
-# ============================================================================
 def export_part(name: str, m: m3d.Manifold):
     assert m.status() == m3d.Error.NoError, f"{name}: manifold status {m.status()}"
     vol = m.volume()
@@ -589,7 +549,7 @@ def export_part(name: str, m: m3d.Manifold):
     out_path = STL_DIR / f"{name}.stl"
     tm.export(str(out_path))
     print(
-        f"[OK] {name:25s} size={size[0]:6.1f}x{size[1]:5.1f}x{size[2]:5.1f}mm "
+        f"[OK] {name:25s} size={size[0]:6.2f}x{size[1]:6.2f}x{size[2]:5.2f}mm "
         f"min_z={min_z:6.3f} vol={vol/1000.0:6.2f}cm3 tris={len(faces):6d} "
         f"watertight={tm.is_watertight}"
     )
@@ -610,7 +570,7 @@ def main():
     ]
     for name, fn in builders:
         export_part(name, fn())
-    print(f"ALL {len(builders)} V4.0 STLS EXPORTED TO:", STL_DIR)
+    print(f"ALL {len(builders)} V5.1 STLS EXPORTED TO:", STL_DIR)
 
 
 if __name__ == "__main__":

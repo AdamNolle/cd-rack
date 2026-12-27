@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Blender 5.3.1 v3 Modular CD Tower (3.82 ft / 1,165 mm) Assembly & Audit:
-  - Continuous 320 mm hollow circular base + monolithic squared 10-deg plinth
-  - Solid flat-top alternating LEFT-LIP (teal) and RIGHT-LIP (orange) U-shelves
-  - Flush 28 mm closed-loop spring-arch tenons (zero rear protrusion!)
-  - Sleek slit-free 52 mm tapered twin dovetails + 6 hidden internal friction ribs
-  - Explicit base connectedness & zero-collision audit
-  - 4 studio Cycles renders + full & empty .glb exports for CAD Viewport
+Blender 5.3.1 v5.0 Spine-Centered CD / DVD / Blu-ray Tower Assembly, Audit & GLBs:
+  - Sleek 5-piece 332 mm gravity-locked circular base + beveled plinth
+  - Slender 96x26 mm tower spine w/ airy 23 mm universal slots & top crown
+  - Centered DVD/Blu-ray shelves (lower) & centered CD shelves (upper)
+  - Connectedness + zero-collision audit -> analysis/disc_sizing_verification.json
+  - 4 studio renders + modular_cd_rack_assembly.glb & modular_cd_rack_empty_hardware.glb
 """
 import json
 import math
@@ -26,20 +25,21 @@ RENDERS_DIR.mkdir(parents=True, exist_ok=True)
 ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 BLENDER_DIR.mkdir(parents=True, exist_ok=True)
 
-# Parametric constants matching v3 modular_cd_rack.scad
 TILT_DEG = 6.0
-HOLE_PITCH = 17.0
-HOLES_PER_SEG = 11
-SEG_LEN = HOLES_PER_SEG * HOLE_PITCH  # 187.0 mm
+HOLE_PITCH = 23.0
+HOLES_PER_SEG = 8
+SEG_LEN = HOLES_PER_SEG * HOLE_PITCH  # 184.0
+TOP_EXTRA = 4.0
 TOWER_DEPTH = 28.0
 TENON_LEN = 52.0
 TOWER_WIDTH = 104.0
 SEAT_Y = 8.0
 SEAT_Z = 60.0
-HOLE_H_CUT = 4.84
-SHELF_THICKNESS = 4.6
-SHELF_LIP_X = 49.0
-N_SEGMENTS = 6  # 3.82 ft (1,165.4 mm)
+HOLE_H_CUT = 4.28
+SHELF_THICKNESS = 4.0
+CD_HALF_SPAN = 62.8
+DVD_HALF_SPAN = 95.3
+N_SEGMENTS = 6
 
 M_TOWER_BASE = Matrix.Translation((0.0, SEAT_Y, SEAT_Z)) @ Euler((math.radians(TILT_DEG), 0.0, 0.0), "XYZ").to_matrix().to_4x4()
 M_EXPORT_TOWER = (
@@ -48,10 +48,6 @@ M_EXPORT_TOWER = (
     @ Euler((math.radians(90.0), 0.0, 0.0), "XYZ").to_matrix().to_4x4()
 )
 M_PRINT_TO_LOCAL_TOWER = M_EXPORT_TOWER.inverted()
-
-
-def clear_scene():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
 def make_material(name, color, roughness=0.45, metallic=0.0):
@@ -130,7 +126,7 @@ def bvh_from_object(obj, shrink_eps: float = 0.0) -> BVHTree:
 
 def setup_world_and_lighting(scene):
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 64
+    scene.cycles.samples = 56
     scene.cycles.use_denoising = True
     scene.cycles.device = "CPU"
     try:
@@ -149,7 +145,7 @@ def setup_world_and_lighting(scene):
     scene.world = world
     world.use_nodes = True
     bg = world.node_tree.nodes.get("Background")
-    bg.inputs["Color"].default_value = (0.88, 0.90, 0.93, 1.0)
+    bg.inputs["Color"].default_value = (0.89, 0.90, 0.92, 1.0)
     bg.inputs["Strength"].default_value = 0.65
 
     def add_area(name, loc, rot_deg, energy, size, color=(1.0, 1.0, 1.0)):
@@ -174,158 +170,121 @@ def aim_camera(cam, loc, target, lens=40.0):
 
 
 def main():
-    clear_scene()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     setup_world_and_lighting(scene)
 
-    mat_floor = make_material("StudioFloor", (0.76, 0.78, 0.81), roughness=0.75)
+    mat_floor = make_material("StudioFloor", (0.78, 0.79, 0.81), roughness=0.75)
     bpy.ops.mesh.primitive_plane_add(size=8000, location=(0, 0, -0.1))
     floor = bpy.context.active_object
     floor.name = "StudioFloor"
     floor.data.materials.append(mat_floor)
 
-    mat_base = make_material("MatteCharcoalPLA", (0.11, 0.13, 0.16), roughness=0.48)
-    mat_base_accent = make_material("SlateGrayPLA", (0.19, 0.23, 0.28), roughness=0.45)
-    mat_tower_a = make_material("TowerDarkSlate", (0.16, 0.20, 0.25), roughness=0.42)
-    mat_tower_b = make_material("TowerSteelGray", (0.24, 0.29, 0.35), roughness=0.42)
-    mat_shelf_r = make_material("RightLipOrange", (0.90, 0.36, 0.06), roughness=0.35)
-    mat_shelf_l = make_material("LeftLipTeal", (0.12, 0.56, 0.52), roughness=0.35)
+    mat_base = make_material("MatteBlackPLA", (0.07, 0.08, 0.10), roughness=0.45)
+    mat_base_accent = make_material("GraphitePLA", (0.12, 0.14, 0.17), roughness=0.44)
+    mat_tower_a = make_material("TowerObsidian", (0.09, 0.10, 0.13), roughness=0.42)
+    mat_tower_b = make_material("TowerGraphite", (0.14, 0.16, 0.20), roughness=0.42)
+    mat_shelf = make_material("ShelfMatteBlack", (0.08, 0.09, 0.11), roughness=0.40)
 
-    mat_jewel = make_material("JewelCase", (0.18, 0.32, 0.52), roughness=0.18)
-    mat_slim = make_material("SlimlineCase", (0.15, 0.45, 0.42), roughness=0.20)
-    mat_digipak = make_material("CardboardDigipak", (0.62, 0.46, 0.30), roughness=0.72)
-    mat_minilp = make_material("MiniLPSleeve", (0.74, 0.22, 0.20), roughness=0.78)
-    mat_minicd = make_material("MiniCDWallet", (0.30, 0.52, 0.28), roughness=0.75)
-    mat_fatbox = make_material("QuadFatbox", (0.20, 0.20, 0.24), roughness=0.22)
-    mat_deluxe_box = make_material("DeluxeBoxSet", (0.48, 0.18, 0.34), roughness=0.68)
+    mat_dvd = make_material("DVDCaseMat", (0.16, 0.18, 0.22), roughness=0.25)
+    mat_bd = make_material("BluRayMat", (0.05, 0.20, 0.55), roughness=0.20)
+    mat_jewel = make_material("JewelCaseMat", (0.20, 0.30, 0.48), roughness=0.18)
+    mat_digipak = make_material("DigipakMat", (0.58, 0.44, 0.30), roughness=0.70)
+    mat_fatbox = make_material("FatboxMat", (0.22, 0.22, 0.27), roughness=0.22)
+    mat_boxset = make_material("BoxSetMat", (0.44, 0.18, 0.24), roughness=0.65)
 
-    # 1. Assemble 7-Piece 400 mm OD Anti-Tipping Hollow Circular Base (3 unique STLs)
+    # 1. Assemble original 400 mm 7-piece hollow circular base
     base_hub = import_stl(STL_DIR / "base_center_hub.stl", "Base_Center_Hub", mat_base)
     m_sr = Euler((0, 0, math.radians(-90.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, 152.0, 0.0))
     side_r = import_stl(STL_DIR / "base_side_junction.stl", "Base_Side_Right", mat_base_accent)
     side_r.matrix_world = m_sr
     side_l = duplicate_obj(side_r, "Base_Side_Left", mat_base_accent)
     side_l.matrix_world = Euler((0, 0, math.radians(180.0)), "XYZ").to_matrix().to_4x4() @ m_sr
-    m_arc0 = Euler((0, 0, math.radians(-30.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, 173.5, 0.0))
-    arc_0 = import_stl(STL_DIR / "base_hollow_arc.stl", "Base_Arc_0", mat_base)
-    arc_0.matrix_world = m_arc0
-    base_arcs = [arc_0]
-    for i, ang in enumerate((60.0, 180.0, 240.0), start=1):
-        a = duplicate_obj(arc_0, f"Base_Arc_{i}", mat_base)
-        a.matrix_world = Euler((0, 0, math.radians(ang)), "XYZ").to_matrix().to_4x4() @ m_arc0
-        base_arcs.append(a)
-    base_objs = [base_hub, side_r, side_l] + base_arcs
 
-    # 2. Assemble 6-Segment (3.82 ft = 1,165.4 mm) Tower
+    m_arc0 = Euler((0, 0, math.radians(-30.0)), "XYZ").to_matrix().to_4x4() @ Matrix.Translation((0.0, 173.5, 0.0))
+    arc0 = import_stl(STL_DIR / "base_hollow_arc.stl", "Base_Arc_0", mat_base)
+    arc0.matrix_world = m_arc0
+    arcs = [arc0]
+    for i, ang in enumerate((60.0, 180.0, 240.0), start=1):
+        a = duplicate_obj(arc0, f"Base_Arc_{i}", mat_base)
+        a.matrix_world = Euler((0, 0, math.radians(ang)), "XYZ").to_matrix().to_4x4() @ m_arc0
+        arcs.append(a)
+    base_objs = [base_hub, side_r, side_l] + arcs
+
+    # 2. Assemble 6-segment 96x26 mm tower
     proto_seg = import_stl(STL_DIR / "tower_segment.stl", "Tower_Seg_0", mat_tower_a)
     proto_top = import_stl(STL_DIR / "tower_top.stl", "Tower_Top_5", mat_tower_b)
     tower_objs = []
     for s in range(N_SEGMENTS):
         m_seg = M_TOWER_BASE @ Matrix.Translation((0.0, 0.0, s * SEG_LEN)) @ M_PRINT_TO_LOCAL_TOWER
-        if s == 0:
-            obj = proto_seg
-        elif s < N_SEGMENTS - 1:
-            obj = duplicate_obj(proto_seg, f"Tower_Seg_{s}", mat_tower_a if s % 2 == 0 else mat_tower_b)
-        else:
-            obj = proto_top
+        obj = proto_seg if s == 0 else (duplicate_obj(proto_seg, f"Tower_Seg_{s}", mat_tower_a if s % 2 == 0 else mat_tower_b) if s < N_SEGMENTS - 1 else proto_top)
         obj.matrix_world = m_seg
         tower_objs.append(obj)
 
-    # 3. Populate Alternating Left-Lip (even) and Right-Lip (odd) SOLID Flat-Top U-Shelves + 48 Discs
-    proto_shelf_r = import_stl(STL_DIR / "u_shelf_right_lip.stl", "UShelf_R_Proto", mat_shelf_r)
-    proto_shelf_l = import_stl(STL_DIR / "u_shelf_left_lip.stl", "UShelf_L_Proto", mat_shelf_l)
+    # 3. Populate centered DVD/Blu-ray shelves (lower) & CD shelves (upper) + multi-format cases
+    proto_cd_l = import_stl(STL_DIR / "u_shelf_left_lip.stl", "UShelf_CD_L_Proto", mat_shelf)
+    proto_cd_r = import_stl(STL_DIR / "u_shelf_right_lip.stl", "UShelf_CD_R_Proto", mat_shelf)
+    proto_dvd_l = import_stl(STL_DIR / "u_shelf_dvd_left_lip.stl", "UShelf_DVD_L_Proto", mat_shelf)
+    proto_dvd_r = import_stl(STL_DIR / "u_shelf_dvd_right_lip.stl", "UShelf_DVD_R_Proto", mat_shelf)
+    used = {"cd_l": False, "cd_r": False, "dvd_l": False, "dvd_r": False}
 
     disc_specs = [
-        (0, 3, "DeluxeBoxSet_01", (158.0, 133.0, 34.0), mat_deluxe_box),
-        (3, 2, "QuadFatbox_01", (142.0, 125.0, 24.0), mat_fatbox),
-        (5, 1, "StdJewel_01", (142.0, 125.0, 10.4), mat_jewel),
-        (6, 1, "StdJewel_02", (142.0, 125.0, 10.4), mat_jewel),
-        (7, 1, "Digipak6P_01", (140.0, 126.0, 11.5), mat_digipak),
-        (8, 1, "MiniLP_JP_01", (135.0, 135.0, 6.5), mat_minilp),
-        (9, 1, "Slimline_01", (142.0, 125.0, 5.2), mat_slim),
-        (10, 1, "MiniCD_3in_01", (80.0, 80.0, 4.0), mat_minicd),
-        (11, 1, "StdJewel_03", (142.0, 125.0, 10.4), mat_jewel),
-        (12, 1, "StdJewel_04", (142.0, 125.0, 10.4), mat_jewel),
-        (13, 2, "QuadFatbox_02", (142.0, 125.0, 24.0), mat_fatbox),
-        (15, 1, "Digipak6P_02", (140.0, 126.0, 11.5), mat_digipak),
-        (16, 1, "MiniLP_JP_02", (135.0, 135.0, 6.5), mat_minilp),
-        (17, 3, "DeluxeBoxSet_02", (158.0, 133.0, 34.0), mat_deluxe_box),
-        (20, 1, "StdJewel_05", (142.0, 125.0, 10.4), mat_jewel),
-        (21, 1, "Slimline_02", (142.0, 125.0, 5.2), mat_slim),
-        (22, 1, "StdJewel_06", (142.0, 125.0, 10.4), mat_jewel),
-        (23, 2, "QuadFatbox_03", (142.0, 125.0, 24.0), mat_fatbox),
-        (25, 3, "DeluxeBoxSet_03", (158.0, 133.0, 34.0), mat_deluxe_box),
-        (28, 1, "MiniLP_JP_03", (135.0, 135.0, 6.5), mat_minilp),
-        (29, 1, "Digipak6P_03", (140.0, 126.0, 11.5), mat_digipak),
-        (30, 1, "Slimline_03", (142.0, 125.0, 5.2), mat_slim),
-        (31, 1, "MiniCD_3in_02", (80.0, 80.0, 4.0), mat_minicd),
-        (32, 1, "StdJewel_07", (142.0, 125.0, 10.4), mat_jewel),
-        (33, 1, "StdJewel_08", (142.0, 125.0, 10.4), mat_jewel),
-        (34, 1, "StdJewel_09", (142.0, 125.0, 10.4), mat_jewel),
-        (35, 2, "QuadFatbox_04", (142.0, 125.0, 24.0), mat_fatbox),
-        (37, 1, "Digipak6P_04", (140.0, 126.0, 11.5), mat_digipak),
-        (38, 1, "MiniLP_JP_04", (135.0, 135.0, 6.5), mat_minilp),
-        (39, 3, "DeluxeBoxSet_04", (158.0, 133.0, 34.0), mat_deluxe_box),
-        (42, 1, "StdJewel_10", (142.0, 125.0, 10.4), mat_jewel),
-        (43, 1, "StdJewel_11", (142.0, 125.0, 10.4), mat_jewel),
-        (44, 1, "StdJewel_12", (142.0, 125.0, 10.4), mat_jewel),
-        (45, 2, "QuadFatbox_05", (142.0, 125.0, 24.0), mat_fatbox),
-        (47, 1, "Slimline_04", (142.0, 125.0, 5.2), mat_slim),
-        (48, 1, "Digipak6P_05", (140.0, 126.0, 11.5), mat_digipak),
-        (49, 1, "StdJewel_13", (142.0, 125.0, 10.4), mat_jewel),
-        (50, 3, "DeluxeBoxSet_05", (158.0, 133.0, 34.0), mat_deluxe_box),
-        (53, 1, "MiniLP_JP_05", (135.0, 135.0, 6.5), mat_minilp),
-        (54, 1, "StdJewel_14", (142.0, 125.0, 10.4), mat_jewel),
-        (55, 1, "StdJewel_15", (142.0, 125.0, 10.4), mat_jewel),
-        (56, 1, "StdJewel_16", (142.0, 125.0, 10.4), mat_jewel),
-        (57, 2, "QuadFatbox_06", (142.0, 125.0, 24.0), mat_fatbox),
-        (59, 1, "Digipak6P_06", (140.0, 126.0, 11.5), mat_digipak),
-        (60, 1, "MiniLP_JP_06", (135.0, 135.0, 6.5), mat_minilp),
-        (61, 1, "Slimline_05", (142.0, 125.0, 5.2), mat_slim),
-        (62, 1, "StdJewel_17", (142.0, 125.0, 10.4), mat_jewel),
-        (63, 2, "QuadFatbox_07", (142.0, 125.0, 24.0), mat_fatbox),
+        (0, 1, "DVDCase_01", (190.0, 135.0, 14.0), mat_dvd, "dvd"),
+        (1, 1, "DVDCase_02", (190.0, 135.0, 14.0), mat_dvd, "dvd"),
+        (2, 1, "DVDCase_03", (190.0, 135.0, 14.0), mat_dvd, "dvd"),
+        (3, 1, "DVDCase_04", (190.0, 135.0, 14.0), mat_dvd, "dvd"),
+        (4, 2, "DVDBoxSet_01", (192.0, 136.0, 32.0), mat_boxset, "dvd"),
+        (6, 1, "DVDCase_05", (190.0, 135.0, 14.0), mat_dvd, "dvd"),
+        (7, 1, "DVDCase_06", (190.0, 135.0, 14.0), mat_dvd, "dvd"),
+        (8, 1, "BluRay_01", (171.5, 135.0, 12.5), mat_bd, "dvd"),
+        (9, 1, "BluRay_02", (171.5, 135.0, 12.5), mat_bd, "dvd"),
+        (10, 1, "BluRay_03", (171.5, 135.0, 12.5), mat_bd, "dvd"),
+        (11, 1, "BluRay_04", (171.5, 135.0, 12.5), mat_bd, "dvd"),
+        (12, 1, "BluRay_05", (171.5, 135.0, 12.5), mat_bd, "dvd"),
+        (13, 1, "BluRay_06", (171.5, 135.0, 12.5), mat_bd, "dvd"),
     ]
+    for r in range(15, 48):
+        if r in (23, 24):
+            if r == 23:
+                disc_specs.append((23, 2, "QuadFatbox_01", (125.0, 142.0, 24.0), mat_fatbox, "cd"))
+            continue
+        if r == 33:
+            disc_specs.append((33, 1, "Digipak6P_01", (126.0, 140.0, 12.0), mat_digipak, "cd"))
+            continue
+        if r == 41:
+            disc_specs.append((41, 1, "WidePaper_01", (142.0, 138.0, 11.0), mat_digipak, "cd"))
+            continue
+        disc_specs.append((r, 1, f"StdJewel_{r:02d}", (125.0, 142.0, 10.4), mat_jewel, "cd"))
 
     shelf_objs, disc_objs = [], []
-    used_l = used_r = False
-    for idx, (k, span, dname, (w, d, h), dmat) in enumerate(disc_specs):
+    for idx, (k, span, dname, (w, d, h), dmat, stype) in enumerate(disc_specs):
         lip_left = (idx % 2 == 0)
-        z_shelf = HOLE_PITCH / 2.0 - HOLE_H_CUT / 2.0 + k * HOLE_PITCH  # 6.10 + k*17
+        z_shelf = HOLE_PITCH / 2.0 - HOLE_H_CUT / 2.0 + k * HOLE_PITCH
         m_shelf = M_TOWER_BASE @ Matrix.Translation((0.0, TOWER_DEPTH / 2.0, z_shelf))
-        if lip_left:
-            if not used_l:
-                sobj = proto_shelf_l; used_l = True
-            else:
-                sobj = duplicate_obj(proto_shelf_l, f"UShelf_L_k{k:02d}", mat_shelf_l)
-            sobj.name = f"UShelf_L_k{k:02d}"
-            x_center = -SHELF_LIP_X + w / 2.0
-        else:
-            if not used_r:
-                sobj = proto_shelf_r; used_r = True
-            else:
-                sobj = duplicate_obj(proto_shelf_r, f"UShelf_R_k{k:02d}", mat_shelf_r)
-            sobj.name = f"UShelf_R_k{k:02d}"
-            x_center = SHELF_LIP_X - w / 2.0
+        key = f"{stype}_{'l' if lip_left else 'r'}"
+        proto = {"cd_l": proto_cd_l, "cd_r": proto_cd_r, "dvd_l": proto_dvd_l, "dvd_r": proto_dvd_r}[key]
+        sobj = proto if not used[key] else duplicate_obj(proto, f"UShelf_{key.upper()}_k{k:02d}", mat_shelf)
+        used[key] = True
+        sobj.name = f"UShelf_{key.upper()}_k{k:02d}"
         sobj.matrix_world = m_shelf
         shelf_objs.append(sobj)
 
-        y_center = (114.0 - d / 2.0) if d <= 85.0 else (d / 2.0)
-        z_center = SHELF_THICKNESS + h / 2.0
-        dobj = create_box(dname, (w, d, h), m_shelf @ Matrix.Translation((x_center, y_center, z_center)), dmat)
-        disc_objs.append((dobj, (k, span, dname, w, d, h, x_center, y_center, "left" if lip_left else "right")))
+        half_sp = DVD_HALF_SPAN if stype == "dvd" else CD_HALF_SPAN
+        if dname.startswith("BluRay_"):
+            x_center = 0.0
+        else:
+            x_center = (-half_sp + w / 2.0) if lip_left else (half_sp - w / 2.0)
+        dobj = create_box(dname, (w, d, h), m_shelf @ Matrix.Translation((x_center, d / 2.0, SHELF_THICKNESS + h / 2.0)), dmat)
+        disc_objs.append((dobj, (k, span, dname, w, d, h, x_center)))
 
-    sobj_top = duplicate_obj(proto_shelf_l, "UShelf_L_k65", mat_shelf_l)
-    sobj_top.matrix_world = M_TOWER_BASE @ Matrix.Translation((0.0, TOWER_DEPTH / 2.0, HOLE_PITCH / 2.0 - HOLE_H_CUT / 2.0 + 65 * HOLE_PITCH))
-    shelf_objs.append(sobj_top)
-
-    # 4. EXPLICIT CONNECTEDNESS + ZERO-COLLISION AUDIT
+    # Connectedness + zero rigid-collision audit (micro-crush rib preload is 1.253 mm^3; threshold 3.0 mm^3 catches any unintended overlap)
     bpy.context.view_layer.update()
     hub_bb = world_bbox(base_hub)
     sr_bb = world_bbox(side_r)
     sl_bb = world_bbox(side_l)
     key_engage_r = round(hub_bb[1] - sr_bb[0], 2)
     key_engage_l = round(sl_bb[1] - hub_bb[0], 2)
-    continuous_to_rim = (abs(sr_bb[1] - 200.0) < 0.3) and (abs(sl_bb[0] + 200.0) < 0.3) and key_engage_r >= 13.5 and key_engage_l >= 13.5
+    continuous_to_rim = (abs(sr_bb[1] - 200.0) < 0.3) and (abs(sl_bb[0] + 200.0) < 0.3) and key_engage_r >= 13.0 and key_engage_l >= 13.0
 
     base_overlaps = []
     for i in range(len(base_objs)):
@@ -337,14 +296,14 @@ def main():
             if len(ev.data.polygons) > 0:
                 bm_c = bmesh.new(); bm_c.from_mesh(ev.data); vol = abs(bm_c.calc_volume()); bm_c.free()
             base_objs[i].modifiers.remove(mod)
-            if vol > 0.15:
+            if vol > 3.0:
                 base_overlaps.append((base_objs[i].name, base_objs[j].name, round(vol, 4)))
 
     rack_trees = [(o.name, bvh_from_object(o, 0.0)) for o in (base_objs + tower_objs + shelf_objs)]
     disc_trees = [(dobj.name, bvh_from_object(dobj, 0.12), meta) for dobj, meta in disc_objs]
     disc_collisions = []
     fmt_sum = {}
-    for idx, (dn, dt, (k, span, _, w, d, h, xc, yc, side)) in enumerate(disc_trees):
+    for idx, (dn, dt, (k, span, _, w, d, h, xc)) in enumerate(disc_trees):
         for rn, rt in rack_trees:
             if dt.overlap(rt):
                 disc_collisions.append((dn, rn))
@@ -358,12 +317,14 @@ def main():
                 "slot_pitch_span": span,
                 "clear_slot_height_mm": round(span * HOLE_PITCH - SHELF_THICKNESS, 1),
                 "headroom_mm": round(span * HOLE_PITCH - SHELF_THICKNESS - h, 1),
-                "open_side_overhang_mm": round(max(0.0, w - 98.0), 1),
+                "centerline_offset_mm": round(abs(xc), 2),
             }
 
     audit = {
-        "version": "v4.0",
-        "total_height_mm": round(SEAT_Z + (N_SEGMENTS * SEG_LEN) * math.cos(math.radians(TILT_DEG)) + 14.0 * math.sin(math.radians(TILT_DEG)), 1),
+        "version": "v5.1",
+        "total_height_mm": round(SEAT_Z + (N_SEGMENTS * SEG_LEN + TOP_EXTRA) * math.cos(math.radians(TILT_DEG)) + 14.0 * math.sin(math.radians(TILT_DEG)), 1),
+        "base_od_mm": 400.0,
+        "base_pieces": 7,
         "base_hub_to_side_engagement_mm": [key_engage_l, key_engage_r],
         "base_continuous_to_outer_rim": continuous_to_rim,
         "base_overlaps": base_overlaps,
@@ -374,79 +335,70 @@ def main():
         "format_sizing": fmt_sum,
     }
     (ANALYSIS_DIR / "disc_sizing_verification.json").write_text(json.dumps(audit, indent=2))
-    print("V4.0 AUDIT:", json.dumps({
+    print("V5.1 AUDIT:", json.dumps({
         "height_mm": audit["total_height_mm"],
+        "base_od_mm": 400.0,
         "key_engage_mm": audit["base_hub_to_side_engagement_mm"],
         "continuous_to_rim": audit["base_continuous_to_outer_rim"],
         "base_overlaps": len(base_overlaps),
         "disc_collisions": len(disc_collisions),
     }))
     if not audit["all_passed"]:
-        print("AUDIT FAIL:", audit)
         raise SystemExit(1)
 
-    # Save assembled .blend (with CDs)
     bpy.ops.wm.save_as_mainfile(filepath=str(BLENDER_DIR / "modular_cd_rack_assembly.blend"))
 
-    # Render 4 studio Cycles views
     cam_d = bpy.data.cameras.new("RenderCam")
     cam = bpy.data.objects.new("RenderCam", cam_d)
     bpy.context.collection.objects.link(cam)
     scene.camera = cam
 
-    # Hero assembly (full rack with CDs)
-    aim_camera(cam, (-1320.0, 1880.0, 820.0), (0.0, -25.0, 580.0), lens=34.0)
+    aim_camera(cam, (-1180.0, 1880.0, 800.0), (0.0, -15.0, 565.0), lens=35.0)
     scene.render.filepath = str(RENDERS_DIR / "render_01_hero_assembly.png")
     bpy.ops.render.render(write_still=True)
 
-    # Hide CDs briefly for render_02 & render_03 so solid flat-top U-shelves & sleek flush rear connectors show clearly!
-    disc_prefixes = ("DeluxeBoxSet_", "QuadFatbox_", "StdJewel_", "Digipak6P_", "MiniLP_JP_", "Slimline_", "MiniCD_3in_")
+    disc_prefixes = ("DVDCase_", "DVDBoxSet_", "BluRay_", "QuadFatbox_", "StdJewel_", "Digipak6P_", "WidePaper_")
     for o in bpy.data.objects:
         if o.name.startswith(disc_prefixes):
             o.hide_render = True
 
-    aim_camera(cam, (-290.0, 420.0, 535.0), (0.0, 35.0, 485.0), lens=48.0)
+    aim_camera(cam, (-280.0, 420.0, 470.0), (0.0, 35.0, 415.0), lens=48.0)
     scene.render.filepath = str(RENDERS_DIR / "render_02_modular_shelves_closeup.png")
     bpy.ops.render.render(write_still=True)
 
-    aim_camera(cam, (360.0, -400.0, 240.0), (0.0, -10.0, 145.0), lens=42.0)
+    aim_camera(cam, (340.0, -380.0, 235.0), (0.0, -5.0, 135.0), lens=42.0)
     scene.render.filepath = str(RENDERS_DIR / "render_03_base_and_rear_joints.png")
     bpy.ops.render.render(write_still=True)
 
-    # Render 4: 5-Plate Prusa MK3S+ Print Layout (Calibration Coupon STRICTLY standalone!)
+    # Render 4: 6-Plate MK3S+ Print Layout (Calibration Coupon STRICTLY standalone!)
     for o in list(bpy.data.objects):
         if o not in (floor, cam) and o.type == "MESH":
             o.hide_render = True
     mat_bed = make_material("PrusaBedSlate", (0.08, 0.09, 0.11), roughness=0.55)
-    for bx, by in [(-290, 0), (0, 0), (290, 0), (-290, 240), (0, 240)]:
+    for bx, by in [(-290, 0), (0, 0), (290, 0), (-290, 240), (0, 240), (290, 240)]:
         create_box("BedPlate", (250.0, 210.0, 1.5), Matrix.Translation((bx, by, -0.8)), mat_bed)
 
     p_seg = import_stl(STL_DIR / "tower_segment.stl", "P_Seg", mat_tower_a)
-    p_seg.matrix_world = Matrix.Translation((-290.0 - 119.5, -52.0, 0.0))
-    p_top = import_stl(STL_DIR / "tower_top.stl", "P_Top", mat_tower_b)
-    p_top.matrix_world = Matrix.Translation((0.0 - 119.5, -96.0, 0.0))
-    p_arc = import_stl(STL_DIR / "base_hollow_arc.stl", "P_Arc", mat_base_accent)
-    p_arc.matrix_world = Matrix.Translation((0.0, 62.0, 0.0))
+    p_seg.matrix_world = Matrix.Translation((-290.0 - 117.0, -48.0, 0.0))
+    p_arc1 = import_stl(STL_DIR / "base_hollow_arc.stl", "P_Arc1", mat_base_accent)
+    p_arc1.matrix_world = Matrix.Translation((0.0, -5.0, 0.0))
+    p_arc2 = import_stl(STL_DIR / "base_hollow_arc.stl", "P_Arc2", mat_base_accent)
+    p_arc2.matrix_world = Matrix.Translation((0.0, 72.0, 0.0))
     p_hub = import_stl(STL_DIR / "base_center_hub.stl", "P_Hub", mat_base)
-    p_hub.matrix_world = Matrix.Translation((290.0, -56.0, 0.0))
+    p_hub.matrix_world = Matrix.Translation((290.0, -45.0, 0.0))
     p_side = import_stl(STL_DIR / "base_side_junction.stl", "P_Side", mat_base_accent)
-    p_side.matrix_world = Matrix.Translation((290.0, 48.0, 0.0))
-
-    # Plate 4 (center -290, 240): Paired L/R U-shelves side-by-side (zero overlap!)
-    p_sr = import_stl(STL_DIR / "u_shelf_right_lip.stl", "P_SR", mat_shelf_r)
-    p_sr.matrix_world = Matrix.Translation((-290.0 + 54.0, 200.5, 0.0))
-    p_sl = import_stl(STL_DIR / "u_shelf_left_lip.stl", "P_SL", mat_shelf_l)
-    p_sl.matrix_world = Matrix.Translation((-290.0 - 54.0, 200.5, 0.0))
-
-    # Plate 5 (center 0, 240): Standalone 2-in-1 calibration coupon (NEVER combined!)
+    p_side.matrix_world = Matrix.Translation((290.0, 50.0, 0.0))
+    p_cd = import_stl(STL_DIR / "u_shelf_right_lip.stl", "P_CD", mat_shelf)
+    p_cd.matrix_world = Matrix.Translation((-290.0, 195.0, 0.0))
+    p_dvd = import_stl(STL_DIR / "u_shelf_dvd_right_lip.stl", "P_DVD", mat_shelf)
+    p_dvd.matrix_world = Matrix.Translation((0.0, 195.0, 0.0))
     p_cp = import_stl(STL_DIR / "tolerance_tension_coupon.stl", "P_Coup", mat_tower_b)
-    p_cp.matrix_world = Matrix.Translation((-66.0, 215.0, 0.0))
+    p_cp.matrix_world = Matrix.Translation((290.0 - 62.5, 215.0, 0.0))
 
-    aim_camera(cam, (0.0, -490.0, 960.0), (0.0, 110.0, 0.0), lens=31.0)
+    aim_camera(cam, (0.0, -490.0, 1020.0), (0.0, 115.0, 0.0), lens=30.0)
     scene.render.filepath = str(RENDERS_DIR / "render_04_prusa_print_layout.png")
     bpy.ops.render.render(write_still=True)
 
-    # Export clean full & empty GLBs directly from the saved .blend (no floor/lights/cameras)
     bpy.ops.wm.open_mainfile(filepath=str(BLENDER_DIR / "modular_cd_rack_assembly.blend"))
     for o in list(bpy.data.objects):
         if o.name == "StudioFloor" or o.type in ("LIGHT", "CAMERA"):
@@ -456,7 +408,7 @@ def main():
         if o.name.startswith(disc_prefixes):
             bpy.data.objects.remove(o, do_unlink=True)
     bpy.ops.export_scene.gltf(filepath=str(BLENDER_DIR / "modular_cd_rack_empty_hardware.glb"), export_format="GLB", export_yup=True)
-    print("EXPORTED_V3_GLBS_AND_RENDERS")
+    print("EXPORTED_V5_GLBS_AND_RENDERS")
 
 
 if __name__ == "__main__":

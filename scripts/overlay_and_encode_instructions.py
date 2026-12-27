@@ -54,7 +54,7 @@ ACTS = [
         [("tower", True)],
         [
             "Slide 6 segments down the 6°",
-            "dovetail joints until flush.",
+            "detent dovetail joints until flush.",
         ],
     ),
     (
@@ -63,7 +63,7 @@ ACTS = [
         [("Insert", False)],
         [("shelves", True)],
         [
-            "Press left and right shelves in.",
+            "Push centered CD and DVD shelves in.",
             "Solid friction fit with rear stop.",
         ],
     ),
@@ -71,10 +71,10 @@ ACTS = [
         265, 360,
         "04 / 04  ·  LOAD",
         [("Load", False)],
-        [("CDs", True)],
+        [("discs", True)],
         [
-            "66 slots. Fits standard 10.4 mm",
-            "jewel cases or wider multi-packs.",
+            "48 airy slots. Centers CDs, Blu-rays,",
+            "and DVDs spine-out down the middle.",
         ],
     ),
 ]

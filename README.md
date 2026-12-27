@@ -1,6 +1,6 @@
-# CD Rack (v4.0)
+# CD, Blu-ray & DVD Rack (v5.1)
 
-Floor-standing 3D-printable CD tower designed for the Prusa i3 MK3S+ (`250 x 210 x 210 mm`). It leans back `6°` on a `400 mm` hollow circular base so the top of the tower stays inside the base footprint. Every joint is friction fit with no screws, clips, glue, or supports.
+Floor-standing 3D-printable CD, Blu-ray, and DVD tower designed for the Prusa i3 MK3S+ (`250 x 210 x 210 mm`). It reuses the exact original `400 mm` (`15.75 in`) 7-piece hollow circular base (`6°` tilt) so existing bases accept the new tower directly, while keeping the top of the tower and the front edges of every case well inside the base ring. Every joint is friction fit with no screws, clips, glue, or supports, and both shelf sizes align disc spines down the center of the tower with `23 mm` vertical slot spacing (`19 mm` clear height).
 
 ![Sketch to 3D print](renders/before_after_sketch_to_model.png)
 
@@ -10,20 +10,20 @@ Source sketch: [sketch/original_sketch.png](sketch/original_sketch.png) · [sket
 
 ![Assembly animation](renders/assembly_instructions.gif)
 
-Full video (no audio, `1920x1080`, `15 s`): [renders/assembly_instructions.mp4](renders/assembly_instructions.mp4). You can print each section in whatever filament color you want.
+Full video (no audio, `1920x1080`, `15 s`): [renders/assembly_instructions.mp4](renders/assembly_instructions.mp4).
 
-1. **Base:** Lower the two side junctions and four outer arcs onto the closed-top dovetail keys on the center hub.
-2. **Tower:** Slide the segments down the `6°` plinth socket and stack each segment onto the `52 mm` twin dovetails until flush. End with `tower_top`.
-3. **Shelves:** Push left-lip and right-lip U-shelves straight into any row until the solid rear rail stopper passes the back face (`7 mm` extends past the back, matching the front lip height).
-4. **Spacing:** Leave 1 pitch (`12.4 mm` clear) for standard jewel cases, 2 pitches (`29.4 mm`) for double/quad cases, or 3 pitches (`46.4 mm`) for box sets.
+1. **Base (7 pieces, unchanged from original v4.0):** Slide the two side junctions horizontally onto the center hub's closed-top dovetail keys (`14 mm` engagement), then press the four outer hollow ring arcs onto the side junctions (`400 mm` OD / `340 mm` ID). If you already printed the original base, drop the v5.1 tower straight into its plinth socket.
+2. **Tower:** Slide the first `104 x 28 mm` segment down the `6°` plinth socket and stack each segment onto the `52 mm` piloted twin dovetails (`12 mm` lead-in pilot + 6 hidden longitudinal ribs) until the `0.06 mm` seating detent clicks flush. Finish with `tower_top`.
+3. **Shelves:** Push spine-centered CD shelves (`128.2 x 160.0 x 10.0 mm`) or DVD/Blu-ray shelves (`193.2 x 155.0 x 10.0 mm`) straight into any row until the solid rear rail stopper passes the `28 mm` back face (`6.0 mm` extends past the back, matching the `6.0 mm` side lip height). Sliding a case against the lip centers its spine down the middle of the tower while keeping the opposite side open for wide paper or gatefold packaging.
+4. **Spacing:** Leave 1 pitch (`19.0 mm` clear) for standard CDs (`8.6 mm` headroom), Blu-rays (`6.5 mm` headroom), DVDs (`5.0 mm` headroom), or slipcovers/Steelbooks (`3.5 mm` headroom), or 2 pitches (`42.0 mm` clear) for multi-disc fatboxes and box sets.
 
 ## Renders
 
-| Full Tower (57 CDs) | Full Rear 3/4 | Jewel Cases Closeup | Rear Tenons & Base |
+| Full Tower (Mixed Media) | Full Rear 3/4 | Spine Alignment Closeup | Rear Tenons & Base |
 | :---: | :---: | :---: | :---: |
 | ![Full tower render](renders/render_black_pla_01_hero.png) | ![Full rear 3/4 render](renders/render_black_pla_04_full_rear_3q.png) | ![Closeup render](renders/render_black_pla_02_closeup_cds.png) | ![Rear view render](renders/render_black_pla_03_base_and_rear.png) |
 
-MK3S+ print bed layout (5 plates, calibration coupon separate): [renders/render_04_prusa_print_layout.png](renders/render_04_prusa_print_layout.png)
+MK3S+ print bed layout (calibration coupon separate): [renders/render_04_prusa_print_layout.png](renders/render_04_prusa_print_layout.png) · All 10 piece renders gallery: [renders/pieces_gallery.html](renders/pieces_gallery.html)
 
 ## Ready-to-Print G-Code (Prusa i3 MK3S+ · ELEGOO PLA Black)
 
@@ -33,108 +33,108 @@ Sliced with PrusaSlicer 2.9.8 using [profiles/mk3s_elegoo_pla_black.ini](profile
 - Temps: `215°C` first layer, `208°C` print, `65°C` first layer / `60°C` bed
 - Walls / Infill: `3` perimeters (`4` on center hub), `20%` cubic
 - Cooling / Retraction: fan off layers 1–2, linear ramp to `100%` at layer 6, `0.8 mm` at `35 mm/s`, `LA K0.05`
-- First layer / Anti-warp: `15 mm/s`, `0.48 mm` width, `500 mm/s²` accel, `3.5–5.0 mm` easy-peel `outer_only` brim (`0.15 mm` gap) on base and tower plates (no brim on shelves or calibration coupon)
-- Accuracy / Supports: external perimeters first, `0.2 mm` elephant foot compensation, rear seam, `0` supports (easy-breakaway snug defaults saved in `.ini`: `0.25 mm` Z-contact gap, `2` interface layers)
+- First layer / Anti-warp: `15 mm/s`, `0.48 mm` width, `500 mm/s²` accel, `3.0–5.0 mm` easy-peel `outer_only` brim (`0.15 mm` gap) on base and tower plates (no brim on shelves or calibration coupon)
+- Accuracy / Supports: external perimeters first, `0.2 mm` elephant foot compensation, rear seam, `0` supports
 
-**Print this first:** [gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode](gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode) (`29.3 g`, `2h 35m 14s`). It is a standalone plate containing one tower hole block, one solid tenon plug with rear stopper, and a mini base dovetail pair so you can test fit before printing larger parts.
+**Print this first:** [gcode/00_calibration.gcode](gcode/00_calibration.gcode) (`29.1 g`, `2h 33m 50s`). Standalone plate containing one `28 mm` tower hole block, one `34 mm` progressive solid tenon plug with rear stopper, and an original `400 mm` base dovetail test pair.
 
-| G-Code File | Qty (6-seg) | Mass | Time | Size |
+| G-Code File | Qty (6-seg Mixed) | Mass | Time | Size |
 | :--- | :---: | :---: | :---: | :---: |
-| [00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode](gcode/00_calibration_tool_print_first_MK3S_ELEGOO_PLA.gcode) | 1 (test first) | `29.3 g` | `2h 35m 14s` | `1.74 MB` |
-| [01_base_center_hub_x1_MK3S_ELEGOO_PLA.gcode](gcode/01_base_center_hub_x1_MK3S_ELEGOO_PLA.gcode) | `1` | `209.9 g` | `13h 2m 58s` | `5.74 MB` |
-| [02_base_side_junction_x1_print2_MK3S_ELEGOO_PLA.gcode](gcode/02_base_side_junction_x1_print2_MK3S_ELEGOO_PLA.gcode) | `2` | `92.6 g` | `5h 28m 58s` | `2.56 MB` |
-| [03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode](gcode/03_base_hollow_arc_x2_print2_MK3S_ELEGOO_PLA.gcode) | `2` (4 arcs) | `107.5 g` | `6h 56m 5s` | `4.16 MB` |
-| [04_tower_segment_x1_print5_MK3S_ELEGOO_PLA.gcode](gcode/04_tower_segment_x1_print5_MK3S_ELEGOO_PLA.gcode) | `5` | `198.8 g` | `18h 46m 50s` | `12.48 MB` |
-| [05_tower_top_x1_MK3S_ELEGOO_PLA.gcode](gcode/05_tower_top_x1_MK3S_ELEGOO_PLA.gcode) | `1` | `192.7 g` | `18h 29m 27s` | `12.45 MB` |
-| [06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/06_u_shelf_left_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional | `22.0 g` | `1h 41m 24s` | `0.84 MB` |
-| [07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/07_u_shelf_right_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional | `22.0 g` | `1h 41m 26s` | `0.85 MB` |
-| [08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode](gcode/08_u_shelves_pair_1L_1R_MK3S_ELEGOO_PLA.gcode) | `27` (54 shelves) | `44.0 g` | `3h 23m 38s` | `1.68 MB` |
-| [09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/09_u_shelf_dvd_left_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional (DVD/BD) | `25.2 g` | `1h 55m 41s` | `0.93 MB` |
-| [10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode](gcode/10_u_shelf_dvd_right_lip_x1_MK3S_ELEGOO_PLA.gcode) | optional (DVD/BD) | `25.2 g` | `1h 55m 43s` | `0.94 MB` |
-| [11_u_shelves_dvd_pair_1L_1R_MK3S_ELEGOO_PLA.gcode](gcode/11_u_shelves_dvd_pair_1L_1R_MK3S_ELEGOO_PLA.gcode) | optional (1L+1R DVD/BD) | `50.2 g` | `3h 50m 55s` | `1.85 MB` |
+| [00_calibration.gcode](gcode/00_calibration.gcode) | `1` (test first) | `29.1 g` | `2h 33m 50s` | `1.74 MB` |
+| [01_base_hub_x1.gcode](gcode/01_base_hub_x1.gcode) | `1` (original base) | `210.1 g` | `13h 4m 26s` | `5.74 MB` |
+| [02_base_side_x2.gcode](gcode/02_base_side_x2.gcode) | `2` (original base) | `92.5 g` | `5h 27m 28s` | `2.55 MB` |
+| [03_base_2arcs_x2.gcode](gcode/03_base_2arcs_x2.gcode) | `2` (2 arcs/plate = 4 arcs) | `107.3 g` | `6h 54m 21s` | `4.15 MB` |
+| [04_tower_seg_x5.gcode](gcode/04_tower_seg_x5.gcode) | `5` | `191.8 g` | `16h 32m 58s` | `10.30 MB` |
+| [05_tower_top_x1.gcode](gcode/05_tower_top_x1.gcode) | `1` | `188.1 g` | `16h 23m 5s` | `10.21 MB` |
+| [06_cd_shelf_L.gcode](gcode/06_cd_shelf_L.gcode) | `16` (or to fit collection) | `22.8 g` | `1h 43m 20s` | `0.77 MB` |
+| [07_cd_shelf_R.gcode](gcode/07_cd_shelf_R.gcode) | `16` (or to fit collection) | `22.8 g` | `1h 43m 11s` | `0.77 MB` |
+| [08_dvd_shelf_L.gcode](gcode/08_dvd_shelf_L.gcode) | `6` (or to fit collection) | `33.1 g` | `2h 22m 58s` | `0.90 MB` |
+| [09_dvd_shelf_R.gcode](gcode/09_dvd_shelf_R.gcode) | `6` (or to fit collection) | `33.1 g` | `2h 23m 6s` | `0.91 MB` |
 
-All 12 files (`46.22 MB` total) passed automated MK3S+ bed-bound checks (`X: 0..250`, `Y: 0..210`, `Z: 0..210`, including brims), header checks, and `0` support toolpaths. Report: [slicer_verification/prusa_mk3s_report.json](slicer_verification/prusa_mk3s_report.json).
+All 10 files (`38.04 MB` total) passed MK3S+ bed-bound checks (`X: 0..250`, `Y: 0..210`, `Z: 0..210`, including brims), `< 25 MB` file-size checks, header checks, and `0` support toolpaths. Report: [slicer_verification/prusa_mk3s_report.json](slicer_verification/prusa_mk3s_report.json).
 
-## STL Parts & Build Sizes
+## STL Parts & Build Configurations
 
-| STL | Size (mm) | Mass | Time | 5-seg | 6-seg | 7-seg |
+| STL | Size (mm) | Mass | Time | 5-seg Mixed | 6-seg Mixed | 6-seg All-CD | 6-seg All-DVD | 7-seg Mixed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [stl/base_center_hub.stl](stl/base_center_hub.stl) | `236.0 x 80.0 x 61.9` | `210.1 g` | `13h 04m` | `1` | `1` | `1` | `1` | `1` |
+| [stl/base_side_junction.stl](stl/base_side_junction.stl) | `209.6 x 96.0 x 20.0` | `92.5 g` | `5h 27m` | `2` | `2` | `2` | `2` | `2` |
+| [stl/base_hollow_arc.stl](stl/base_hollow_arc.stl) | `209.6 x 55.5 x 20.0` | `53.5 g` | `3h 26m` | `4` | `4` | `4` | `4` | `4` |
+| [stl/tower_segment.stl](stl/tower_segment.stl) | `236.0 x 104.0 x 28.0` | `191.8 g` | `16h 33m` | `4` | `5` | `5` | `5` | `6` |
+| [stl/tower_top.stl](stl/tower_top.stl) | `240.0 x 104.0 x 28.0` | `188.1 g` | `16h 23m` | `1` | `1` | `1` | `1` | `1` |
+| [stl/u_shelf_left_lip.stl](stl/u_shelf_left_lip.stl) | `128.2 x 160.0 x 10.0` | `22.8 g` | `1h 43m` | `12` | `16` | `22` | `0` | `18` |
+| [stl/u_shelf_right_lip.stl](stl/u_shelf_right_lip.stl) | `128.2 x 160.0 x 10.0` | `22.8 g` | `1h 43m` | `12` | `16` | `22` | `0` | `18` |
+| [stl/u_shelf_dvd_left_lip.stl](stl/u_shelf_dvd_left_lip.stl) | `193.2 x 155.0 x 10.0` | `33.1 g` | `2h 23m` | `6` | `6` | `0` | `22` | `8` |
+| [stl/u_shelf_dvd_right_lip.stl](stl/u_shelf_dvd_right_lip.stl) | `193.2 x 155.0 x 10.0` | `33.1 g` | `2h 23m` | `6` | `6` | `0` | `22` | `8` |
+| [stl/tolerance_tension_coupon.stl](stl/tolerance_tension_coupon.stl) | `132.0 x 56.0 x 28.0` | `29.1 g` | `2h 34m` | opt. | opt. | opt. | opt. | opt. |
+
+| Build | Height | Universal Slots | Shelves Included | Total PLA | 1 kg Spools | Print Time |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [stl/base_center_hub.stl](stl/base_center_hub.stl) | `236.0 x 80.0 x 61.9` | `209.9 g` | `13h 3m` | `1` | `1` | `1` |
-| [stl/base_side_junction.stl](stl/base_side_junction.stl) | `209.6 x 96.0 x 20.0` | `92.6 g` | `5h 29m` | `2` | `2` | `2` |
-| [stl/base_hollow_arc.stl](stl/base_hollow_arc.stl) | `209.6 x 55.4 x 20.0` | `53.8 g` | `3h 29m` | `4` | `4` | `4` |
-| [stl/tower_segment.stl](stl/tower_segment.stl) | `239.0 x 104.0 x 28.0` | `198.8 g` | `18h 47m` | `4` | `5` | `6` |
-| [stl/tower_top.stl](stl/tower_top.stl) | `239.0 x 104.0 x 28.0` | `192.7 g` | `18h 29m` | `1` | `1` | `1` |
-| [stl/u_shelf_left_lip.stl](stl/u_shelf_left_lip.stl) | `101.0 x 149.0 x 11.6` | `22.0 g` | `1h 41m` | `23` | `27` | `32` |
-| [stl/u_shelf_right_lip.stl](stl/u_shelf_right_lip.stl) | `101.0 x 149.0 x 11.6` | `22.0 g` | `1h 41m` | `22` | `27` | `31` |
-| [stl/u_shelf_dvd_left_lip.stl](stl/u_shelf_dvd_left_lip.stl) | `119.0 x 159.0 x 11.6` | `25.2 g` | `1h 56m` | opt. | opt. | opt. |
-| [stl/u_shelf_dvd_right_lip.stl](stl/u_shelf_dvd_right_lip.stl) | `119.0 x 159.0 x 11.6` | `25.2 g` | `1h 56m` | opt. | opt. | opt. |
-| [stl/tolerance_tension_coupon.stl](stl/tolerance_tension_coupon.stl) | `132.0 x 57.0 x 28.0` | `29.3 g` | `2h 35m` | opt. | opt. | opt. |
-
-| Build | Height | Max Slots | Shelves Shown | Total PLA | 1 kg Spools | Print Time |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 5-segment | `991.3 mm` (`3.25 ft`) | `55` | `45` | `2,588 g` | `2.59` | `207.6 h` |
-| 6-segment (default) | `1,177.3 mm` (`3.86 ft`) | `66` | `54` | `2,985 g` | `2.98` | `241.6 h` |
-| 7-segment | `1,363.3 mm` (`4.47 ft`) | `77` | `63` | `3,382 g` | `3.38` | `275.6 h` |
+| 5-segment mixed | `980.4 mm` (`3.22 ft`) | `40` | `24 CD + 12 DVD/BD` | `2,509 g` | `2.51` | `190.2 h` |
+| 6-segment mixed (default) | `1,163.4 mm` (`3.82 ft`) | `48` | `32 CD + 12 DVD/BD` | `2,883 g` | `2.88` | `220.5 h` |
+| 6-segment all-CD | `1,163.4 mm` (`3.82 ft`) | `48` | `44 CD` | `2,759 g` | `2.76` | `212.6 h` |
+| 6-segment all-DVD/Blu-ray | `1,163.4 mm` (`3.82 ft`) | `48` | `44 DVD/BD` | `3,213 g` | `3.21` | `241.7 h` |
+| 7-segment mixed | `1,346.4 mm` (`4.42 ft`) | `56` | `36 CD + 16 DVD/BD` | `3,298 g` | `3.30` | `253.5 h` |
 
 ## Strength, Stability & Fit Tests
 
-Sources: [analysis/engineering_results.json](analysis/engineering_results.json), [analysis/jewel_case_full_audit.json](analysis/jewel_case_full_audit.json), [analysis/disc_sizing_verification.json](analysis/disc_sizing_verification.json). Plots: [analysis/fea_stress_and_tension_plots.png](analysis/fea_stress_and_tension_plots.png).
+Sources: [analysis/engineering_results.json](analysis/engineering_results.json), [analysis/jewel_case_full_audit.json](analysis/jewel_case_full_audit.json), [analysis/dvd_bluray_audit.json](analysis/dvd_bluray_audit.json). Plots: [analysis/fea_stress_and_tension_plots.png](analysis/fea_stress_and_tension_plots.png).
 
-### Footprint Check (`400 mm` Base, `R = 200 mm`)
+### Footprint Check (Original `400 mm` Base, `R = 200 mm`)
 
 | Part | Y Bounds (mm) | Margin Inside Rim |
 | :--- | :---: | :---: |
-| Plinth on `80 mm` beam | `-11.4` to `+32.7` | `7.3 mm` front / `28.6 mm` back |
-| 6-segment top rear edge | `-123.2` | `76.8 mm` inside rear rim |
-| 6-segment top rear rail tip (`+7 mm`) | `-130.2` | `69.8 mm` inside rear rim |
-| 7-segment top rear edge | `-142.8` | `57.2 mm` inside rear rim |
-| Bottom CD front edge | `+145.2` | `54.8 mm` inside front rim |
+| Plinth on `80 mm` center bar (`[-40.0, +40.0]`) | `-11.4` to `+32.9` | `7.1 mm` front / `28.6 mm` back inside bar |
+| 6-segment top rear edge | `-121.7` | `78.3 mm` inside rear rim |
+| 6-segment top rear rail tip (`+6 mm`) | `-127.7` | `72.3 mm` inside rear rim |
+| 7-segment top rear rail tip (`+6 mm`) | `-146.9` | `53.1 mm` inside rear rim |
+| Bottom `142 mm`-deep CD front edge | `+161.9` | `38.1 mm` inside front rim |
+| Bottom `135 mm`-deep DVD / Blu-ray front edge | `+155.0` | `45.0 mm` inside front rim |
 
 ### Joint & Structure Checks
 
 | Check | Result |
 | :--- | :--- |
-| Solid flat-top U-shelf yield load | `8.3 kg` (`81.4 N`); `100 g` jewel case deflection `0.22 mm`, `SF = 103.5×` |
-| Solid friction tenon (`35 mm`, `7 mm` rear stop, no clips) | `11.6 N` push-in / `7.9 N` pull-out nominal (`8.1×` CD, `SF = 6.78×`); `13.9 N` snug (`SF = 3.87×`); `19.9 N` tight (`3.92×` comp) |
-| Tower `52 mm` twin dovetail + 6 hidden ribs | `22.7 N` press-in, `31.6 N` pull-apart, contact `SF = 4.82×` |
-| Base puzzle dovetail (`25 N` top bump, `3.5 mm` cap) | `140.3 N` shear, `0.94 MPa` peak, min `SF = 27.64×` |
-| `400 x 20 mm` base (`20 N` rear / `25 N` side bump) | `0.36 mm` deflection, `SF = 29.05×` rear / `39.09×` side |
-| Lowest tower joint (extreme top-heavy + `20 N` bump) | `13.51 MPa`, `SF = 3.33×` |
-| Blender Boolean & BVH check | `0` base overlaps, `0` disc collisions across `48` discs (`7` formats) |
+| Original `400 mm` base compatibility | `base_center_hub.stl`, `base_side_junction.stl`, and `base_hollow_arc.stl` are byte-for-byte geometrically identical (`0.000000 mm³` delta) to v4.0 |
+| Spine-centered CD U-shelf (`4.0 mm` solid floor) | `4.58 kg` (`44.9 N`) yield load; `100 g` jewel case deflection `0.515 mm`, `SF = 45.65×` |
+| Spine-centered DVD/Blu-ray U-shelf (`4.0 mm` solid floor) | `4.92 kg` (`48.3 N`) yield load; `120 g` DVD `0.804 mm` (`SF = 41.01×`); `100 g` Blu-ray `0.714 mm` (`SF = 47.52×`) |
+| Progressive solid tenon (`34 mm`, `6 mm` rear stop, no clips) | `13.1 N` push-in / `10.9 N` pull-out nominal (`9.3×` DVD weight, `SF = 5.42×`); `16.9 N` snug (`SF = 3.39×`); `22.8 N` tight (`SF = 2.46×`) |
+| Tower `52 mm` piloted twin dovetail + 6 ribs + seating detent | `28.8 N` press-in, `40.8 N` pull-apart, contact `SF = 4.28×` |
+| Original 7-piece base dovetails (`3.5 mm` closed top cap) | `138.5 N` shear under `25 N` top bump, `0.93 MPa` peak, min `SF = 28.0×` |
+| `400 x 20 mm` base (`48` DVDs + `20 N` rear / `25 N` side bump) | `0.349 mm` rear / `0.163 mm` side deflection, `SF = 29.90×` rear / `40.32×` side |
+| Lowest tower joint (extreme top-heavy + `20 N` bump) | `12.54 MPa`, `SF = 3.59×` |
+| Blender Boolean & BVH check | `0` base overlaps, `0` shoulder overlaps, `0` disc collisions across all mixed formats |
 
 ### Top-Heavy & Weight Distribution Scenarios
 
 | Scenario | Mass | CoG `[x, y, z]` (mm) | Min Tip Angle | Min Push to Tip |
 | :--- | :---: | :---: | :---: | :---: |
-| Empty 6-seg (66 shelves) | `3.25 kg` | `[0.0, -22.4, 504.8]` | `19.4°` back | `4.8 N` (`1.08 lbf`) |
-| Full 66 CDs (alt L/R) | `9.85 kg` | `[0.0, 9.3, 589.4]` | `17.9°` fwd | `15.7 N` (`3.52 lbf`) |
-| Full 66 CDs + `20 N` rear bump | `9.85 kg` | `[0.0, 9.3, 589.4]` | `17.9°` fwd | `15.7 N` (`SF = 4.13×` struct.) |
-| Full 66 CDs + `20 N` side bump | `9.85 kg` | `[0.0, 9.3, 589.4]` | `17.9°` fwd | `15.7 N` (`SF = 4.13×` struct.) |
-| Top-heavy: top 33 CDs only | `6.55 kg` | `[-0.3, -13.3, 709.0]` | `14.8°` back | `10.2 N` (`2.29 lbf`) |
-| Top-heavy: top 22 CDs only | `5.45 kg` | `[0.0, -19.1, 706.0]` | `14.4°` back | `8.2 N` (`1.85 lbf`) |
-| Top-heavy: top 11 CDs only | `4.35 kg` | `[-0.5, -22.8, 654.4]` | `15.2°` back | `6.4 N` (`1.45 lbf`) |
-| Extreme: 16 fatboxes top half (`6.08 kg`) | `9.33 kg` | `[14.3, -11.1, 773.3]` | `13.5°` side | `14.5 N` (`3.25 lbf`) |
-| One-sided: 33 left-lip CDs only | `6.55 kg` | `[11.1, 1.9, 564.2]` | `18.5°` side | `10.3 N` (`2.32 lbf`) |
-| Tall 7-seg (`4.47 ft`): full 77 CDs | `11.39 kg` | `[0.2, 0.1, 682.6]` | `16.3°` fwd | `16.4 N` (`3.69 lbf`) |
-| Tall 7-seg (`4.47 ft`): top 22 CDs only | `5.89 kg` | `[0.0, -32.1, 817.6]` | `11.6°` back | `7.1 N` (`1.60 lbf`) |
+| Empty 6-seg (`48` shelves) | `2.85 kg` | `[0.0, -20.7, 482.1]` | `20.4°` back | `4.3 N` (`0.97 lbf`) |
+| Mixed `48` (`16` DVD/BD + `32` CD) | `7.98 kg` | `[0.0, 14.6, 558.4]` | `18.4°` fwd | `12.5 N` (`2.81 lbf`) |
+| Full `48` CDs (spine-centered) | `7.65 kg` | `[0.0, 13.5, 573.0]` | `18.0°` fwd | `12.0 N` (`2.71 lbf`) |
+| Full `48` DVDs (spine-centered) | `9.11 kg` | `[0.0, 12.5, 581.8]` | `17.9°` fwd | `14.4 N` (`3.24 lbf`) |
+| Mixed `48` + `20 N` rear / side bump | `7.98 kg` | `[0.0, 14.6, 558.4]` | `18.4°` fwd | `12.5 N` (`SF = 4.11×` struct.) |
+| Top-heavy: top `24` CDs only | `5.25 kg` | `[0.0, -8.9, 673.8]` | `15.8°` back | `8.5 N` (`1.90 lbf`) |
+| Top-heavy: top `24` DVDs only | `6.22 kg` | `[0.0, -9.0, 687.3]` | `15.5°` back | `10.0 N` (`2.26 lbf`) |
+| Top-heavy: top `16` DVDs only | `5.26 kg` | `[0.0, -14.4, 681.3]` | `15.2°` back | `8.3 N` (`1.85 lbf`) |
+| Extreme top-heavy: `12` fatboxes (`4.56 kg`) | `7.41 kg` | `[-0.2, -4.6, 737.3]` | `14.8°` back | `12.2 N` (`2.75 lbf`) |
+| Tall 7-seg (`4.42 ft`): full `56` mixed | `9.31 kg` | `[0.0, 6.9, 643.7]` | `16.7°` fwd | `13.1 N` (`2.95 lbf`) |
+| Tall 7-seg (`4.42 ft`): top `16` CDs only | `4.82 kg` | `[0.0, -27.4, 771.8]` | `12.6°` back | `6.1 N` (`1.37 lbf`) |
 
-### Regular CD Jewel Case Audit (66 Slots)
+### Spine-Centered Media Fit Audit (`48` Universal `23 mm` Slots)
 
-| Case Type | Dims (mm) | Headroom | Seated Collisions | Pull-Out Collisions (`+135 mm`) |
-| :--- | :---: | :---: | :---: | :---: |
-| Standard ISO jewel case | `142.0 x 125.0 x 10.4` | `2.0 mm` | `0` | `0` |
-| Vintage thick jewel case | `142.5 x 125.5 x 10.8` | `1.6 mm` | `0` | `0` |
+| Format | Spine-Out Dims `[W x D x H]` (mm) | Pitch | Clear Headroom | Max Centerline Offset | Seated / Pull-Out Collisions |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Standard ISO CD jewel case | `125.0 x 142.0 x 10.4` | `1` (`19.0 mm`) | `8.6 mm` | `0.25 mm` | `0` / `0` |
+| Vintage thick CD jewel case | `125.5 x 142.5 x 10.8` | `1` (`19.0 mm`) | `8.2 mm` | `0.00 mm` | `0` / `0` |
+| Cardboard CD Digipak | `126.0 x 140.0 x 12.5` | `1` (`19.0 mm`) | `6.5 mm` | `0.25 mm` | `0` / `0` |
+| US Blu-ray / 4K UHD case | `171.5 x 135.0 x 12.5` | `1` (`19.0 mm`) | `6.5 mm` | `0.00 mm` | `0` / `0` |
+| EU Blu-ray case | `171.5 x 135.0 x 14.0` | `1` (`19.0 mm`) | `5.0 mm` | `0.00 mm` | `0` / `0` |
+| Standard DVD Amaray case | `190.0 x 135.0 x 14.0` | `1` (`19.0 mm`) | `5.0 mm` | `0.25 mm` | `0` / `0` |
+| Steelbook / slipcover DVD | `191.0 x 136.0 x 15.5` | `1` (`19.0 mm`) | `3.5 mm` | `0.25 mm` | `0` / `0` |
+| Multi-disc collector box set | `200.0 x 140.0 x 36.0` | `2` (`42.0 mm`) | `6.0 mm` | centered (open side) | `0` / `0` |
 
 Standalone jewel case 3D model: [blender/standard_cd_jewel_case.glb](blender/standard_cd_jewel_case.glb).
-
-### DVD / Blu-ray U-Shelf Add-On (Existing Tower, 2-Pitch Spacing)
-
-Uses the same tower holes (`±42.5 mm`) and `35 mm` solid friction-fit tenons (`7 mm` rear stop). The floor extends `+18 mm` on the open side (`116 x 124 mm` floor, `119 x 159 x 11.6 mm` overall) and deepens `+10 mm` so DVDs and Blu-rays keep the `11 mm` front finger-grab overhang. Mount on 2-pitch spacing (`34.0 mm` center-to-center, `29.4 mm` clear height). Audit: [analysis/dvd_bluray_audit.json](analysis/dvd_bluray_audit.json).
-
-- Strength (`20%` cubic, `3` perimeters): `7.18 kg` (`70.5 N`) yield load; `120 g` DVD deflection `0.382 mm`, `SF = 59.86×`; `100 g` Blu-ray `0.300 mm`, `SF = 77.6×`; `450 g` collector box `1.453 mm`, `SF = 15.67×`.
-- Lateral balance margin inside outer edge: `+21.0 mm` (`190 mm` DVD), `+30.25 mm` (`171.5 mm` Blu-ray), `+16.0 mm` (`200 mm` box), `+45.0 mm` (`142 mm` CD).
-- Stability (6-segment tower, `400 mm` base): bottom `135 mm` case sits `44.9 mm` inside front rim; `33` single DVDs min tip angle `18.6°` (`10.5 N`); `66` stacked DVDs (`2` per shelf) min tip angle `17.1°` (`16.2 N`).
-- Blender BVH check: `0` shoulder-to-tower overlaps, exact `7.0 mm` rear protrusion, `0` seated and `0` pull-out (`+145 mm`) collisions for standard DVD (`190 x 135 x 14 mm`), US Blu-ray (`171.5 x 135 x 12.5 mm`), EU Blu-ray (`171.5 x 135 x 14 mm`), collector box (`200 x 140 x 28 mm`), stacked `2x` DVDs (`28 mm`), and mixed CD-above-DVD spacing (`5.4 mm` lip gap).
 
 ## Files
 
@@ -143,10 +143,10 @@ sketch/               Original hand sketch
 openscad/             Parametric OpenSCAD source (modular_cd_rack.scad)
 stl/                  10 watertight STLs (min_z = 0.000)
 profiles/             PrusaSlicer profile (mk3s_elegoo_pla_black.ini)
-gcode/                12 MK3S+ ELEGOO PLA Black G-code plates (46.2 MB total)
+gcode/                10 MK3S+ ELEGOO PLA Black G-code plates (38.0 MB total)
 blender/              .blend and .glb files (rack + standalone jewel case)
-renders/              Renders, before/after graphic, silent MP4/GIF
-analysis/             FEA JSON, stability data, jewel case audit, plots
+renders/              Renders, piece gallery HTML, before/after graphic, silent MP4/GIF
+analysis/             FEA JSON, stability data, CD & DVD/Blu-ray audits, plots
 slicer_verification/  PrusaSlicer verification report JSON
 scripts/              Build, slice, FEA, Blender, and video scripts
 ```
@@ -158,9 +158,11 @@ uv run --with manifold3d --with trimesh python3 scripts/build_stls_manifold.py
 uv run --with trimesh python3 scripts/verify_prusa_slicing.py
 uv run --with numpy --with scipy --with trimesh --with matplotlib python3 scripts/run_fea_and_tension_tests.py
 blender -b -P scripts/audit_regular_jewel_cases.py
+blender -b -P scripts/audit_dvd_bluray_shelves.py
 blender -b -P scripts/blender_assemble_verify_render.py
 uv run --with pillow python3 scripts/generate_cd_artwork.py
 blender -b -P scripts/blender_render_black_pla_real_cds.py
+blender -b -P scripts/render_individual_pieces.py
 blender -b -P scripts/render_instruction_video.py -- --res 960x720 --samples 14
 uv run --with pillow --with numpy python3 scripts/overlay_and_encode_instructions.py
 uv run --with pillow python3 scripts/make_before_after.py
