@@ -1,12 +1,24 @@
 # Media tower in Fusion
 
+The [reinforced models](../prototype/ring600/README.md#complete-models) add six complete assemblies with 400 or 600 mm bases, plus the 600 mm rim and its three component types. These ten additional F3D and STEP pairs live in [the prototype CAD folder](../prototype/ring600/cad/).
+
 Open the [400 mm assembly](media_tower_400.step) or [540 mm assembly](media_tower_540.step) in Fusion. Each shows five regular sections, a closed top and 44 empty shelves. Both are 1,167.7 mm tall including the highest shelf lip. The assemblies contain **57 and 59 solids** respectively. The numbered parts use millimetres.
 
 These are STEP boundary representations made from the print meshes. Curves retain the facets of the STLs. The [OpenSCAD model](../openscad/media_tower.scad) holds the editable parameters. OpenCascade reopened both assemblies and checked solid count, validity, volume and overall dimensions.
 
 ## Native archives
 
-In Fusion, open **Scripts and Add-Ins**, add the [MediaTower folder](MediaTower/) under Scripts, select **MediaTower** and click **Run**. Keep that folder beside the STEP files. The script imports both assemblies and the Blu-ray study shelf into separate new documents, verifies the solid counts and exports local F3D archives beside the STEP files. It skips existing archives. The imported bodies have no parametric history or solved studies.
+Fusion exported **27 F3D archives** from local STEP solids. The three assemblies use the light shelves. Each replacement part is also a separate solid in both formats.
+
+| Assembly | Solids | Native | Exchange |
+| --- | ---: | --- | --- |
+| 400 mm ring, three open shafts and top, 30 shelves | 41 | [F3D](reuse_400.f3d) | [STEP](reuse_400.step) |
+| 400 mm ring, five open shafts and top, 44 shelves | 57 | [F3D](media_tower_400.f3d) | [STEP](media_tower_400.step) |
+| 540 mm ring, five open shafts and top, 44 shelves | 59 | [F3D](media_tower_540.f3d) | [STEP](media_tower_540.step) |
+
+Start with [fit00](fit00.f3d), the [reinforced Blu-ray shelf](bd_R_web.f3d) or the [closed top](tower_top.f3d). The 21 individual designs include both rim sets, the common hub, both shaft types, six light shelves, four reinforced shelves and three gauges. The three additional study files have split faces for applying loads. These imported solids have no sketch timeline or solved studies.
+
+To recreate missing archives, open **Scripts and Add-Ins**, add the [MediaTower folder](MediaTower/) under Scripts and run **MediaTower**. Keep the script beside the STEP directory as arranged here. It imports each STEP into a new document, verifies solid counts, exports locally and closes that document. It skips existing archives. Move old F3Ds aside first if regenerating changed designs.
 
 ## Static stress comparison
 

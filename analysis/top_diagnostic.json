@@ -1,0 +1,82 @@
+[
+  {
+    "target_element_mm": 4.0,
+    "tetrahedra": 34018,
+    "dofs": 28758,
+    "order": 1,
+    "compression_plus_bending": {
+      "force_N": [
+        -80.0,
+        0.0,
+        5.0
+      ],
+      "peak_displacement_mm": 0.9806,
+      "peak_von_mises_MPa": 357.266,
+      "imbalance_N": 1.26e-10,
+      "peak_cell_vertices_mm": [
+        [
+          52.0,
+          40.868534,
+          20.039858
+        ],
+        [
+          48.5,
+          40.876401,
+          20.029893
+        ],
+        [
+          49.104813,
+          40.900002,
+          20.031614
+        ],
+        [
+          50.552406,
+          38.984266,
+          20.035736
+        ]
+      ],
+      "peak_cell_volume_mm3": 1.0976633540677274e-06,
+      "volume_p99_MPa": 1.3101
+    }
+  },
+  {
+    "target_element_mm": 3.8,
+    "tetrahedra": 39578,
+    "dofs": 32946,
+    "order": 1,
+    "compression_plus_bending": {
+      "force_N": [
+        -80.0,
+        0.0,
+        5.0
+      ],
+      "peak_displacement_mm": 0.9903,
+      "peak_von_mises_MPa": 18.7,
+      "imbalance_N": 3.5e-10,
+      "peak_cell_vertices_mm": [
+        [
+          48.5,
+          40.876401,
+          20.029893
+        ],
+        [
+          52.0,
+          40.868534,
+          20.039858
+        ],
+        [
+          49.706871,
+          39.607692,
+          15.164036
+        ],
+        [
+          49.104813,
+          40.900002,
+          20.031614
+        ]
+      ],
+      "peak_cell_volume_mm3": 0.0708976360074913,
+      "volume_p99_MPa": 1.3401
+    }
+  }
+]

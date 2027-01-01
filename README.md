@@ -2,6 +2,10 @@
 
 A 3D-printed tower for CDs, DVDs, Blu-rays and 4K SteelBooks. Each case rests on its own removable shelf, spine out. All shelf widths fit the same row, so you can move a DVD into the CD section or leave room for a box set.
 
+**Building six to eight sections?** [Compare the reinforced assemblies, remaining print quantities and optional 600 mm ring](prototype/ring600/README.md). Start with the six-section version on the original 400 mm base in [Fusion](prototype/ring600/cad/rack_6_400.f3d), [OpenSCAD](openscad/media_tower.scad) or [Blender](prototype/ring600/blender/rack_6_400.blend).
+
+**Already printed the 400 mm base and three eight-row shafts?** [Start with the reuse guide](mk3s/reuse/README.md). It covers the two-tab fit gauge, reinforced wide shelves, the shorter build and [new stress checks](analysis/reuse.md). [Fusion F3D](fusion/reuse_400.f3d) · [OpenSCAD](openscad/media_tower.scad) · [Blender](blender/reuse_400.blend) · [Individual parts](blender/rack_parts.blend)
+
 [![Watch the assembly guide. A close-up shows narrow CD shelves above wider Blu-ray shelves.](renders/assembly_cover.jpg)](renders/assembly_instructions.mp4)
 
 [Watch the 28-second demo](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/renders/assembly_instructions.mp4) · [Animated preview](renders/assembly_instructions.gif) · [Still frames](renders/instructions_contact_sheet.png) · [Print list](#print-list) · [Assembly](#assemble-the-rack)
@@ -105,7 +109,7 @@ The [structural model](analysis/engineering_results.json) estimates 0.52 mm of s
 <details>
 <summary>Rebuild the original parts and run the checks</summary>
 
-Run from the repository root. The generators overwrite their corresponding output files. The slicing script uses PrusaSlicer at its default macOS application path.
+Run from the repository root. The generators overwrite their corresponding output files. Set `PRUSA_SLICER` if the command-line slicer is outside its default location.
 
 ```sh
 uv run --with manifold3d --with trimesh python scripts/build_stls_manifold.py

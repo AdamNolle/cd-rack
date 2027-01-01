@@ -1,4 +1,7 @@
 # Keep generated CAD serializations out of code diffs.
 fusion/*.step -diff linguist-generated
+fusion/*.f3d binary
+prototype/ring600/cad/*.step -diff linguist-generated
+prototype/ring600/cad/*.f3d binary
 mk3s/gcode/*.gcode linguist-generated
 renders/empty-rack.html -diff linguist-generated

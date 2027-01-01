@@ -18,7 +18,7 @@ for folder in ("mk3s/stl", "prototype/ring540"):
     PARTS.update({p.stem: p for p in sorted((ROOT / folder).glob("*.stl"))})
 
 
-def locations(diameter=400):
+def locations(diameter=400, sections=6):
     """Yield piece name and a sequence of local-to-world transforms, innermost first."""
     yield "base_center_hub", []
     if diameter == 400:
@@ -35,12 +35,12 @@ def locations(diameter=400):
     else:
         raise ValueError(diameter)
     tilt = [("x", 6), (0, 8, 60)]
-    for n in range(6):
+    for n in range(sections):
         yield (
-            ("tower_top" if n == 5 else "tower_segment"),
+            ("tower_top" if n == sections-1 else "tower_segment"),
             [(-52, -52, -14), ("z", -90), ("x", -90), (0, 0, 184 * n)] + tilt,
         )
-    for row in range(48):
+    for row in range(8*sections):
         if row in (12, 23, 34, 45):
             continue
         kind = "dvd" if row < 6 else "bd" if row < 12 else "cd"

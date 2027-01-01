@@ -42,7 +42,7 @@ def mesh_step(path, spacing):
     return MeshTet(xyz.reshape(-1, 3).T.copy(), tet.T.copy()).remove_unused_nodes()
 
 
-def run(path, part, spacing, observer=None):
+def run(path, part, spacing, observer=None, shelf_g=None):
     mesh = mesh_step(path, spacing)
     shelf = part in CASES
     basis = Basis(
@@ -54,7 +54,7 @@ def run(path, part, spacing, observer=None):
     assert np.allclose(basis.doflocs[:, dofs[0]], basis.doflocs[:, dofs[2]])
     if shelf:
         fixed = (y <= 0.001) & (y >= -28.001) & (np.abs(np.abs(x) - 42.5) < 5.55)
-    elif part == "tower_segment":
+    elif part in ("tower_segment", "tower_top"):
         # Horizontal print axes. X is up the tower, Z toward the front.
         fixed = x < 51.99
     else:
@@ -90,12 +90,41 @@ def run(path, part, spacing, observer=None):
             "peak_von_mises_MPa": round(float(vm.max()), 3),
             "imbalance_N": float(f"{np.linalg.norm(balance):.3g}"),
         }
+        if shelf:
+            out[name]["front_drop_mm"] = [
+                round(float(-u[dofs[2, (y > y.max() - 1) & (side * x > 40)]].min()), 4)
+                for side in (-1, 1)
+            ]
+        else:
+            peak_cell = vm.max(axis=1).argmax()
+            vertices = mesh.p[:, mesh.t[:, peak_cell]].T
+            volume = basis.dx.sum(axis=1)
+            order = vm[:, 0].argsort()
+            p99 = np.searchsorted(volume[order].cumsum(), 0.99 * volume.sum())
+            out[name].update(
+                peak_cell_vertices_mm=vertices.round(6).tolist(),
+                peak_cell_volume_mm3=float(volume[peak_cell]),
+                volume_p99_MPa=round(float(vm[order[p99], 0]), 4),
+            )
         if name == "service":
             out["double_load_displacement_mm"] = round(2 * float(disp.max()), 4)
 
     if shelf:
         kg, cy = CASES[part]
         tilt = math.radians(6)
+        if shelf_g is not None:
+            # Lump each tetrahedron's share of slicer mass equally on its vertices.
+            # Omit gravity on the rigidly held portion of the tabs.
+            volume = basis.dx.sum(axis=1)
+            weights = np.bincount(mesh.t.ravel(), np.tile(volume, 4)) / (
+                4 * volume.sum()
+            )
+            weights[fixed[: mesh.nvertices]] = 0
+            gravity = np.zeros(basis.N)
+            for axis, factor in [(1, math.sin(tilt)), (2, math.cos(tilt))]:
+                gravity[dofs[axis, : mesh.nvertices]] = (
+                    -0.00981 * shelf_g * weights * factor
+                )
         # Give the two case-bearing rails equal force and match the load centroid.
         # The tab faces are held in a rigid 28 mm slot.
         for name, centre, load in [
@@ -118,12 +147,19 @@ def run(path, part, spacing, observer=None):
                 F[dofs[2, on]] = -load * w * math.cos(tilt)
                 F[dofs[1, on]] = -load * w * math.sin(tilt)
             check(name, F)
+            if name == "service" and shelf_g is not None:
+                check("self", gravity)
+                check("with_shelf", F + gravity)
+                for sign in (-1, 1):
+                    asymmetric = F.copy()
+                    asymmetric[dofs] *= np.where(sign * x > 0, 1.5, 0.5)
+                    check("left75" if sign < 0 else "right75", asymmetric + gravity)
     else:
         F = np.zeros(basis.N)
-        if part == "tower_segment":
+        if part in ("tower_segment", "tower_top"):
             # Shoulder at the top of the first standing segment. A force couple
             # reproduces a 5 Nm moment from a 5 N horizontal push 1 m above.
-            on = (x > 235.99) & (np.abs(y - 52) > 26)
+            on = (x > x.max() - 0.01) & (np.abs(y - 52) > 26)
             arm = z[on] - z[on].mean()
             F[dofs[0, on]] = -80 / on.sum() - 5000 * arm / (arm @ arm)
             F[dofs[2, on]] = 5 / on.sum()

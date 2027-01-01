@@ -1,8 +1,12 @@
 // Mixed media tower. Keep this file beside modular_cd_rack.scad in the repo.
 use <modular_cd_rack.scad>
-part = "assembly"; // [assembly,cd_L,cd_R,bd_L,bd_R,dvd_L,dvd_R,tower_segment,tower_top,base_center_hub,base_side_junction,base_hollow_arc]
-ring = 400; // [400,540]
-sections = 6; // [4:7]
+use <ring600.scad>
+part = "assembly"; // [assembly,fit_pair,cd_L,cd_R,bd_L,bd_R,dvd_L,dvd_R,tower_segment,tower_top,base_center_hub,base_side_junction,base_hollow_arc,side,keyed_arc,bridge]
+tab_relief = 0; // [0:0.03:0.06]
+// Add flat triangular webs on wide shelves only.
+webs = false;
+ring = 400; // [400,540,600]
+sections = 6; // [4:8]
 unused = [12,23,34,45]; // zero-based rows
 dvd_rows = 6;
 bluray_rows = 6;
@@ -25,15 +29,32 @@ module outline(a,d,open,rail,rear,front) {
     }
 }
 
+module tab_pair() {
+    assert(tab_relief>=0 && tab_relief<=0.06);
+    for(x=[-42.5,42.5]) translate([x,0]) single_friction_prong_2d(tab_relief);
+}
+module fit_pair() {
+    // One, two or three holes in the grip identify the relief after printing.
+    linear_extrude(height=4) difference() {
+        union() {
+            tab_pair();
+            translate([-50,0]) square([100,10]);
+        }
+        for(i=[0:round(tab_relief/0.03)])
+            translate([-6+i*6,5]) circle(d=3,$fn=24);
+    }
+}
 module shelf_right(media) {
     s=sizes(media); a=s[0]; d=s[1];
     linear_extrude(height=4) {
         outline(a,d,s[2],s[3],s[4],s[5]);
-        for(x=[-42.5,42.5]) translate([x,0]) single_friction_prong_2d();
+        tab_pair();
+        if (webs && media!="cd") for (sign=[-1,1]) scale([sign,1])
+            polygon([[37,14],[a-12,14],[a-12,44]]);
     }
     // Sloped nose leaves the front clear of the lip for a finger grip.
     translate([a,0,0]) rotate([90,0,90]) linear_extrude(height=2.6)
-        polygon([[0,3.9],[d-4,3.9],[d-4,4.4],[d-12,10],[0,10]]);
+        polygon([[0,4],[d-4,4],[d-4,4.4],[d-12,10],[0,10]]);
 }
 module shelf(media,left) {
     if (left) mirror([1,0,0]) shelf_right(media);
@@ -44,7 +65,8 @@ module base() {
     if(ring==400) {
         for (r=[0,180]) rotate([0,0,r]) base_side_junction_canonical();
         for (r=[0,60,180,240]) rotate([0,0,r]) base_hollow_arc_canonical();
-    } else {
+    } else if(ring==600) ring600();
+    else {
         for(i=[0:7]) {
             name=i%2 ? "bridge" : i%4 ? "keyed_arc" : "side";
             offset_y=(270+(name=="side" ? 104 : 230*cos(22.5)))/2;
@@ -65,6 +87,9 @@ module assembly() {
     }
 }
 if(part=="assembly") assembly();
+else if(part=="fit_pair") fit_pair();
+else if(part=="side" || part=="keyed_arc" || part=="bridge")
+    import(str("../prototype/ring540/",part,".stl"),convexity=8);
 else if(part=="tower_segment" || part=="tower_top") tower_print_oriented(part=="tower_top");
 else if(part=="base_center_hub") base_center_hub_part();
 else if(part=="base_side_junction") base_side_junction_print();

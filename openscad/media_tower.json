@@ -1,0 +1,80 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "Three printed shafts plus top": {
+      "part": "assembly",
+      "ring": "400",
+      "sections": "4",
+      "tab_relief": "0",
+      "webs": "false"
+    },
+    "Short with reinforced wide shelves": {
+      "part": "assembly",
+      "ring": "400",
+      "sections": "4",
+      "tab_relief": "0",
+      "webs": "true"
+    },
+    "Full with reinforced wide shelves": {
+      "part": "assembly",
+      "ring": "400",
+      "sections": "6",
+      "tab_relief": "0",
+      "webs": "true"
+    },
+    "Fit 00 - start here": {
+      "part": "fit_pair",
+      "tab_relief": "0"
+    },
+    "Fit 03": {
+      "part": "fit_pair",
+      "tab_relief": "0.03"
+    },
+    "Fit 06 - diagnostic": {
+      "part": "fit_pair",
+      "tab_relief": "0.06"
+    },
+    "6 sections - 400 mm - reinforced": {
+      "part": "assembly",
+      "sections": "6",
+      "ring": "400",
+      "webs": "true",
+      "tab_relief": "0"
+    },
+    "6 sections - 600 mm - reinforced": {
+      "part": "assembly",
+      "sections": "6",
+      "ring": "600",
+      "webs": "true",
+      "tab_relief": "0"
+    },
+    "7 sections - 400 mm - reinforced": {
+      "part": "assembly",
+      "sections": "7",
+      "ring": "400",
+      "webs": "true",
+      "tab_relief": "0"
+    },
+    "7 sections - 600 mm - reinforced": {
+      "part": "assembly",
+      "sections": "7",
+      "ring": "600",
+      "webs": "true",
+      "tab_relief": "0"
+    },
+    "8 sections - 400 mm - reinforced": {
+      "part": "assembly",
+      "sections": "8",
+      "ring": "400",
+      "webs": "true",
+      "tab_relief": "0"
+    },
+    "8 sections - 600 mm - reinforced": {
+      "part": "assembly",
+      "sections": "8",
+      "ring": "600",
+      "webs": "true",
+      "tab_relief": "0"
+    }
+  }
+}

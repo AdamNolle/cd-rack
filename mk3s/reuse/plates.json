@@ -1,0 +1,177 @@
+{
+  "fit00": {
+    "file_size_mb": 0.4,
+    "filament_mm": 1852.2,
+    "filament_cm3": 4.46,
+    "pla_mass_g": 5.6,
+    "layers": 20,
+    "support_toolpaths": 0,
+    "estimated_print_time": "28m 51s",
+    "estimated_minutes": 28.9,
+    "extrusion_bounds_mm": {
+      "x": [
+        75.22,
+        174.78
+      ],
+      "y": [
+        83.22,
+        126.78
+      ],
+      "max_z": 4.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true
+  },
+  "fit03": {
+    "file_size_mb": 0.47,
+    "filament_mm": 1861.7,
+    "filament_cm3": 4.48,
+    "pla_mass_g": 5.6,
+    "layers": 20,
+    "support_toolpaths": 0,
+    "estimated_print_time": "30m 1s",
+    "estimated_minutes": 30.0,
+    "extrusion_bounds_mm": {
+      "x": [
+        75.22,
+        174.78
+      ],
+      "y": [
+        83.22,
+        126.78
+      ],
+      "max_z": 4.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true
+  },
+  "fit06": {
+    "file_size_mb": 0.55,
+    "filament_mm": 1868.8,
+    "filament_cm3": 4.49,
+    "pla_mass_g": 5.7,
+    "layers": 20,
+    "support_toolpaths": 0,
+    "estimated_print_time": "31m 12s",
+    "estimated_minutes": 31.2,
+    "extrusion_bounds_mm": {
+      "x": [
+        75.22,
+        174.78
+      ],
+      "y": [
+        83.22,
+        126.78
+      ],
+      "max_z": 4.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true
+  },
+  "bd_R_web": {
+    "file_size_mb": 0.77,
+    "filament_mm": 8623.2,
+    "filament_cm3": 20.74,
+    "pla_mass_g": 26.1,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "1h 57m 55s",
+    "estimated_minutes": 117.9,
+    "extrusion_bounds_mm": {
+      "x": [
+        37.92,
+        212.07
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true
+  },
+  "dvd_R_web": {
+    "file_size_mb": 0.83,
+    "filament_mm": 9292.4,
+    "filament_cm3": 22.35,
+    "pla_mass_g": 28.2,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "2h 6m 51s",
+    "estimated_minutes": 126.8,
+    "extrusion_bounds_mm": {
+      "x": [
+        28.62,
+        221.38
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true
+  },
+  "bd_L_web": {
+    "file_size_mb": 0.78,
+    "filament_mm": 8619.5,
+    "filament_cm3": 20.73,
+    "pla_mass_g": 26.1,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "1h 57m 52s",
+    "estimated_minutes": 117.9,
+    "extrusion_bounds_mm": {
+      "x": [
+        37.92,
+        212.07
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true
+  },
+  "dvd_L_web": {
+    "file_size_mb": 0.83,
+    "filament_mm": 9291.2,
+    "filament_cm3": 22.35,
+    "pla_mass_g": 28.2,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "2h 7m 9s",
+    "estimated_minutes": 127.2,
+    "extrusion_bounds_mm": {
+      "x": [
+        28.62,
+        221.38
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true
+  }
+}

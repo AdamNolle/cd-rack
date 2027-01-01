@@ -419,13 +419,14 @@ module tower_print_oriented(is_top = false) {
 // Sleek 4.0 mm Spine-Centered Open-Side U-Shelves (CD & DVD/Blu-ray Sizes)
 // Self-Piloting 34.0 mm 100% Solid Progressive Tenons (6 mm Rear Rail + Stopper)
 // ============================================================================
-module single_friction_prong_2d() {
-    hp = prong_pilot_hw;      // 5.44 mm smooth pilot nose
-    hc = prong_core_half_w;   // 5.45 mm solid core
-    hm = prong_mid_rib_hw;    // 5.58 mm stage-1 guide rib
-    hf = prong_front_rib_hw;  // 5.61 mm stage-2 final lock rib
-    hs = prong_stop_peak_hw;  // 5.64 mm rear stopper detent behind 28.0 mm back face
-    ht = prong_tip_half_w;    // 4.85 mm chamfered self-piloting tip
+module single_friction_prong_2d(relief = 0) {
+    // Trim both sides while keeping pitch, shoulder and engagement length fixed.
+    hp = prong_pilot_hw - relief;
+    hc = prong_core_half_w - relief;
+    hm = prong_mid_rib_hw - relief;
+    hf = prong_front_rib_hw - relief;
+    hs = prong_stop_peak_hw - relief;
+    ht = prong_tip_half_w - relief;
 
     polygon([
         [-ht, -prong_total_len],

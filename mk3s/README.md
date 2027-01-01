@@ -14,7 +14,7 @@ Use the original hub, tower joints and 23 mm row spacing. The new shelves have n
 
 ## What to print next
 
-If the base and three open sections are already done, **start with one [Blu-ray shelf](stl/bd_R.stl)**. Try the heaviest protected case on a low row in a secured section. Check both rails, the slot fit and the [sag test](../analysis/media_stress.md#fit-and-first-print) before printing a batch. Keep the three original sections at the bottom.
+If the base and three open sections are already done, **start with the [two-tab gauge](reuse/README.md)**. Then try one shelf under the heaviest expected case load in a secured section. The [reinforced options](reuse/) use the same tabs. Keep the three original sections at the bottom.
 
 | Part | STL | MK3S+ G-code | From scratch | After base + 3 sections | PLA each |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -45,7 +45,7 @@ Use these G-code files only with the matching Original Prusa i3 MK3S/MK3S+, 0.4 
 
 Use the OpenSCAD part selector to export one STL at a time. Keep the repository folders together for the 540 mm imports. The scripts use the checked-in meshes and the six-section layout. Changing the OpenSCAD layout also requires updating [the assembly placements](../scripts/media_assembly.py) for the other formats.
 
-The local checks used Python 3.13, CadQuery 2.8, trimesh, manifold3d, Gmsh, scikit-fem, NumPy, SciPy and Matplotlib. The slicer helper uses the macOS PrusaSlicer path. Run from the repository root.
+The local checks used Python 3.13, CadQuery 2.8, trimesh, manifold3d, Gmsh, scikit-fem, NumPy, SciPy and Matplotlib. Set `PRUSA_SLICER` to override the slicer path. Run from the repository root.
 
 ```sh
 python scripts/slice_media.py

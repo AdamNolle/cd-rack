@@ -1,0 +1,916 @@
+{
+  "tower_segment": {
+    "file_size_mb": 8.53,
+    "filament_mm": 53442.1,
+    "filament_cm3": 128.54,
+    "pla_mass_g": 162.0,
+    "layers": 140,
+    "support_toolpaths": 0,
+    "estimated_print_time": "14h 53m 46s",
+    "estimated_minutes": 893.8,
+    "extrusion_bounds_mm": {
+      "x": [
+        6.77,
+        247.11
+      ],
+      "y": [
+        48.27,
+        161.76
+      ],
+      "max_z": 28.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "opening_mm": [
+      11.2,
+      4.28
+    ],
+    "seams": {
+      "layers": 140,
+      "external_loops": 2670,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            59.7,
+            157.9
+          ],
+          137
+        ],
+        [
+          [
+            59.9,
+            157.7
+          ],
+          1
+        ],
+        [
+          [
+            22.7,
+            87.3
+          ],
+          1
+        ],
+        [
+          [
+            10.1,
+            87.7
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": -0.7,
+    "main_loop_corner_layers": 138
+  },
+  "tower_top": {
+    "file_size_mb": 8.51,
+    "filament_mm": 52304.6,
+    "filament_cm3": 125.81,
+    "pla_mass_g": 158.5,
+    "layers": 140,
+    "support_toolpaths": 0,
+    "estimated_print_time": "14h 44m 25s",
+    "estimated_minutes": 884.4,
+    "extrusion_bounds_mm": {
+      "x": [
+        4.77,
+        247.79
+      ],
+      "y": [
+        49.53,
+        160.49
+      ],
+      "max_z": 28.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "opening_mm": [
+      11.2,
+      4.28
+    ],
+    "seams": {
+      "layers": 140,
+      "external_loops": 2808,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            57.7,
+            157.9
+          ],
+          137
+        ],
+        [
+          [
+            57.9,
+            157.7
+          ],
+          1
+        ],
+        [
+          [
+            20.7,
+            87.4
+          ],
+          1
+        ],
+        [
+          [
+            8.1,
+            87.7
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": -0.7,
+    "main_loop_corner_layers": 138
+  },
+  "cd_R": {
+    "file_size_mb": 0.75,
+    "filament_mm": 6018.4,
+    "filament_cm3": 14.48,
+    "pla_mass_g": 18.2,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "1h 27m 18s",
+    "estimated_minutes": 87.3,
+    "extrusion_bounds_mm": {
+      "x": [
+        61.12,
+        188.88
+      ],
+      "y": [
+        25.23,
+        184.78
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "profile_mm": [
+      10.9,
+      11.148,
+      11.22,
+      11.28
+    ],
+    "seams": {
+      "layers": 50,
+      "external_loops": 50,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            62.2,
+            150.8
+          ],
+          30
+        ],
+        [
+          [
+            88.4,
+            184.8
+          ],
+          19
+        ],
+        [
+          [
+            88.1,
+            184.6
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 180
+  },
+  "cd_L": {
+    "file_size_mb": 0.75,
+    "filament_mm": 6020.5,
+    "filament_cm3": 14.48,
+    "pla_mass_g": 18.2,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "1h 27m 29s",
+    "estimated_minutes": 87.5,
+    "extrusion_bounds_mm": {
+      "x": [
+        61.12,
+        188.88
+      ],
+      "y": [
+        25.23,
+        184.78
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "profile_mm": [
+      10.9,
+      11.148,
+      11.22,
+      11.28
+    ],
+    "seams": {
+      "layers": 50,
+      "external_loops": 50,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            187.8,
+            150.8
+          ],
+          30
+        ],
+        [
+          [
+            161.6,
+            184.8
+          ],
+          19
+        ],
+        [
+          [
+            161.9,
+            184.6
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 180
+  },
+  "bd_R": {
+    "file_size_mb": 0.77,
+    "filament_mm": 8623.2,
+    "filament_cm3": 20.74,
+    "pla_mass_g": 26.1,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "1h 57m 55s",
+    "estimated_minutes": 117.9,
+    "extrusion_bounds_mm": {
+      "x": [
+        37.92,
+        212.07
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "profile_mm": [
+      10.9,
+      11.148,
+      11.22,
+      11.28
+    ],
+    "seams": {
+      "layers": 50,
+      "external_loops": 50,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            39.0,
+            148.3
+          ],
+          30
+        ],
+        [
+          [
+            88.4,
+            182.3
+          ],
+          19
+        ],
+        [
+          [
+            88.1,
+            182.1
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 180
+  },
+  "bd_L": {
+    "file_size_mb": 0.78,
+    "filament_mm": 8619.5,
+    "filament_cm3": 20.73,
+    "pla_mass_g": 26.1,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "1h 57m 52s",
+    "estimated_minutes": 117.9,
+    "extrusion_bounds_mm": {
+      "x": [
+        37.92,
+        212.07
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "profile_mm": [
+      10.9,
+      11.148,
+      11.22,
+      11.28
+    ],
+    "seams": {
+      "layers": 50,
+      "external_loops": 50,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            211.0,
+            148.3
+          ],
+          30
+        ],
+        [
+          [
+            161.6,
+            182.3
+          ],
+          19
+        ],
+        [
+          [
+            161.9,
+            182.1
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 180
+  },
+  "dvd_R": {
+    "file_size_mb": 0.83,
+    "filament_mm": 9292.4,
+    "filament_cm3": 22.35,
+    "pla_mass_g": 28.2,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "2h 6m 51s",
+    "estimated_minutes": 126.8,
+    "extrusion_bounds_mm": {
+      "x": [
+        28.62,
+        221.38
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "profile_mm": [
+      10.9,
+      11.148,
+      11.22,
+      11.28
+    ],
+    "seams": {
+      "layers": 50,
+      "external_loops": 50,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            29.7,
+            148.3
+          ],
+          30
+        ],
+        [
+          [
+            88.4,
+            182.3
+          ],
+          19
+        ],
+        [
+          [
+            88.1,
+            182.1
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 180
+  },
+  "dvd_L": {
+    "file_size_mb": 0.83,
+    "filament_mm": 9291.2,
+    "filament_cm3": 22.35,
+    "pla_mass_g": 28.2,
+    "layers": 50,
+    "support_toolpaths": 0,
+    "estimated_print_time": "2h 7m 9s",
+    "estimated_minutes": 127.2,
+    "extrusion_bounds_mm": {
+      "x": [
+        28.62,
+        221.38
+      ],
+      "y": [
+        27.73,
+        182.28
+      ],
+      "max_z": 10.0
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "profile_mm": [
+      10.9,
+      11.148,
+      11.22,
+      11.28
+    ],
+    "seams": {
+      "layers": 50,
+      "external_loops": 50,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            220.3,
+            148.3
+          ],
+          30
+        ],
+        [
+          [
+            161.6,
+            182.3
+          ],
+          19
+        ],
+        [
+          [
+            161.9,
+            182.1
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 180
+  },
+  "wing": {
+    "file_size_mb": 3.63,
+    "filament_mm": 96704.1,
+    "filament_cm3": 232.6,
+    "pla_mass_g": 293.1,
+    "layers": 131,
+    "support_toolpaths": 0,
+    "estimated_print_time": "12h 42m 17s",
+    "estimated_minutes": 762.3,
+    "extrusion_bounds_mm": {
+      "x": [
+        4.65,
+        244.45
+      ],
+      "y": [
+        10.28,
+        199.75
+      ],
+      "max_z": 31.4
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "seams": {
+      "layers": 131,
+      "external_loops": 135,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            228.2,
+            197.4
+          ],
+          121
+        ],
+        [
+          [
+            227.8,
+            197.3
+          ],
+          2
+        ],
+        [
+          [
+            228.0,
+            197.4
+          ],
+          2
+        ],
+        [
+          [
+            227.2,
+            196.9
+          ],
+          1
+        ],
+        [
+          [
+            227.5,
+            197.2
+          ],
+          1
+        ],
+        [
+          [
+            222.0,
+            193.8
+          ],
+          1
+        ],
+        [
+          [
+            189.8,
+            177.3
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 0
+  },
+  "arc": {
+    "file_size_mb": 2.28,
+    "filament_mm": 29184.5,
+    "filament_cm3": 70.2,
+    "pla_mass_g": 88.5,
+    "layers": 131,
+    "support_toolpaths": 0,
+    "estimated_print_time": "4h 25m 46s",
+    "estimated_minutes": 265.8,
+    "extrusion_bounds_mm": {
+      "x": [
+        95.75,
+        154.24
+      ],
+      "y": [
+        10.28,
+        199.75
+      ],
+      "max_z": 31.4
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "seams": {
+      "layers": 131,
+      "external_loops": 135,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            138.0,
+            197.4
+          ],
+          121
+        ],
+        [
+          [
+            137.8,
+            197.4
+          ],
+          2
+        ],
+        [
+          [
+            137.0,
+            196.9
+          ],
+          1
+        ],
+        [
+          [
+            137.3,
+            197.2
+          ],
+          1
+        ],
+        [
+          [
+            137.5,
+            197.3
+          ],
+          1
+        ],
+        [
+          [
+            131.8,
+            193.8
+          ],
+          1
+        ],
+        [
+          [
+            99.3,
+            31.7
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 0
+  },
+  "lock": {
+    "file_size_mb": 0.97,
+    "filament_mm": 3781.2,
+    "filament_cm3": 9.09,
+    "pla_mass_g": 11.5,
+    "layers": 174,
+    "support_toolpaths": 0,
+    "estimated_print_time": "53m 20s",
+    "estimated_minutes": 53.3,
+    "extrusion_bounds_mm": {
+      "x": [
+        113.22,
+        136.78
+      ],
+      "y": [
+        96.22,
+        113.78
+      ],
+      "max_z": 34.8
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "seams": {
+      "layers": 174,
+      "external_loops": 174,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            127.1,
+            100.6
+          ],
+          169
+        ],
+        [
+          [
+            127.0,
+            100.7
+          ],
+          2
+        ],
+        [
+          [
+            127.0,
+            100.8
+          ],
+          2
+        ],
+        [
+          [
+            127.2,
+            100.8
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "aligned",
+    "rotation_deg": 0
+  },
+  "locks10": {
+    "file_size_mb": 8.91,
+    "filament_mm": 37268.7,
+    "filament_cm3": 89.64,
+    "pla_mass_g": 113.0,
+    "layers": 174,
+    "support_toolpaths": 0,
+    "estimated_print_time": "8h 40m 4s",
+    "estimated_minutes": 520.1,
+    "extrusion_bounds_mm": {
+      "x": [
+        45.23,
+        204.78
+      ],
+      "y": [
+        82.22,
+        127.78
+      ],
+      "max_z": 34.8
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "seams": {
+      "layers": 174,
+      "external_loops": 1740,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            122.9,
+            114.6
+          ],
+          168
+        ],
+        [
+          [
+            190.8,
+            114.8
+          ],
+          1
+        ],
+        [
+          [
+            88.9,
+            114.6
+          ],
+          1
+        ],
+        [
+          [
+            89.0,
+            114.7
+          ],
+          1
+        ],
+        [
+          [
+            55.0,
+            114.7
+          ],
+          1
+        ],
+        [
+          [
+            55.0,
+            114.8
+          ],
+          1
+        ],
+        [
+          [
+            191.0,
+            114.8
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "aligned",
+    "rotation_deg": 0
+  },
+  "trial": {
+    "file_size_mb": 0.98,
+    "filament_mm": 9796.2,
+    "filament_cm3": 23.56,
+    "pla_mass_g": 29.7,
+    "layers": 131,
+    "support_toolpaths": 0,
+    "estimated_print_time": "1h 57m 14s",
+    "estimated_minutes": 117.2,
+    "extrusion_bounds_mm": {
+      "x": [
+        103.72,
+        146.28
+      ],
+      "y": [
+        81.22,
+        128.78
+      ],
+      "max_z": 31.4
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "seams": {
+      "layers": 131,
+      "external_loops": 266,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            125.0,
+            128.8
+          ],
+          122
+        ],
+        [
+          [
+            125.0,
+            100.8
+          ],
+          6
+        ],
+        [
+          [
+            125.0,
+            128.6
+          ],
+          1
+        ],
+        [
+          [
+            139.3,
+            99.3
+          ],
+          1
+        ],
+        [
+          [
+            103.7,
+            93.5
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 0
+  },
+  "hub_test": {
+    "file_size_mb": 1.18,
+    "filament_mm": 20515.7,
+    "filament_cm3": 49.35,
+    "pla_mass_g": 62.2,
+    "layers": 131,
+    "support_toolpaths": 0,
+    "estimated_print_time": "3h 24m 41s",
+    "estimated_minutes": 204.7,
+    "extrusion_bounds_mm": {
+      "x": [
+        94.72,
+        155.28
+      ],
+      "y": [
+        57.23,
+        152.78
+      ],
+      "max_z": 31.4
+    },
+    "in_bed_bounds": true,
+    "under_25mb": true,
+    "missing_tokens": [],
+    "valid": true,
+    "seams": {
+      "layers": 131,
+      "external_loops": 131,
+      "dominant_starts_xy_mm": [
+        [
+          [
+            125.0,
+            152.8
+          ],
+          130
+        ],
+        [
+          [
+            125.0,
+            152.6
+          ],
+          1
+        ]
+      ]
+    },
+    "seam_position": "rear",
+    "rotation_deg": 0
+  }
+}

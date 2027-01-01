@@ -14,13 +14,18 @@ Outputs:
 import json
 import math
 import re
+import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 import trimesh
 
-PRUSA_SLICER = "/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer"
+PRUSA_SLICER = os.environ.get("PRUSA_SLICER") or shutil.which("prusa-slicer-console") or (
+    r"C:\Program Files\Prusa3D\PrusaSlicer\prusa-slicer-console.exe"
+    if os.name == "nt" else shutil.which("prusa-slicer") or "/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer"
+)
 ROOT = Path(__file__).resolve().parents[1]
 STL_DIR = ROOT / "stl"
 PROFILE_PATH = ROOT / "profiles" / "mk3s_elegoo_pla_black.ini"

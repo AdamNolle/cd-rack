@@ -27,14 +27,14 @@ def original(name):
     return tm.load_mesh(ROOT / "stl" / f"u_shelf_{prefix}{edge}_lip.stl")
 
 
-def fit():
+def fit(meshes=pieces):
     checks = []
     clip = tm.creation.box([220, 40, 20]).apply_translation([0, -20.01, 0])
     for name in plates:
         if name.startswith("tower"):
             continue
         kind, hand = name.split("_")
-        shelf = pieces[name]
+        shelf = meshes[name]
         assert shelf.is_volume and shelf.body_count == 1
         a, b = [m.intersection(clip) for m in (shelf, original(name))]
         assert a.body_count == b.body_count == 2
@@ -72,18 +72,33 @@ def fit():
     return checks
 
 
-def stability(diameter, build, load):
+def stability(
+    diameter,
+    build,
+    load,
+    sections=6,
+    meshes=pieces,
+    specs=plates,
+    *,
+    base_mass=None,
+    support_radius=None,
+):
     # Use a centroid for each print, scaling its mass to the slicer estimate.
-    items = [(bases[diameter], np.array([0.0, 0.0, 9.0]))]
+    items = [
+        (bases[diameter] if base_mass is None else base_mass, np.array([0.0, 0.0, 9.0]))
+    ]
     index = 0
-    for name, ops in locations(diameter):
+    height = 0
+    for name, ops in locations(diameter, sections):
         if name not in plates:
             continue
         tower = name.startswith("tower")
         index += int(tower)
         orig = build == "original" or (build == "reuse_three" and tower and index <= 3)
-        mesh = original(name) if orig and not tower else pieces[name]
-        mass = plates[name]["original_g" if orig else "pla_mass_g"] / 1000
+        if not tower and load == "frame":
+            continue
+        mesh = original(name) if orig and not tower else meshes[name]
+        mass = specs[name]["original_g" if orig else "pla_mass_g"] / 1000
         mat = np.eye(4)
         for op in ops:
             step = (
@@ -95,7 +110,11 @@ def stability(diameter, build, load):
             )
             mat = step @ mat
         items.append((mass, (mat @ [*mesh.center_mass, 1])[:3]))
+        height = max(height, float((mesh.vertices @ mat[2, :3]).max() + mat[2, 3]))
         if tower or load == "empty":
+            continue
+        row = round((ops[0][2] - 9.36) / 23)
+        if load == "top8" and row < sections * 8 - 8:
             continue
         kind, hand = name.split("_")
         steel = load == "steel" and kind == "bd"
@@ -105,11 +124,14 @@ def stability(diameter, build, load):
         items.append((kg, (mat @ [cx, d / 2, 4 + h / 2, 1])[:3]))
     total = sum(m for m, _ in items)
     center = sum(m * p for m, p in items) / total
-    lever = diameter / 2 - np.linalg.norm(center[:2])
+    lever = (
+        diameter / 2 if support_radius is None else support_radius
+    ) - np.linalg.norm(center[:2])
     return {
         "mass_kg": round(total, 4),
         "center_mm": center.round(2).tolist(),
-        "ideal_top_push_N": round(float(9.81 * total * lever / 1167.71), 2),
+        "push_height_mm": round(height, 2),
+        "ideal_top_push_N": round(float(9.81 * total * lever / height), 2),
     }
 
 

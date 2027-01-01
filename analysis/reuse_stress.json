@@ -1,0 +1,658 @@
+{
+  "E_MPa": 1800.0,
+  "nu": 0.35,
+  "cd_R": [
+    {
+      "target_element_mm": 3.2,
+      "tetrahedra": 8856,
+      "dofs": 56430,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.10254,
+          -0.97563
+        ],
+        "peak_displacement_mm": 0.8676,
+        "peak_von_mises_MPa": 2.09,
+        "imbalance_N": 7.49e-11,
+        "front_drop_mm": [
+          0.8673,
+          0.7071
+        ]
+      },
+      "double_load_displacement_mm": 1.7353,
+      "self": {
+        "force_N": [
+          0.0,
+          -0.01666,
+          -0.15853
+        ],
+        "peak_displacement_mm": 0.1386,
+        "peak_von_mises_MPa": 0.338,
+        "imbalance_N": 1.25e-11,
+        "front_drop_mm": [
+          0.1386,
+          0.1206
+        ]
+      },
+      "with_shelf": {
+        "force_N": [
+          0.0,
+          -0.1192,
+          -1.13415
+        ],
+        "peak_displacement_mm": 1.0062,
+        "peak_von_mises_MPa": 2.428,
+        "imbalance_N": 8.76e-11,
+        "front_drop_mm": [
+          1.0059,
+          0.8277
+        ]
+      },
+      "left75": {
+        "force_N": [
+          0.0,
+          -0.1192,
+          -1.13415
+        ],
+        "peak_displacement_mm": 1.2124,
+        "peak_von_mises_MPa": 2.406,
+        "imbalance_N": 1.21e-10,
+        "front_drop_mm": [
+          1.2121,
+          0.7188
+        ]
+      },
+      "right75": {
+        "force_N": [
+          0.0,
+          -0.1192,
+          -1.13415
+        ],
+        "peak_displacement_mm": 0.9697,
+        "peak_von_mises_MPa": 3.017,
+        "imbalance_N": 5.73e-11,
+        "front_drop_mm": [
+          0.8182,
+          0.9693
+        ]
+      },
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 3.9184,
+        "peak_von_mises_MPa": 8.079,
+        "imbalance_N": 3.56e-10,
+        "front_drop_mm": [
+          3.9167,
+          3.0908
+        ]
+      }
+    },
+    {
+      "target_element_mm": 2.6,
+      "tetrahedra": 10855,
+      "dofs": 68709,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.10254,
+          -0.97563
+        ],
+        "peak_displacement_mm": 0.8711,
+        "peak_von_mises_MPa": 2.107,
+        "imbalance_N": 1.32e-10,
+        "front_drop_mm": [
+          0.8709,
+          0.7104
+        ]
+      },
+      "double_load_displacement_mm": 1.7423,
+      "self": {
+        "force_N": [
+          0.0,
+          -0.01667,
+          -0.15861
+        ],
+        "peak_displacement_mm": 0.1391,
+        "peak_von_mises_MPa": 0.341,
+        "imbalance_N": 2.24e-11,
+        "front_drop_mm": [
+          0.1391,
+          0.1211
+        ]
+      },
+      "with_shelf": {
+        "force_N": [
+          0.0,
+          -0.11921,
+          -1.13424
+        ],
+        "peak_displacement_mm": 1.0102,
+        "peak_von_mises_MPa": 2.448,
+        "imbalance_N": 1.55e-10,
+        "front_drop_mm": [
+          1.0099,
+          0.8315
+        ]
+      },
+      "left75": {
+        "force_N": [
+          0.0,
+          -0.11921,
+          -1.13424
+        ],
+        "peak_displacement_mm": 1.217,
+        "peak_von_mises_MPa": 2.379,
+        "imbalance_N": 1.43e-10,
+        "front_drop_mm": [
+          1.2167,
+          0.7213
+        ]
+      },
+      "right75": {
+        "force_N": [
+          0.0,
+          -0.11921,
+          -1.13424
+        ],
+        "peak_displacement_mm": 0.9746,
+        "peak_von_mises_MPa": 3.029,
+        "imbalance_N": 1.68e-10,
+        "front_drop_mm": [
+          0.8222,
+          0.9743
+        ]
+      },
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 3.9316,
+        "peak_von_mises_MPa": 8.179,
+        "imbalance_N": 5.86e-10,
+        "front_drop_mm": [
+          3.93,
+          3.1029
+        ]
+      }
+    }
+  ],
+  "bd_R": [
+    {
+      "target_element_mm": 3.2,
+      "tetrahedra": 10806,
+      "dofs": 68418,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.20508,
+          -1.95125
+        ],
+        "peak_displacement_mm": 2.0991,
+        "peak_von_mises_MPa": 3.985,
+        "imbalance_N": 1.71e-10,
+        "front_drop_mm": [
+          2.0987,
+          1.944
+        ]
+      },
+      "double_load_displacement_mm": 4.1981,
+      "self": {
+        "force_N": [
+          0.0,
+          -0.02292,
+          -0.2181
+        ],
+        "peak_displacement_mm": 0.2159,
+        "peak_von_mises_MPa": 0.42,
+        "imbalance_N": 1.89e-11,
+        "front_drop_mm": [
+          0.2158,
+          0.2111
+        ]
+      },
+      "with_shelf": {
+        "force_N": [
+          0.0,
+          -0.22801,
+          -2.16935
+        ],
+        "peak_displacement_mm": 2.3148,
+        "peak_von_mises_MPa": 4.404,
+        "imbalance_N": 1.89e-10,
+        "front_drop_mm": [
+          2.3144,
+          2.1541
+        ]
+      },
+      "left75": {
+        "force_N": [
+          0.0,
+          -0.22801,
+          -2.16935
+        ],
+        "peak_displacement_mm": 2.9204,
+        "peak_von_mises_MPa": 5.199,
+        "imbalance_N": 1.49e-10,
+        "front_drop_mm": [
+          2.9198,
+          1.7493
+        ]
+      },
+      "right75": {
+        "force_N": [
+          0.0,
+          -0.22801,
+          -2.16935
+        ],
+        "peak_displacement_mm": 2.7694,
+        "peak_von_mises_MPa": 5.821,
+        "imbalance_N": 2.4e-10,
+        "front_drop_mm": [
+          1.8364,
+          2.7688
+        ]
+      },
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 4.3028,
+        "peak_von_mises_MPa": 7.056,
+        "imbalance_N": 3.49e-10,
+        "front_drop_mm": [
+          4.3017,
+          3.8306
+        ]
+      }
+    },
+    {
+      "target_element_mm": 2.6,
+      "tetrahedra": 14031,
+      "dofs": 88164,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.20508,
+          -1.95125
+        ],
+        "peak_displacement_mm": 2.0953,
+        "peak_von_mises_MPa": 4.025,
+        "imbalance_N": 2.97e-10,
+        "front_drop_mm": [
+          2.0949,
+          1.9372
+        ]
+      },
+      "double_load_displacement_mm": 4.1906,
+      "self": {
+        "force_N": [
+          0.0,
+          -0.02292,
+          -0.21804
+        ],
+        "peak_displacement_mm": 0.2155,
+        "peak_von_mises_MPa": 0.425,
+        "imbalance_N": 3.41e-11,
+        "front_drop_mm": [
+          0.2155,
+          0.2105
+        ]
+      },
+      "with_shelf": {
+        "force_N": [
+          0.0,
+          -0.228,
+          -2.1693
+        ],
+        "peak_displacement_mm": 2.3107,
+        "peak_von_mises_MPa": 4.45,
+        "imbalance_N": 3.32e-10,
+        "front_drop_mm": [
+          2.3103,
+          2.1466
+        ]
+      },
+      "left75": {
+        "force_N": [
+          0.0,
+          -0.228,
+          -2.1693
+        ],
+        "peak_displacement_mm": 2.917,
+        "peak_von_mises_MPa": 5.406,
+        "imbalance_N": 2.69e-10,
+        "front_drop_mm": [
+          2.9165,
+          1.745
+        ]
+      },
+      "right75": {
+        "force_N": [
+          0.0,
+          -0.228,
+          -2.1693
+        ],
+        "peak_displacement_mm": 2.7608,
+        "peak_von_mises_MPa": 5.867,
+        "imbalance_N": 3.99e-10,
+        "front_drop_mm": [
+          1.8306,
+          2.7602
+        ]
+      },
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 4.2971,
+        "peak_von_mises_MPa": 7.185,
+        "imbalance_N": 6.11e-10,
+        "front_drop_mm": [
+          4.2961,
+          3.8186
+        ]
+      }
+    }
+  ],
+  "dvd_R": [
+    {
+      "target_element_mm": 3.2,
+      "tetrahedra": 11161,
+      "dofs": 70770,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.12305,
+          -1.17075
+        ],
+        "peak_displacement_mm": 1.519,
+        "peak_von_mises_MPa": 2.465,
+        "imbalance_N": 6.99e-11,
+        "front_drop_mm": [
+          1.5187,
+          1.4289
+        ]
+      },
+      "double_load_displacement_mm": 3.0379,
+      "self": {
+        "force_N": [
+          0.0,
+          -0.02445,
+          -0.23267
+        ],
+        "peak_displacement_mm": 0.2722,
+        "peak_von_mises_MPa": 0.454,
+        "imbalance_N": 1.39e-11,
+        "front_drop_mm": [
+          0.2721,
+          0.2697
+        ]
+      },
+      "with_shelf": {
+        "force_N": [
+          0.0,
+          -0.14751,
+          -1.40342
+        ],
+        "peak_displacement_mm": 1.791,
+        "peak_von_mises_MPa": 2.919,
+        "imbalance_N": 8.93e-11,
+        "front_drop_mm": [
+          1.7907,
+          1.6986
+        ]
+      },
+      "left75": {
+        "force_N": [
+          0.0,
+          -0.14751,
+          -1.40342
+        ],
+        "peak_displacement_mm": 2.2641,
+        "peak_von_mises_MPa": 3.528,
+        "imbalance_N": 1.57e-10,
+        "front_drop_mm": [
+          2.2638,
+          1.3721
+        ]
+      },
+      "right75": {
+        "force_N": [
+          0.0,
+          -0.14751,
+          -1.40342
+        ],
+        "peak_displacement_mm": 2.1821,
+        "peak_von_mises_MPa": 3.856,
+        "imbalance_N": 2.46e-11,
+        "front_drop_mm": [
+          1.4213,
+          2.1817
+        ]
+      },
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 5.0664,
+        "peak_von_mises_MPa": 7.076,
+        "imbalance_N": 2.55e-10,
+        "front_drop_mm": [
+          5.0652,
+          4.5912
+        ]
+      }
+    },
+    {
+      "target_element_mm": 2.6,
+      "tetrahedra": 14601,
+      "dofs": 91881,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.12305,
+          -1.17075
+        ],
+        "peak_displacement_mm": 1.5178,
+        "peak_von_mises_MPa": 2.489,
+        "imbalance_N": 2.42e-10,
+        "front_drop_mm": [
+          1.5176,
+          1.4257
+        ]
+      },
+      "double_load_displacement_mm": 3.0357,
+      "self": {
+        "force_N": [
+          0.0,
+          -0.02445,
+          -0.23262
+        ],
+        "peak_displacement_mm": 0.272,
+        "peak_von_mises_MPa": 0.46,
+        "imbalance_N": 4.53e-11,
+        "front_drop_mm": [
+          0.272,
+          0.2692
+        ]
+      },
+      "with_shelf": {
+        "force_N": [
+          0.0,
+          -0.1475,
+          -1.40337
+        ],
+        "peak_displacement_mm": 1.7897,
+        "peak_von_mises_MPa": 2.948,
+        "imbalance_N": 2.87e-10,
+        "front_drop_mm": [
+          1.7894,
+          1.6948
+        ]
+      },
+      "left75": {
+        "force_N": [
+          0.0,
+          -0.1475,
+          -1.40337
+        ],
+        "peak_displacement_mm": 2.2635,
+        "peak_von_mises_MPa": 3.666,
+        "imbalance_N": 2.77e-10,
+        "front_drop_mm": [
+          2.2631,
+          1.369
+        ]
+      },
+      "right75": {
+        "force_N": [
+          0.0,
+          -0.1475,
+          -1.40337
+        ],
+        "peak_displacement_mm": 2.1779,
+        "peak_von_mises_MPa": 3.884,
+        "imbalance_N": 3.02e-10,
+        "front_drop_mm": [
+          1.418,
+          2.1775
+        ]
+      },
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 5.0647,
+        "peak_von_mises_MPa": 7.223,
+        "imbalance_N": 7.7e-10,
+        "front_drop_mm": [
+          5.0635,
+          4.5822
+        ]
+      }
+    }
+  ],
+  "tower_segment": [
+    {
+      "target_element_mm": 4.0,
+      "tetrahedra": 35316,
+      "dofs": 29976,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          -80.0,
+          0.0,
+          5.0
+        ],
+        "peak_displacement_mm": 0.9351,
+        "peak_von_mises_MPa": 18.31,
+        "imbalance_N": 4.34e-11
+      }
+    },
+    {
+      "target_element_mm": 3.0,
+      "tetrahedra": 71306,
+      "dofs": 54780,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          -80.0,
+          0.0,
+          5.0
+        ],
+        "peak_displacement_mm": 0.9769,
+        "peak_von_mises_MPa": 6.46,
+        "imbalance_N": 4.82e-10
+      }
+    }
+  ],
+  "base_center_hub": [
+    {
+      "target_element_mm": 4.0,
+      "tetrahedra": 35496,
+      "dofs": 26079,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          0.0,
+          5.0,
+          -80.0
+        ],
+        "peak_displacement_mm": 0.0099,
+        "peak_von_mises_MPa": 1.296,
+        "imbalance_N": 1.6e-12
+      }
+    },
+    {
+      "target_element_mm": 3.0,
+      "tetrahedra": 78824,
+      "dofs": 52953,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          0.0,
+          5.0,
+          -80.0
+        ],
+        "peak_displacement_mm": 0.0104,
+        "peak_von_mises_MPa": 1.2,
+        "imbalance_N": 1.69e-12
+      }
+    }
+  ],
+  "tower_top": [
+    {
+      "target_element_mm": 4.0,
+      "tetrahedra": 34018,
+      "dofs": 28758,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          -80.0,
+          0.0,
+          5.0
+        ],
+        "peak_displacement_mm": 0.9806,
+        "peak_von_mises_MPa": 357.266,
+        "imbalance_N": 1.26e-10
+      }
+    },
+    {
+      "target_element_mm": 3.0,
+      "tetrahedra": 69449,
+      "dofs": 52737,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          -80.0,
+          0.0,
+          5.0
+        ],
+        "peak_displacement_mm": 1.0291,
+        "peak_von_mises_MPa": 5.028,
+        "imbalance_N": 5.66e-10
+      }
+    }
+  ]
+}

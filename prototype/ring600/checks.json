@@ -1,0 +1,525 @@
+{
+  "max_sampled_overlap_mm3": 0.0,
+  "floor_inradius_mm": 298.9971498216535,
+  "spline_pairs_checked": 10,
+  "rim": {
+    "grams": 1407.2,
+    "hours": 69.5
+  },
+  "6": {
+    "remaining": {
+      "tower_segment": 2,
+      "tower_top": 1,
+      "dvd_R": 3,
+      "dvd_L": 3,
+      "bd_R": 3,
+      "bd_L": 3,
+      "cd_L": 16,
+      "cd_R": 16
+    },
+    "print": {
+      "grams": 1390.7,
+      "hours": 115.6
+    },
+    "original": {
+      "frame": {
+        "mass_kg": 1.667,
+        "center_mm": [
+          0.0,
+          -29.27,
+          367.91
+        ],
+        "push_height_mm": 1163.39,
+        "ideal_top_push_N": 2.4
+      },
+      "empty": {
+        "mass_kg": 2.5752,
+        "center_mm": [
+          0.0,
+          -10.15,
+          434.8
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 4.11
+      },
+      "top8": {
+        "mass_kg": 3.2752,
+        "center_mm": [
+          0.01,
+          -10.86,
+          572.15
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 5.2
+      },
+      "standard": {
+        "mass_kg": 7.0952,
+        "center_mm": [
+          0.0,
+          18.89,
+          541.52
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 10.8
+      },
+      "steel": {
+        "mass_kg": 7.6952,
+        "center_mm": [
+          0.0,
+          22.67,
+          521.52
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 11.46
+      }
+    },
+    "wide": {
+      "frame": {
+        "mass_kg": 2.7176,
+        "center_mm": [
+          0.0,
+          -17.96,
+          229.16
+        ],
+        "push_height_mm": 1163.39,
+        "ideal_top_push_N": 5.78
+      },
+      "empty": {
+        "mass_kg": 3.6258,
+        "center_mm": [
+          0.0,
+          -7.21,
+          311.42
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 8.0
+      },
+      "top8": {
+        "mass_kg": 4.3258,
+        "center_mm": [
+          0.01,
+          -8.22,
+          435.38
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 9.51
+      },
+      "standard": {
+        "mass_kg": 8.1458,
+        "center_mm": [
+          0.0,
+          16.46,
+          472.84
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 17.35
+      },
+      "steel": {
+        "mass_kg": 8.7458,
+        "center_mm": [
+          0.0,
+          19.95,
+          459.96
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 18.37
+      }
+    },
+    "new": {
+      "frame": {
+        "mass_kg": 2.6752,
+        "center_mm": [
+          0.0,
+          -18.24,
+          232.65
+        ],
+        "push_height_mm": 1163.39,
+        "ideal_top_push_N": 6.33
+      },
+      "empty": {
+        "mass_kg": 3.5834,
+        "center_mm": [
+          0.0,
+          -7.29,
+          315.0
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 8.78
+      },
+      "top8": {
+        "mass_kg": 4.2834,
+        "center_mm": [
+          0.01,
+          -8.3,
+          439.6
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 10.46
+      },
+      "standard": {
+        "mass_kg": 8.1034,
+        "center_mm": [
+          0.0,
+          16.54,
+          475.27
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 19.23
+      },
+      "steel": {
+        "mass_kg": 8.7034,
+        "center_mm": [
+          0.0,
+          20.04,
+          462.15
+        ],
+        "push_height_mm": 1167.71,
+        "ideal_top_push_N": 20.4
+      }
+    }
+  },
+  "7": {
+    "remaining": {
+      "tower_segment": 3,
+      "tower_top": 1,
+      "dvd_R": 3,
+      "dvd_L": 3,
+      "bd_R": 3,
+      "bd_L": 3,
+      "cd_L": 20,
+      "cd_R": 20
+    },
+    "print": {
+      "grams": 1698.3,
+      "hours": 142.2
+    },
+    "original": {
+      "frame": {
+        "mass_kg": 1.829,
+        "center_mm": [
+          0.0,
+          -36.92,
+          444.78
+        ],
+        "push_height_mm": 1346.39,
+        "ideal_top_push_N": 2.17
+      },
+      "empty": {
+        "mass_kg": 2.8828,
+        "center_mm": [
+          0.0,
+          -17.94,
+          521.34
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 3.81
+      },
+      "top8": {
+        "mass_kg": 3.6828,
+        "center_mm": [
+          0.0,
+          -21.26,
+          682.96
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 4.78
+      },
+      "standard": {
+        "mass_kg": 8.2028,
+        "center_mm": [
+          0.0,
+          9.99,
+          638.53
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 11.32
+      },
+      "steel": {
+        "mass_kg": 8.8028,
+        "center_mm": [
+          0.0,
+          13.89,
+          614.43
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 11.9
+      }
+    },
+    "wide": {
+      "frame": {
+        "mass_kg": 2.8796,
+        "center_mm": [
+          0.0,
+          -23.45,
+          285.79
+        ],
+        "push_height_mm": 1346.39,
+        "ideal_top_push_N": 5.17
+      },
+      "empty": {
+        "mass_kg": 3.9334,
+        "center_mm": [
+          0.0,
+          -13.15,
+          384.5
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 7.34
+      },
+      "top8": {
+        "mass_kg": 4.7334,
+        "center_mm": [
+          0.0,
+          -16.54,
+          533.37
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 8.71
+      },
+      "standard": {
+        "mass_kg": 9.2534,
+        "center_mm": [
+          0.0,
+          8.85,
+          567.05
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 17.55
+      },
+      "steel": {
+        "mass_kg": 9.8534,
+        "center_mm": [
+          0.0,
+          12.41,
+          549.88
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 18.43
+      }
+    },
+    "new": {
+      "frame": {
+        "mass_kg": 2.8372,
+        "center_mm": [
+          0.0,
+          -23.8,
+          289.92
+        ],
+        "push_height_mm": 1346.39,
+        "ideal_top_push_N": 5.69
+      },
+      "empty": {
+        "mass_kg": 3.891,
+        "center_mm": [
+          0.0,
+          -13.29,
+          388.59
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 8.07
+      },
+      "top8": {
+        "mass_kg": 4.691,
+        "center_mm": [
+          0.0,
+          -16.69,
+          538.11
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 9.62
+      },
+      "standard": {
+        "mass_kg": 9.211,
+        "center_mm": [
+          0.0,
+          8.89,
+          569.62
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 19.41
+      },
+      "steel": {
+        "mass_kg": 9.811,
+        "center_mm": [
+          0.0,
+          12.46,
+          552.22
+        ],
+        "push_height_mm": 1350.7,
+        "ideal_top_push_N": 20.42
+      }
+    }
+  },
+  "8": {
+    "remaining": {
+      "tower_segment": 4,
+      "tower_top": 1,
+      "dvd_R": 3,
+      "dvd_L": 3,
+      "bd_R": 3,
+      "bd_L": 3,
+      "cd_L": 24,
+      "cd_R": 24
+    },
+    "print": {
+      "grams": 2005.9,
+      "hours": 168.7
+    },
+    "original": {
+      "frame": {
+        "mass_kg": 1.991,
+        "center_mm": [
+          0.0,
+          -44.88,
+          524.03
+        ],
+        "push_height_mm": 1529.38,
+        "ideal_top_push_N": 1.98
+      },
+      "empty": {
+        "mass_kg": 3.1904,
+        "center_mm": [
+          0.0,
+          -26.08,
+          608.84
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 3.55
+      },
+      "top8": {
+        "mass_kg": 3.9904,
+        "center_mm": [
+          0.0,
+          -31.37,
+          777.14
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 4.3
+      },
+      "standard": {
+        "mass_kg": 9.3104,
+        "center_mm": [
+          0.0,
+          0.91,
+          734.22
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 11.86
+      },
+      "steel": {
+        "mass_kg": 9.9104,
+        "center_mm": [
+          0.0,
+          4.93,
+          707.03
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 12.37
+      }
+    },
+    "wide": {
+      "frame": {
+        "mass_kg": 3.0416,
+        "center_mm": [
+          0.0,
+          -29.38,
+          346.13
+        ],
+        "push_height_mm": 1529.38,
+        "ideal_top_push_N": 4.69
+      },
+      "empty": {
+        "mass_kg": 4.241,
+        "center_mm": [
+          0.0,
+          -19.62,
+          460.24
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 6.79
+      },
+      "top8": {
+        "mass_kg": 5.041,
+        "center_mm": [
+          0.0,
+          -24.83,
+          617.05
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 7.91
+      },
+      "standard": {
+        "mass_kg": 10.361,
+        "center_mm": [
+          0.0,
+          0.82,
+          660.68
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 17.84
+      },
+      "steel": {
+        "mass_kg": 10.961,
+        "center_mm": [
+          0.0,
+          4.46,
+          640.12
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 18.62
+      }
+    },
+    "new": {
+      "frame": {
+        "mass_kg": 2.9992,
+        "center_mm": [
+          0.0,
+          -29.79,
+          350.9
+        ],
+        "push_height_mm": 1529.38,
+        "ideal_top_push_N": 5.18
+      },
+      "empty": {
+        "mass_kg": 4.1986,
+        "center_mm": [
+          0.0,
+          -19.82,
+          464.8
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 7.5
+      },
+      "top8": {
+        "mass_kg": 4.9986,
+        "center_mm": [
+          0.0,
+          -25.04,
+          622.21
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 8.76
+      },
+      "standard": {
+        "mass_kg": 10.3186,
+        "center_mm": [
+          0.0,
+          0.82,
+          663.36
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 19.68
+      },
+      "steel": {
+        "mass_kg": 10.9186,
+        "center_mm": [
+          0.0,
+          4.47,
+          642.57
+        ],
+        "push_height_mm": 1533.7,
+        "ideal_top_push_N": 20.57
+      }
+    }
+  }
+}

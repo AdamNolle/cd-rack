@@ -1,4 +1,6 @@
 slicer_verification/*.gcode
+mk3s/reuse/*.gcode
+prototype/ring600/gcode/
 *.blend1
 *.wav
 .DS_Store
