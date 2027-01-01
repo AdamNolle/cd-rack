@@ -1,0 +1,9 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Adam Nolle",
+  "description": { "": "Convert the two local media tower STEP assemblies to native Fusion archives, then open the Blu-ray test shelf." },
+  "version": "1.0.0",
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

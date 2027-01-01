@@ -1,0 +1,327 @@
+{
+  "E_MPa": 1800.0,
+  "nu": 0.35,
+  "cd_R": {
+    "original": {
+      "target_element_mm": 3.2,
+      "tetrahedra": 8025,
+      "dofs": 50976,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.10254,
+          -0.97563
+        ],
+        "peak_displacement_mm": 0.8475,
+        "peak_von_mises_MPa": 2.177,
+        "imbalance_N": 1.57e-10
+      },
+      "double_load_displacement_mm": 1.695,
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 3.7349,
+        "peak_von_mises_MPa": 8.454,
+        "imbalance_N": 6.72e-10
+      }
+    },
+    "revised": [
+      {
+        "target_element_mm": 4.2,
+        "tetrahedra": 5842,
+        "dofs": 37335,
+        "order": 2,
+        "service": {
+          "force_N": [
+            0.0,
+            -0.10254,
+            -0.97563
+          ],
+          "peak_displacement_mm": 0.8558,
+          "peak_von_mises_MPa": 1.888,
+          "imbalance_N": 8.61e-11
+        },
+        "double_load_displacement_mm": 1.7115,
+        "front_edge": {
+          "force_N": [
+            0.0,
+            -0.20906,
+            -1.98904
+          ],
+          "peak_displacement_mm": 3.8698,
+          "peak_von_mises_MPa": 7.188,
+          "imbalance_N": 3.75e-10
+        }
+      },
+      {
+        "target_element_mm": 3.2,
+        "tetrahedra": 8861,
+        "dofs": 56472,
+        "order": 2,
+        "service": {
+          "force_N": [
+            0.0,
+            -0.10254,
+            -0.97563
+          ],
+          "peak_displacement_mm": 0.8684,
+          "peak_von_mises_MPa": 2.121,
+          "imbalance_N": 1.2e-10
+        },
+        "double_load_displacement_mm": 1.7369,
+        "front_edge": {
+          "force_N": [
+            0.0,
+            -0.20906,
+            -1.98904
+          ],
+          "peak_displacement_mm": 3.9215,
+          "peak_von_mises_MPa": 8.196,
+          "imbalance_N": 5.25e-10
+        }
+      }
+    ]
+  },
+  "bd_R": {
+    "original": {
+      "target_element_mm": 3.2,
+      "tetrahedra": 10107,
+      "dofs": 63846,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.20508,
+          -1.95125
+        ],
+        "peak_displacement_mm": 1.9879,
+        "peak_von_mises_MPa": 3.976,
+        "imbalance_N": 2.04e-10
+      },
+      "double_load_displacement_mm": 3.9758,
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 4.008,
+        "peak_von_mises_MPa": 7.097,
+        "imbalance_N": 3.82e-10
+      }
+    },
+    "revised": [
+      {
+        "target_element_mm": 4.2,
+        "tetrahedra": 6942,
+        "dofs": 44181,
+        "order": 2,
+        "service": {
+          "force_N": [
+            0.0,
+            -0.20508,
+            -1.95125
+          ],
+          "peak_displacement_mm": 2.0538,
+          "peak_von_mises_MPa": 3.436,
+          "imbalance_N": 6.65e-10
+        },
+        "double_load_displacement_mm": 4.1077,
+        "front_edge": {
+          "force_N": [
+            0.0,
+            -0.20906,
+            -1.98904
+          ],
+          "peak_displacement_mm": 4.2234,
+          "peak_von_mises_MPa": 6.001,
+          "imbalance_N": 1.33e-09
+        }
+      },
+      {
+        "target_element_mm": 3.2,
+        "tetrahedra": 10823,
+        "dofs": 68487,
+        "order": 2,
+        "service": {
+          "force_N": [
+            0.0,
+            -0.20508,
+            -1.95125
+          ],
+          "peak_displacement_mm": 2.1009,
+          "peak_von_mises_MPa": 3.984,
+          "imbalance_N": 3.36e-10
+        },
+        "double_load_displacement_mm": 4.2019,
+        "front_edge": {
+          "force_N": [
+            0.0,
+            -0.20906,
+            -1.98904
+          ],
+          "peak_displacement_mm": 4.3055,
+          "peak_von_mises_MPa": 7.054,
+          "imbalance_N": 6.48e-10
+        }
+      }
+    ]
+  },
+  "dvd_R": {
+    "original": {
+      "target_element_mm": 3.2,
+      "tetrahedra": 10490,
+      "dofs": 66336,
+      "order": 2,
+      "service": {
+        "force_N": [
+          0.0,
+          -0.12305,
+          -1.17075
+        ],
+        "peak_displacement_mm": 1.4499,
+        "peak_von_mises_MPa": 2.458,
+        "imbalance_N": 4.36e-10
+      },
+      "double_load_displacement_mm": 2.8997,
+      "front_edge": {
+        "force_N": [
+          0.0,
+          -0.20906,
+          -1.98904
+        ],
+        "peak_displacement_mm": 4.7633,
+        "peak_von_mises_MPa": 7.113,
+        "imbalance_N": 1.36e-09
+      }
+    },
+    "revised": [
+      {
+        "target_element_mm": 4.2,
+        "tetrahedra": 7148,
+        "dofs": 45474,
+        "order": 2,
+        "service": {
+          "force_N": [
+            0.0,
+            -0.12305,
+            -1.17075
+          ],
+          "peak_displacement_mm": 1.4835,
+          "peak_von_mises_MPa": 2.161,
+          "imbalance_N": 6.91e-11
+        },
+        "double_load_displacement_mm": 2.967,
+        "front_edge": {
+          "force_N": [
+            0.0,
+            -0.20906,
+            -1.98904
+          ],
+          "peak_displacement_mm": 4.9629,
+          "peak_von_mises_MPa": 5.971,
+          "imbalance_N": 2.3e-10
+        }
+      },
+      {
+        "target_element_mm": 3.2,
+        "tetrahedra": 11162,
+        "dofs": 70764,
+        "order": 2,
+        "service": {
+          "force_N": [
+            0.0,
+            -0.12305,
+            -1.17075
+          ],
+          "peak_displacement_mm": 1.5192,
+          "peak_von_mises_MPa": 2.466,
+          "imbalance_N": 8.25e-11
+        },
+        "double_load_displacement_mm": 3.0383,
+        "front_edge": {
+          "force_N": [
+            0.0,
+            -0.20906,
+            -1.98904
+          ],
+          "peak_displacement_mm": 5.0669,
+          "peak_von_mises_MPa": 7.082,
+          "imbalance_N": 2.88e-10
+        }
+      }
+    ]
+  },
+  "tower_segment": [
+    {
+      "target_element_mm": 4.5,
+      "tetrahedra": 27268,
+      "dofs": 24096,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          -80.0,
+          0.0,
+          5.0
+        ],
+        "peak_displacement_mm": 0.9077,
+        "peak_von_mises_MPa": 18.732,
+        "imbalance_N": 1.36e-10
+      }
+    },
+    {
+      "target_element_mm": 3.2,
+      "tetrahedra": 60370,
+      "dofs": 47106,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          -80.0,
+          0.0,
+          5.0
+        ],
+        "peak_displacement_mm": 0.9643,
+        "peak_von_mises_MPa": 5.207,
+        "imbalance_N": 1.48e-10
+      }
+    }
+  ],
+  "base_center_hub": [
+    {
+      "target_element_mm": 4.5,
+      "tetrahedra": 26697,
+      "dofs": 20583,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          0.0,
+          5.0,
+          -80.0
+        ],
+        "peak_displacement_mm": 0.0098,
+        "peak_von_mises_MPa": 0.958,
+        "imbalance_N": 1.22e-12
+      }
+    },
+    {
+      "target_element_mm": 3.2,
+      "tetrahedra": 65621,
+      "dofs": 44886,
+      "order": 1,
+      "compression_plus_bending": {
+        "force_N": [
+          0.0,
+          5.0,
+          -80.0
+        ],
+        "peak_displacement_mm": 0.0104,
+        "peak_von_mises_MPa": 1.54,
+        "imbalance_N": 1.06e-12
+      }
+    }
+  ]
+}

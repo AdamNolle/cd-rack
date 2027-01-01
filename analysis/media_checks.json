@@ -1,0 +1,454 @@
+{
+  "cases": [
+    {
+      "part": "cd_L",
+      "case_mm": [
+        125,
+        142,
+        10.4
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.6,
+      "rail_contact_mm": [
+        9.0,
+        12.4
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_L",
+      "case_mm": [
+        125.5,
+        142.5,
+        10.8
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.2,
+      "rail_contact_mm": [
+        9.0,
+        12.9
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_L",
+      "case_mm": [
+        126,
+        140,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        9.0,
+        13.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_R",
+      "case_mm": [
+        125,
+        142,
+        10.4
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.6,
+      "rail_contact_mm": [
+        12.4,
+        9.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_R",
+      "case_mm": [
+        125.5,
+        142.5,
+        10.8
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.2,
+      "rail_contact_mm": [
+        12.9,
+        9.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_R",
+      "case_mm": [
+        126,
+        140,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        13.0,
+        9.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_L",
+      "case_mm": [
+        190,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        14.0,
+        17.4
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_L",
+      "case_mm": [
+        191,
+        136,
+        15.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 3.5,
+      "rail_contact_mm": [
+        14.0,
+        18.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_L",
+      "case_mm": [
+        200,
+        140,
+        36
+      ],
+      "pitch_mm": 46,
+      "clearance_mm": 6,
+      "rail_contact_mm": [
+        14.0,
+        18.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_R",
+      "case_mm": [
+        190,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        17.4,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_R",
+      "case_mm": [
+        191,
+        136,
+        15.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 3.5,
+      "rail_contact_mm": [
+        18.0,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_R",
+      "case_mm": [
+        200,
+        140,
+        36
+      ],
+      "pitch_mm": 46,
+      "clearance_mm": 6,
+      "rail_contact_mm": [
+        18.0,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_L",
+      "case_mm": [
+        171.5,
+        135,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        14.0,
+        17.5
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_L",
+      "case_mm": [
+        171.5,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        14.0,
+        17.5
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_L",
+      "case_mm": [
+        171.4,
+        136,
+        15
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 4,
+      "rail_contact_mm": [
+        14.0,
+        17.4
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_R",
+      "case_mm": [
+        171.5,
+        135,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        17.5,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_R",
+      "case_mm": [
+        171.5,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        17.5,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_R",
+      "case_mm": [
+        171.4,
+        136,
+        15
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 4,
+      "rail_contact_mm": [
+        17.4,
+        14.0
+      ],
+      "sweep_mm": 150
+    }
+  ],
+  "base_comparison": {
+    "400": {
+      "original": {
+        "empty": {
+          "mass_kg": 2.871,
+          "center_mm": [
+            0.0,
+            -7.55,
+            460.42
+          ],
+          "ideal_top_push_N": 4.64
+        },
+        "standard": {
+          "mass_kg": 7.391,
+          "center_mm": [
+            0.0,
+            18.74,
+            547.2
+          ],
+          "ideal_top_push_N": 11.25
+        },
+        "steel": {
+          "mass_kg": 7.991,
+          "center_mm": [
+            0.0,
+            22.38,
+            527.52
+          ],
+          "ideal_top_push_N": 11.92
+        }
+      },
+      "reuse_three": {
+        "empty": {
+          "mass_kg": 2.5485,
+          "center_mm": [
+            0.0,
+            -10.5,
+            437.36
+          ],
+          "ideal_top_push_N": 4.06
+        },
+        "standard": {
+          "mass_kg": 7.0685,
+          "center_mm": [
+            0.0,
+            18.88,
+            542.85
+          ],
+          "ideal_top_push_N": 10.76
+        },
+        "steel": {
+          "mass_kg": 7.6685,
+          "center_mm": [
+            0.0,
+            22.66,
+            522.68
+          ],
+          "ideal_top_push_N": 11.42
+        }
+      },
+      "all_revised": {
+        "empty": {
+          "mass_kg": 2.4591,
+          "center_mm": [
+            0.0,
+            -10.16,
+            441.46
+          ],
+          "ideal_top_push_N": 3.92
+        },
+        "standard": {
+          "mass_kg": 6.9791,
+          "center_mm": [
+            0.0,
+            19.37,
+            545.64
+          ],
+          "ideal_top_push_N": 10.59
+        },
+        "steel": {
+          "mass_kg": 7.5791,
+          "center_mm": [
+            0.0,
+            23.17,
+            525.01
+          ],
+          "ideal_top_push_N": 11.26
+        }
+      }
+    },
+    "540": {
+      "original": {
+        "empty": {
+          "mass_kg": 3.9216,
+          "center_mm": [
+            0.0,
+            -5.53,
+            339.49
+          ],
+          "ideal_top_push_N": 8.71
+        },
+        "standard": {
+          "mass_kg": 8.4416,
+          "center_mm": [
+            0.0,
+            16.41,
+            480.22
+          ],
+          "ideal_top_push_N": 17.98
+        },
+        "steel": {
+          "mass_kg": 9.0416,
+          "center_mm": [
+            0.0,
+            19.78,
+            467.27
+          ],
+          "ideal_top_push_N": 19.01
+        }
+      },
+      "reuse_three": {
+        "empty": {
+          "mass_kg": 3.5991,
+          "center_mm": [
+            0.0,
+            -7.44,
+            312.32
+          ],
+          "ideal_top_push_N": 7.94
+        },
+        "standard": {
+          "mass_kg": 8.1191,
+          "center_mm": [
+            0.0,
+            16.43,
+            473.77
+          ],
+          "ideal_top_push_N": 17.3
+        },
+        "steel": {
+          "mass_kg": 8.7191,
+          "center_mm": [
+            0.0,
+            19.93,
+            460.78
+          ],
+          "ideal_top_push_N": 18.32
+        }
+      },
+      "all_revised": {
+        "empty": {
+          "mass_kg": 3.5097,
+          "center_mm": [
+            0.0,
+            -7.12,
+            312.0
+          ],
+          "ideal_top_push_N": 7.75
+        },
+        "standard": {
+          "mass_kg": 8.0297,
+          "center_mm": [
+            0.0,
+            16.84,
+            475.43
+          ],
+          "ideal_top_push_N": 17.08
+        },
+        "steel": {
+          "mass_kg": 8.6297,
+          "center_mm": [
+            0.0,
+            20.35,
+            462.19
+          ],
+          "ideal_top_push_N": 18.1
+        }
+      }
+    }
+  }
+}

@@ -9,6 +9,14 @@ A 3D-printed tower for CDs, DVDs, Blu-rays and 4K SteelBooks. Each case rests on
 > [!WARNING]
 > **Tip-over risk.** The six-section rack is 1.16 m tall. A small push near the top can overturn it, especially when empty. Neither base has passed a physical tip test. The [CPSC recommends securing shelving to the wall](https://www.anchorit.gov/). This design includes no tested restraint. Keep children away and do not use it where someone might climb on it or pull it over.
 
+## Lighter MK3S+ build
+
+[Compare the empty towers and get the print files](mk3s/) · [OpenSCAD](openscad/media_tower.scad) · [Fusion STEP and study files](fusion/) · [Blender 400 mm](blender/media_tower_400.blend) · [Blender 540 mm](blender/media_tower_540.blend)
+
+The lighter build keeps the same joints and moves the shelf seams to the rear. With the 400 mm base and three open sections already printed, the remaining two sections, top and 44 shelves take about **1.36 kg and 114 hours**. That saves about **323 g and 18 hours**. Check the [stress, clearance and tipping results](analysis/media_stress.md) before committing to a full tower.
+
+The video and print list below show the original build. Follow the [lighter print list](mk3s/#what-to-print-next) for the revised parts.
+
 ## Choose a build
 
 Each section adds **eight rows**. The top counts as one section. The video shows six sections with 32 CD shelves, six DVD shelves and six [Blu-ray shelves](prototype/bluray/). Four rows are free for thicker cases or extra shelves. For 48 standard cases, print four more shelves in the widths you need.

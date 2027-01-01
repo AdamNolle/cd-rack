@@ -121,20 +121,11 @@ r_mid = (r_out + r_in) / 2;                      // 185.0 mm
 // 2D Helper Profiles (Original 400 mm Base Puzzle Keys + Twin Dovetail Cheeks)
 // ============================================================================
 module ring_sector_2d(r1, r2, a0, a1) {
-    intersection() {
-        difference() {
-            circle(r = r2);
-            circle(r = r1);
-        }
-        R_big = r2 + 20;
-        am = (a0 + a1) / 2;
-        polygon([
-            [0, 0],
-            [R_big * cos(a0), R_big * sin(a0)],
-            [1.6 * R_big * cos(am), 1.6 * R_big * sin(am)],
-            [R_big * cos(a1), R_big * sin(a1)]
-        ]);
-    }
+    // Match the 48 chords per sector used by the printed v5.1 meshes.
+    polygon(concat(
+        [for(i=[0:48]) let(a=a0+(a1-a0)*i/48) [r2*cos(a),r2*sin(a)]],
+        [for(i=[48:-1:0]) let(a=a0+(a1-a0)*i/48) [r1*cos(a),r1*sin(a)]]
+    ));
 }
 
 module puzzle_key_2d(clr = 0.0) {
@@ -584,12 +575,12 @@ module base_side_junction_canonical() {
 
                     for (sy = [-1, 1]) {
                         intersection() {
-                            circle(r = r_mid);
+                            circle(r = r_mid, $fn=128);
                             difference() {
                                 translate([r_in - 18.0, sy > 0 ? (beam_width / 2 - 1.0) : -(beam_width / 2 + beam_fillet_r)])
                                     square([26.0, beam_fillet_r + 1.0]);
                                 translate([r_in - 18.0, sy * (beam_width / 2 + beam_fillet_r)])
-                                    circle(r = beam_fillet_r);
+                                    circle(r = beam_fillet_r, $fn=64);
                             }
                         }
                     }
