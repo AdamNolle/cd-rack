@@ -1,0 +1,672 @@
+{
+  "plates": {
+    "cd_L": {
+      "file_size_mb": 0.78,
+      "filament_mm": 6094.5,
+      "filament_cm3": 14.66,
+      "pla_mass_g": 18.5,
+      "layers": 50,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 29m 50s",
+      "estimated_minutes": 89.8,
+      "extrusion_bounds_mm": {
+        "x": [
+          61.12,
+          188.88
+        ],
+        "y": [
+          25.23,
+          184.78
+        ],
+        "max_z": 10.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true,
+      "profile_mm": [
+        10.9,
+        11.148,
+        11.22,
+        11.28
+      ],
+      "seams": {
+        "layers": 50,
+        "external_loops": 59,
+        "dominant_starts_xy_mm": [
+          [
+            [
+              187.8,
+              150.8
+            ],
+            30
+          ],
+          [
+            [
+              161.6,
+              184.8
+            ],
+            19
+          ],
+          [
+            [
+              161.9,
+              184.6
+            ],
+            1
+          ]
+        ]
+      },
+      "seam_position": "rear",
+      "rotation_deg": 180,
+      "label_paths_layers_17_to_20": [
+        0,
+        3,
+        3,
+        3
+      ]
+    },
+    "cd_R": {
+      "file_size_mb": 0.78,
+      "filament_mm": 6086.7,
+      "filament_cm3": 14.64,
+      "pla_mass_g": 18.4,
+      "layers": 50,
+      "support_toolpaths": 0,
+      "estimated_print_time": "1h 29m 37s",
+      "estimated_minutes": 89.6,
+      "extrusion_bounds_mm": {
+        "x": [
+          61.12,
+          188.88
+        ],
+        "y": [
+          25.23,
+          184.78
+        ],
+        "max_z": 10.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true,
+      "profile_mm": [
+        10.9,
+        11.148,
+        11.22,
+        11.28
+      ],
+      "seams": {
+        "layers": 50,
+        "external_loops": 59,
+        "dominant_starts_xy_mm": [
+          [
+            [
+              62.2,
+              150.8
+            ],
+            30
+          ],
+          [
+            [
+              88.4,
+              184.8
+            ],
+            19
+          ],
+          [
+            [
+              88.1,
+              184.6
+            ],
+            1
+          ]
+        ]
+      },
+      "seam_position": "rear",
+      "rotation_deg": 180,
+      "label_paths_layers_17_to_20": [
+        0,
+        3,
+        3,
+        3
+      ]
+    },
+    "bd_L": {
+      "file_size_mb": 0.88,
+      "filament_mm": 8711.4,
+      "filament_cm3": 20.95,
+      "pla_mass_g": 26.4,
+      "layers": 50,
+      "support_toolpaths": 0,
+      "estimated_print_time": "2h 1m 14s",
+      "estimated_minutes": 121.2,
+      "extrusion_bounds_mm": {
+        "x": [
+          37.92,
+          212.07
+        ],
+        "y": [
+          27.73,
+          182.28
+        ],
+        "max_z": 10.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true,
+      "profile_mm": [
+        10.9,
+        11.148,
+        11.22,
+        11.28
+      ],
+      "seams": {
+        "layers": 50,
+        "external_loops": 86,
+        "dominant_starts_xy_mm": [
+          [
+            [
+              211.0,
+              148.3
+            ],
+            30
+          ],
+          [
+            [
+              161.6,
+              182.3
+            ],
+            19
+          ],
+          [
+            [
+              161.9,
+              182.1
+            ],
+            1
+          ]
+        ]
+      },
+      "seam_position": "rear",
+      "rotation_deg": 180,
+      "label_paths_layers_17_to_20": [
+        0,
+        12,
+        12,
+        12
+      ]
+    },
+    "bd_R": {
+      "file_size_mb": 0.89,
+      "filament_mm": 8713.8,
+      "filament_cm3": 20.96,
+      "pla_mass_g": 26.4,
+      "layers": 50,
+      "support_toolpaths": 0,
+      "estimated_print_time": "2h 1m 14s",
+      "estimated_minutes": 121.2,
+      "extrusion_bounds_mm": {
+        "x": [
+          37.92,
+          212.07
+        ],
+        "y": [
+          27.73,
+          182.28
+        ],
+        "max_z": 10.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true,
+      "profile_mm": [
+        10.9,
+        11.148,
+        11.22,
+        11.28
+      ],
+      "seams": {
+        "layers": 50,
+        "external_loops": 86,
+        "dominant_starts_xy_mm": [
+          [
+            [
+              39.0,
+              148.3
+            ],
+            30
+          ],
+          [
+            [
+              88.4,
+              182.3
+            ],
+            19
+          ],
+          [
+            [
+              88.1,
+              182.1
+            ],
+            1
+          ]
+        ]
+      },
+      "seam_position": "rear",
+      "rotation_deg": 180,
+      "label_paths_layers_17_to_20": [
+        0,
+        12,
+        12,
+        12
+      ]
+    },
+    "dvd_L": {
+      "file_size_mb": 0.87,
+      "filament_mm": 9368.4,
+      "filament_cm3": 22.53,
+      "pla_mass_g": 28.4,
+      "layers": 50,
+      "support_toolpaths": 0,
+      "estimated_print_time": "2h 9m 15s",
+      "estimated_minutes": 129.2,
+      "extrusion_bounds_mm": {
+        "x": [
+          28.62,
+          221.38
+        ],
+        "y": [
+          27.73,
+          182.28
+        ],
+        "max_z": 10.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true,
+      "profile_mm": [
+        10.9,
+        11.148,
+        11.22,
+        11.28
+      ],
+      "seams": {
+        "layers": 50,
+        "external_loops": 65,
+        "dominant_starts_xy_mm": [
+          [
+            [
+              220.3,
+              148.3
+            ],
+            30
+          ],
+          [
+            [
+              161.6,
+              182.3
+            ],
+            19
+          ],
+          [
+            [
+              161.9,
+              182.1
+            ],
+            1
+          ]
+        ]
+      },
+      "seam_position": "rear",
+      "rotation_deg": 180,
+      "label_paths_layers_17_to_20": [
+        0,
+        5,
+        5,
+        5
+      ]
+    },
+    "dvd_R": {
+      "file_size_mb": 0.86,
+      "filament_mm": 9375.8,
+      "filament_cm3": 22.55,
+      "pla_mass_g": 28.4,
+      "layers": 50,
+      "support_toolpaths": 0,
+      "estimated_print_time": "2h 8m 58s",
+      "estimated_minutes": 129.0,
+      "extrusion_bounds_mm": {
+        "x": [
+          28.62,
+          221.38
+        ],
+        "y": [
+          27.73,
+          182.28
+        ],
+        "max_z": 10.0
+      },
+      "in_bed_bounds": true,
+      "under_25mb": true,
+      "missing_tokens": [],
+      "valid": true,
+      "profile_mm": [
+        10.9,
+        11.148,
+        11.22,
+        11.28
+      ],
+      "seams": {
+        "layers": 50,
+        "external_loops": 65,
+        "dominant_starts_xy_mm": [
+          [
+            [
+              29.7,
+              148.3
+            ],
+            30
+          ],
+          [
+            [
+              88.4,
+              182.3
+            ],
+            19
+          ],
+          [
+            [
+              88.1,
+              182.1
+            ],
+            1
+          ]
+        ]
+      },
+      "seam_position": "rear",
+      "rotation_deg": 180,
+      "label_paths_layers_17_to_20": [
+        0,
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "fit": [
+    {
+      "part": "cd_L",
+      "case_mm": [
+        125,
+        142,
+        10.4
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.6,
+      "rail_contact_mm": [
+        9.0,
+        12.4
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_L",
+      "case_mm": [
+        125.5,
+        142.5,
+        10.8
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.2,
+      "rail_contact_mm": [
+        9.0,
+        12.9
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_L",
+      "case_mm": [
+        126,
+        140,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        9.0,
+        13.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_R",
+      "case_mm": [
+        125,
+        142,
+        10.4
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.6,
+      "rail_contact_mm": [
+        12.4,
+        9.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_R",
+      "case_mm": [
+        125.5,
+        142.5,
+        10.8
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 8.2,
+      "rail_contact_mm": [
+        12.9,
+        9.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "cd_R",
+      "case_mm": [
+        126,
+        140,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        13.0,
+        9.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_L",
+      "case_mm": [
+        190,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        14.0,
+        17.4
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_L",
+      "case_mm": [
+        191,
+        136,
+        15.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 3.5,
+      "rail_contact_mm": [
+        14.0,
+        18.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_L",
+      "case_mm": [
+        200,
+        140,
+        36
+      ],
+      "pitch_mm": 46,
+      "clearance_mm": 6,
+      "rail_contact_mm": [
+        14.0,
+        18.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_R",
+      "case_mm": [
+        190,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        17.4,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_R",
+      "case_mm": [
+        191,
+        136,
+        15.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 3.5,
+      "rail_contact_mm": [
+        18.0,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "dvd_R",
+      "case_mm": [
+        200,
+        140,
+        36
+      ],
+      "pitch_mm": 46,
+      "clearance_mm": 6,
+      "rail_contact_mm": [
+        18.0,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_L",
+      "case_mm": [
+        171.5,
+        135,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        14.0,
+        17.5
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_L",
+      "case_mm": [
+        171.5,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        14.0,
+        17.5
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_L",
+      "case_mm": [
+        171.4,
+        136,
+        15
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 4,
+      "rail_contact_mm": [
+        14.0,
+        17.4
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_R",
+      "case_mm": [
+        171.5,
+        135,
+        12.5
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 6.5,
+      "rail_contact_mm": [
+        17.5,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_R",
+      "case_mm": [
+        171.5,
+        135,
+        14
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 5,
+      "rail_contact_mm": [
+        17.5,
+        14.0
+      ],
+      "sweep_mm": 150
+    },
+    {
+      "part": "bd_R",
+      "case_mm": [
+        171.4,
+        136,
+        15
+      ],
+      "pitch_mm": 23,
+      "clearance_mm": 4,
+      "rail_contact_mm": [
+        17.4,
+        14.0
+      ],
+      "sweep_mm": 150
+    }
+  ]
+}

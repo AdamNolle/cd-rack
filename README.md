@@ -1,122 +1,120 @@
-# Modular disc rack
+# ![Disc rack — print and assembly guide for CDs, DVDs and Blu-rays](renders/guide/cover.jpg)
 
-A 3D-printed tower for CDs, DVDs, Blu-rays and 4K SteelBooks. Each case rests on its own removable shelf, spine out. All shelf widths fit the same row, so you can move a DVD into the CD section or leave room for a box set.
+A modular, 3D-printable rack that keeps every spine in view. Pull out one case and the others stay put. Each empty shelf shows which format belongs there.
 
-**Building six to eight sections?** [Compare the reinforced assemblies, remaining print quantities and optional 600 mm ring](prototype/ring600/README.md). Start with the six-section version on the original 400 mm base in [Fusion](prototype/ring600/cad/rack_6_400.f3d), [OpenSCAD](openscad/media_tower.scad) or [Blender](prototype/ring600/blender/rack_6_400.blend).
+**[Get STLs](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/mk3s/labeled/disc-rack-stl.zip)** · [G-code](#print-the-parts) · [Assembly](#assembly) · [CAD](#cad-files)
 
-**Already printed the 400 mm base and three eight-row shafts?** [Start with the reuse guide](mk3s/reuse/README.md). It covers the two-tab fit gauge, reinforced wide shelves, the shorter build and [new stress checks](analysis/reuse.md). [Fusion F3D](fusion/reuse_400.f3d) · [OpenSCAD](openscad/media_tower.scad) · [Blender](blender/reuse_400.blend) · [Individual parts](blender/rack_parts.blend)
-
-[![Watch the assembly guide. A close-up shows narrow CD shelves above wider Blu-ray shelves.](renders/assembly_cover.jpg)](renders/assembly_instructions.mp4)
-
-[Watch the 28-second demo](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/renders/assembly_instructions.mp4) · [Animated preview](renders/assembly_instructions.gif) · [Still frames](renders/instructions_contact_sheet.png) · [Print list](#print-list) · [Assembly](#assemble-the-rack)
-
-[Design overview](DESIGN_HISTORY.md) · [Download the empty 3D viewer](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/renders/empty-rack.html)
-
-Open the downloaded HTML file in a browser to rotate the rack, switch bases and compare shelf designs.
+[Download the 3D viewer](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/renders/empty-rack.html) and open it in your browser. Drag to rotate, zoom in on the tabs, or hide the shelves to see the tower.
 
 > [!WARNING]
-> **Tip-over risk.** The six-section rack is 1.16 m tall. A small push near the top can overturn it, especially when empty. Neither base has passed a physical tip test. The [CPSC recommends securing shelving to the wall](https://www.anchorit.gov/). This design includes no tested restraint. Keep children away and do not use it where someone might climb on it or pull it over.
+> **Secure the rack to a suitable wall support before loading.** The printed base can tip. No height has passed a physical tip test, and the kits include no restraint. Keep it unloaded if you cannot secure it. [Furniture anchoring guidance](https://www.safekids.org/safetytips/field_risks/tv-and-furniture-tip-overs)
 
-## Lighter MK3S+ build
+## Choose a height
 
-[Compare the empty towers and get the print files](mk3s/) · [OpenSCAD](openscad/media_tower.scad) · [Fusion STEP and study files](fusion/) · [Blender 400 mm](blender/media_tower_400.blend) · [Blender 540 mm](blender/media_tower_540.blend)
+Each section adds eight rows. The closed top counts as one section. The three racks below have 48, 56 and 64 rows, all on the same 400 mm base.
 
-The lighter build keeps the same joints and moves the shelf seams to the rear. With the 400 mm base and three open sections already printed, the remaining two sections, top and 44 shelves take about **1.36 kg and 114 hours**. That saves about **323 g and 18 hours**. Check the [stress, clearance and tipping results](analysis/media_stress.md) before committing to a full tower.
+<p align="center">
+  <img src="renders/guide/heights.jpg" width="620" alt="Six, seven and eight sections from left to right, rendered at the same scale. The bottom twelve shelves are wider for films.">
+</p>
 
-The video and print list below show the original build. Follow the [lighter print list](mk3s/#what-to-print-next) for the revised parts.
-
-## Choose a build
-
-Each section adds **eight rows**. The top counts as one section. The video shows six sections with 32 CD shelves, six DVD shelves and six [Blu-ray shelves](prototype/bluray/). Four rows are free for thicker cases or extra shelves. For 48 standard cases, print four more shelves in the widths you need.
-
-| Sections | Rows | Height | PLA / time |
+| Build | Height | Cases | PLA · time |
 | ---: | ---: | ---: | ---: |
-| 5 | 40 | 98 cm | 2.51 kg / 190 h |
-| **6** | **48** | **116 cm** | **2.88 kg / 221 h** |
-| 7 | 56 | 135 cm | 3.30 kg / 254 h |
+| [6](mk3s/labeled/renders/rack_6_400.png) | 1,169 mm | 44 | 2.50 kg · 200 h |
+| [7](mk3s/labeled/renders/rack_7_400.png) | 1,352 mm | 52 | 2.81 kg · 227 h |
+| [8](mk3s/labeled/renders/rack_8_400.png) | 1,535 mm | 60 | 3.12 kg · 254 h |
 
-Estimates cover the 400 mm base and a mixed set of 36, 44 or 52 shelves respectively. They use DVD shelves for all wide cases and exclude the fit test. The [slicer report](slicer_verification/prusa_mk3s_report.json) lists the exact mix and all-CD and all-DVD alternatives.
-
-[Full tower](renders/render_black_pla_01_hero.png) · [Rear view](renders/render_black_pla_04_full_rear_3q.png) · [From sketch to model](renders/before_after_sketch_to_model.png)
-
-**Already printed the base?** Keep the center hub and any well-seated tower sections. The original 400 mm ring matches the revised v4 base. Earlier sockets have slightly different clearances. Check the fit before continuing.
-
-The optional [540 mm ring prototype](prototype/ring540/) adds 70 mm on each side and puts more PLA near the floor. It replaces the six outer parts with eight new ones. The hub, 6° tilt, height and case capacity stay the same.
-
-## Print list
-
-The counts below are **plate runs** for the six-section build shown in the video. Each file makes one part except plate 03, which makes two arcs. L and R indicate which side has the lip. One shelf holds one case.
-
-| Part | STL | MK3S+ plate | Runs |
-| --- | --- | --- | ---: |
-| Fit test | [Coupon](stl/tolerance_tension_coupon.stl) | [00](gcode/00_calibration.gcode) | 1 |
-| Center hub | [Hub](stl/base_center_hub.stl) | [01](gcode/01_base_hub_x1.gcode) | 1 |
-| Side junction | [Side](stl/base_side_junction.stl) | [02](gcode/02_base_side_x2.gcode) | 2 |
-| Outer arc | [Arc](stl/base_hollow_arc.stl) | [03 · pair](gcode/03_base_2arcs_x2.gcode) | 2 |
-| Tower section | [Open socket](stl/tower_segment.stl) | [04](gcode/04_tower_seg_x5.gcode) | 5 |
-| Tower top | [Closed top](stl/tower_top.stl) | [05](gcode/05_tower_top_x1.gcode) | 1 |
-| CD shelf | [L](stl/u_shelf_left_lip.stl) · [R](stl/u_shelf_right_lip.stl) | [06](gcode/06_cd_shelf_L.gcode) · [07](gcode/07_cd_shelf_R.gcode) | 16 each |
-| DVD shelf | [L](stl/u_shelf_dvd_left_lip.stl) · [R](stl/u_shelf_dvd_right_lip.stl) | [08](gcode/08_dvd_shelf_L.gcode) · [09](gcode/09_dvd_shelf_R.gcode) | 3 each |
-| Blu-ray / 4K prototype | [L](prototype/bluray/bd_L.stl) · [R](prototype/bluray/bd_R.stl) | [L](prototype/bluray/bd_L.gcode) · [R](prototype/bluray/bd_R.gcode) | 3 each |
-
-**Already printed DVD shelves?** They also fit Blu-rays if you center the case by eye. The [Blu-ray prototype](prototype/bluray/) lets you slide the case against the lip. For a standard Blu-ray SteelBook, the narrower shelf increases the minimum support on each arm from 10.4 mm to about 19.5 mm. Try one before printing a batch.
-
-**Use the supplied G-code only with a matching printer and setup.** It was sliced for the Original Prusa i3 MK3S/MK3S+, 0.4 mm nozzle and black ELEGOO PLA. Otherwise, slice the STLs for your machine. The top is 240 mm long in its print orientation.
+Estimates cover a complete mixed rack from scratch, excluding the fit gauge and failed prints. Four rows stay open for thicker cases. For a collection of standard CDs, you can fill every row with a CD shelf.
 
 <details>
-<summary>Print settings and first fit check</summary>
+<summary><strong>Already printed the base and three open sections?</strong></summary>
 
-- [PrusaSlicer profile](profiles/mk3s_elegoo_pla_black.ini) · 0.20 mm layers · 20% cubic infill · three perimeters, four on the hub.
-- Nozzle at 215 °C for layer one, then 208 °C. Bed at 65 °C, then 60 °C.
-- No supports. Base and tower plates use 3–5 mm outer brims. Remove the brim before judging fit.
-- The 29 g coupon tests a shelf tab and a base key. It does **not** test the large tower dovetail. Fit one actual section to the hub and one shelf to the section before starting a batch.
+Keep the base and shafts if the rim sits flat, all joints seat flush and the shafts have eight pairs of slots at 23 mm spacing. Test the [two-tab gauge](mk3s/reuse/fit00.stl) on each shaft.
 
-[Print layout](renders/render_04_prusa_print_layout.png) · [Part identification](renders/pieces/pieces_contact_sheet.png)
+| Target | More open shafts | Remaining PLA · time |
+| ---: | ---: | ---: |
+| 6 sections | 2 | 1.40 kg · 117 h |
+| 7 sections | 3 | 1.71 kg · 144 h |
+| 8 sections | 4 | 2.02 kg · 171 h |
+
+Each estimate includes the closed top and all the mixed shelves. To grow the rack later, add an open shaft under the same top and four more CD shelves of each hand.
 
 </details>
 
-## Assemble the rack
+## Pick the shelves
 
-1. **Lay out the base.** Put the hub socket up on a flat surface. Arrange the two side pieces and four arcs into a ring. Each pocket opens underneath. Align it above its matching key, keeping the joints loose enough to align the final seam. Seat the ring on both hub keys. Check that the whole rim rests flat. For the wider option, follow [its separate sequence](prototype/ring540/#assembly).
-2. **Stack the tower.** Follow the 6° angle of the socket. The shelves should project toward the side the tower leans away from. Each 52 mm joint should seat flush. Stop if a seam rocks, opens under light handling, or requires hammering. Finish with the closed top.
-3. **Fit the shelves.** With the lip up, align both tabs in one row. Support the tower from behind and press near the tabs until both shoulders meet the front face. The tips should project about 6 mm beyond the back.
-4. **Check a case.** Start at the bottom. Slide the case against the lip of its matching shelf, spine toward you. Make sure it rests on both arms and comes out without lifting the shelf. Keep heavy cases low. Unload the rack before moving it.
+![CD, DVD and Blu-Ray engraved into the top surfaces of the three front rails](renders/guide/labels.jpg)
 
-![Black PLA render showing the shelf lips and the space between a row of CDs and a row of Blu-rays](renders/render_black_pla_02_closeup_cds.png)
+The front rail sits flat under the case. Each label is recessed **0.6 mm** and the [square side lip](mk3s/labeled/Square%20lip.png) stands **6 mm** above the deck. All three widths use the same tabs.
 
-### How much room does a case need?
+| Case | Width | Left lip | Right lip |
+| --- | ---: | --- | --- |
+| CD | 128.2 mm | [STL L](mk3s/labeled/stl/cd_L.stl) | [STL R](mk3s/labeled/stl/cd_R.stl) |
+| DVD | 193.2 mm | [STL L](mk3s/labeled/stl/dvd_L.stl) | [STL R](mk3s/labeled/stl/dvd_R.stl) |
+| Blu-ray | 174.6 mm | [STL L](mk3s/labeled/stl/bd_L.stl) | [STL R](mk3s/labeled/stl/bd_R.stl) |
 
-The rows are 23 mm apart. Each shelf is 4 mm thick, leaving **19 mm clear**. Skipping one row gives **42 mm**. Measure the thickest part of a slipcover or box.
+Widths include the lip. A Blu-ray shelf is 18.6 mm narrower than a DVD shelf, which keeps a shorter case centered when you slide it against the lip.
 
-| Case | Shelf | Thickness | Space left above |
-| --- | --- | ---: | ---: |
-| Jewel case | CD | 10.4 mm | 8.6 mm |
-| Digipak | CD | 12.5 mm | 6.5 mm |
-| Blu-ray / 4K | Blu-ray | 12.5–14 mm | 5–6.5 mm |
-| DVD | DVD | 14 mm | 5 mm |
-| Blu-ray SteelBook | Blu-ray | 15 mm | 4 mm |
-| DVD with sleeve | DVD | 15.5 mm | 3.5 mm |
-| Box set, one skipped row | DVD | 36 mm | 6 mm |
+**Check the case thickness.** A 4 mm deck on 23 mm centers leaves 19 mm of clear space. A 15 mm SteelBook has 4 mm to spare. For a 36 mm box, skip one row above it to get 42 mm of clearance.
 
-## What has been checked
+## Print the parts
 
-The Blender checks for [CD](analysis/jewel_case_full_audit.json), [DVD](analysis/dvd_bluray_audit.json) and [Blu-ray](prototype/bluray/fit.json) shelves found no case collisions in the modeled positions and withdrawal paths. A standard jewel case projects 16 mm past the shelf for a finger grip.
+**[STL kit](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/mk3s/labeled/disc-rack-stl.zip)** for your slicer · **[MK3S+ G-code kit](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/mk3s/labeled/disc-rack-mk3s.zip)** for the matching setup only
 
-The [structural model](analysis/engineering_results.json) estimates 0.52 mm of shelf deflection under a 100 g CD and 0.80 mm under a 120 g DVD. Printed joints, long-term sag and resistance to a bump still need physical testing. A strong shelf can sit on a rack that tips easily. See the [base comparison](prototype/ring540/#what-changes) for the assumptions.
+The G-code is for an **Original Prusa MK3S+ with a 0.4 mm nozzle and ELEGOO standard black PLA**. Preview each plate before printing. Both kits include the [plate list](mk3s/labeled/plates.csv) and a [quick start](mk3s/labeled/START.txt).
 
-[Original sketch](sketch/original_sketch.png) · [Base and joints](renders/render_black_pla_03_base_and_rear.png) · [OpenSCAD](openscad/modular_cd_rack.scad) · [Blender and GLB models](blender/) · [Demo source](demo/)
+1. **Check the fit.** Print one open shaft if you need one, then print `fit00`. Press both tabs into a low row and a high row. The shoulders should sit flush without rocking. If the gauge binds or slips out, [check the fit before continuing](mk3s/reuse/README.md#first-print).
+2. **Try one shelf.** Start with `bd_L` to see the smallest lettering. On a secured section, check that the case rests on both arms and slides out without pulling the shelf loose. Check for sag before printing a batch.
+3. **Choose the column for 6, 7 or 8 sections.** Each shelf pair is one L and one R. The G-code plate for the arcs makes two per run, so run it twice. Count successful test parts toward the totals.
+
+| Part | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: |
+| [Hub](stl/base_center_hub.stl) | 1 | 1 | 1 |
+| [Side junction](stl/base_side_junction.stl) | 2 | 2 | 2 |
+| [Arc](stl/base_hollow_arc.stl) | 4 | 4 | 4 |
+| [Open shaft](stl/tower_segment.stl) | 5 | 6 | 7 |
+| [Closed top](stl/tower_top.stl) | 1 | 1 | 1 |
+| CD pairs | 16 | 20 | 24 |
+| DVD pairs | 3 | 3 | 3 |
+| Blu-ray pairs | 3 | 3 | 3 |
 
 <details>
-<summary>Rebuild the original parts and run the checks</summary>
+<summary>Slicer settings and seam placement</summary>
 
-Run from the repository root. The generators overwrite their corresponding output files. Set `PRUSA_SLICER` if the command-line slicer is outside its default location.
+Start with the [PrusaSlicer profile](profiles/mk3s_elegoo_pla_black.ini). For the engraved shelves, use 0.20 mm layers, three perimeters, four solid layers above and below, 12% cubic infill and no supports. Print flat with the text up, tabs at the back and the seam set to rear.
 
-```sh
-uv run --with manifold3d --with trimesh python scripts/build_stls_manifold.py
-uv run --with trimesh python scripts/verify_prusa_slicing.py
-uv run --with numpy --with scipy --with trimesh --with matplotlib python scripts/run_fea_and_tension_tests.py
-blender -b -P scripts/audit_regular_jewel_cases.py
-blender -b -P scripts/audit_dvd_bluray_shelves.py
-```
+The supplied plates start at 215 °C on a 65 °C bed, then run at 208 °C and 60 °C. The shelf G-code already sets flow to 95%. The main perimeter starts at the tab ends on the first 20 layers and at the rear of the lip on the next 30. The [lettering preview](mk3s/labeled/paths.png) shows the paths in contrasting colors for clarity. The print uses one filament.
+
+</details>
+
+## Assembly
+
+1. **Build the ring.** Place the hub socket up on a flat surface. Fit the two sides and four arcs together with the pockets facing down. Leave the joints loose until the last seam aligns. Seat the ring on both hub keys and check that the whole rim rests flat.
+2. **Stack the shafts.** Follow the socket’s 6° tilt. The shelves extend in the opposite direction to the lean. Seat each joint flush, finish with the closed top and secure the rack before loading. Stop if a joint rocks, cracks or needs hammering.
+3. **Install the shelves.** Support the shaft from behind and press near both tabs until the shoulders meet the shaft. Keep the friction ribs intact. The tips should project about 6 mm out the back.
+4. **Load from the bottom.** Keep heavier cases low. For the pictured mix, use DVDs on rows 1–6, Blu-rays and 4K cases on 7–12 and CDs above. Skip rows **13, 24, 35 and 46**. Count every row, including gaps. Use R on odd rows and L on even rows.
+
+[Watch the 28-second assembly film](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/renders/assembly_instructions.mp4) · [View the stills](renders/instructions_contact_sheet.png)
+
+The film shows the original shelves. The tabs and assembly sequence carry over to the engraved set.
+
+## CAD files
+
+- **[OpenSCAD](openscad/)** — Keep the files together, open `media_tower.scad` and choose a square-lip preset. Set `label_depth` to zero for a blank rail.
+- **[Fusion STEP solids](mk3s/labeled/cad/)** — Six individual engraved shelves, ready to import. Each file contains one solid.
+- **Blender** — [All six shelves](mk3s/labeled/Shelves.blend) · [6 sections](mk3s/labeled/blender/rack_6_400.blend) · [7 sections](mk3s/labeled/blender/rack_7_400.blend) · [8 sections](mk3s/labeled/blender/rack_8_400.blend)
+
+### What the checks cover
+
+The [current shelf checks](mk3s/labeled/checks.json) cover 18 modeled case and withdrawal combinations, tab geometry, layer paths and bed bounds. Printed fit, label contrast, long-term sag and stability still need physical testing.
+
+<details>
+<summary>Earlier designs, engineering notes and source files</summary>
+
+The earlier assemblies use different shelf profiles. Use the kits above for the square lips and engraved labels.
+
+- [Original sketch](sketch/original_sketch.png) · [Design overview](DESIGN_HISTORY.md) · [Original parts](stl/) · [Lightweight shelves](mk3s/)
+- [Four-section reuse guide](mk3s/reuse/) · [540 mm ring](prototype/ring540/) · [600 mm ring and earlier Fusion assemblies](prototype/ring600/)
+- [Load and tipping calculations for earlier shelves](analysis/reuse.md) · [Lightweight shelf study](analysis/media_stress.md)
+- [Build the engraved models](mk3s/labeled/) · [Print kit generator](scripts/print_kits.py) · [Viewer and film source](demo/)
 
 </details>

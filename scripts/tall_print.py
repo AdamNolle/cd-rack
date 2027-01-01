@@ -57,13 +57,13 @@ def generate():
     assert tm.load_mesh(folder / "locks10.stl").body_count == 10
 
 
-def slice_part(name, folder, density=20, seam="rear", rotation=None):
+def slice_part(name, folder, density=20, seam="rear", rotation=None, source=None):
     folder.mkdir(exist_ok=True, parents=True)
     path = folder / f"{name}.gcode"
     args = ["--avoid-crossing-perimeters", "--skirts", "0", "--seam-position", seam]
     tower = name.startswith("tower")
     if name in STACK:
-        src = PART_FILES[name]
+        src = source or PART_FILES[name]
         args += [
             "--fill-density",
             "12%",

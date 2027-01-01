@@ -1,0 +1,26 @@
+MODULAR DISC RACK   /   400 mm base   /   Engraved shelves
+
+Read the guide before printing or assembling.
+https://github.com/AdamNolle/cd-rack#readme
+
+Secure the rack to suitable wall support before loading. No anti-tip
+restraint is included. Keep it unloaded if you cannot secure it.
+
+The STL kit uses millimetres. Slice meshes for your printer.
+Use the G-code kit only for an Original Prusa MK3S+ with a 0.4 mm nozzle
+and ELEGOO standard black PLA. Preview each plate before printing.
+
+Pick one column in plates.csv. Each run makes one part except the arc
+plate, which prints two copies of the arc. A complete base needs four
+arcs, two side junctions and one hub. Skip any parts you already have.
+Count the closed top as the last section.
+
+Print fit00 first to test both tabs in a shaft. If starting from scratch,
+print an open shaft too. Stop if joints bind, crack or feel loose.
+Test one actual shelf before printing a batch. Check lettering, case
+withdrawal and sag. Leave the ribs on the tabs intact.
+
+Count upward from row 1. Use DVD shelves on 1-6, Blu-ray (bd) on 7-12
+and CD above. Leave 13, 24, 35 and 46 empty in the mixed layout.
+Use R on odd rows and L on even rows. A case thicker than the available
+clearance needs another vacant row above it.

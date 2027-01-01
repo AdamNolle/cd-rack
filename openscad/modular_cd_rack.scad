@@ -466,7 +466,7 @@ module centered_u_shelf_right_lip(half_span, depth, arm_w, bar_w) {
     inner_gap_half = min(half_span - arm_w, 35.0); // Rear shoulder covers X = +/-42.5 mm tenons cleanly
 
     union() {
-        // 1. Sleek 4.0 mm solid flat-top squared-off U-cradle floor (ZERO carveouts)
+        // 1. Flat shelf deck. Cut the label after choosing the lip side.
         linear_extrude(height = u_thickness) {
             translate([-half_span, 0])
                 square([arm_w, depth]);
@@ -493,21 +493,28 @@ module centered_u_shelf_right_lip(half_span, depth, arm_w, bar_w) {
     }
 }
 
+module shelf_label(media, depth, front_width, cut=0.6) {
+    assert(cut > 0 && cut <= 0.8);
+    title = media=="cd" ? "CD" : media=="dvd" ? "DVD" : "Blu-Ray";
+    translate([0,depth-front_width/2,4-cut]) rotate([0,0,180])
+        linear_extrude(height=cut+0.1)
+            text(title,size=5.2,font="Liberation Sans:style=Bold",
+                 halign="center",valign="center",spacing=1.12,$fn=32);
+}
+
 module u_shelf_part(lip_side = "right") {
-    if (lip_side == "left") {
-        mirror([1, 0, 0])
+    difference() {
+        scale([lip_side=="left" ? -1 : 1,1,1])
             centered_u_shelf_right_lip(cd_half_span, cd_u_depth, cd_arm_width, cd_arm_width);
-    } else {
-        centered_u_shelf_right_lip(cd_half_span, cd_u_depth, cd_arm_width, cd_arm_width);
+        shelf_label("cd",cd_u_depth,cd_arm_width);
     }
 }
 
 module u_shelf_dvd_part(lip_side = "right") {
-    if (lip_side == "left") {
-        mirror([1, 0, 0])
+    difference() {
+        scale([lip_side=="left" ? -1 : 1,1,1])
             centered_u_shelf_right_lip(dvd_half_span, dvd_u_depth, dvd_arm_width, dvd_bar_width);
-    } else {
-        centered_u_shelf_right_lip(dvd_half_span, dvd_u_depth, dvd_arm_width, dvd_bar_width);
+        shelf_label("dvd",dvd_u_depth,dvd_bar_width);
     }
 }
 

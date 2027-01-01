@@ -5,6 +5,10 @@ part = "assembly"; // [assembly,fit_pair,cd_L,cd_R,bd_L,bd_R,dvd_L,dvd_R,tower_s
 tab_relief = 0; // [0:0.03:0.06]
 // Add flat triangular webs on wide shelves only.
 webs = false;
+// Turn off for the previous rounded, unmarked shelf meshes.
+square_lip = true;
+// Millimetres engraved down into the top of the front rail.
+label_depth = 0.6; // [0:0.2:0.8]
 ring = 400; // [400,540,600]
 sections = 6; // [4:8]
 unused = [12,23,34,45]; // zero-based rows
@@ -16,9 +20,9 @@ function sizes(media) = media=="cd" ? [62.8,126,13,9,13,8] :
                         media=="bd" ? [86,121,18,14,15,10] :
                                       [95.3,121,18,14,15,10];
 module outline(a,d,open,rail,rear,front) {
-    // Round the outside leading corners. Keep the entire rear shoulder square.
     difference() {
-        hull() {
+        if (square_lip) translate([-a,0]) square([2*a+2.6,d]);
+        else hull() {
             translate([-a,0]) square([2*a+2.6,1]);
             for (x=[-a+4,a+2.6-4]) translate([x,d-4]) circle(r=4,$fn=32);
         }
@@ -52,13 +56,19 @@ module shelf_right(media) {
         if (webs && media!="cd") for (sign=[-1,1]) scale([sign,1])
             polygon([[37,14],[a-12,14],[a-12,44]]);
     }
-    // Sloped nose leaves the front clear of the lip for a finger grip.
-    translate([a,0,0]) rotate([90,0,90]) linear_extrude(height=2.6)
+    if(square_lip) translate([a,0,4]) cube([2.6,d,6]);
+    else translate([a,0,0]) rotate([90,0,90]) linear_extrude(height=2.6)
         polygon([[0,4],[d-4,4],[d-4,4.4],[d-12,10],[0,10]]);
 }
 module shelf(media,left) {
-    if (left) mirror([1,0,0]) shelf_right(media);
-    else shelf_right(media);
+    s=sizes(media);
+    difference() {
+        if (left) mirror([1,0,0]) shelf_right(media);
+        else shelf_right(media);
+        // Apply lettering after mirroring so both hands read from the aisle (+Y).
+        if (square_lip && label_depth>0)
+            shelf_label(media,s[1],s[5],label_depth);
+    }
 }
 module base() {
     base_center_hub_part();

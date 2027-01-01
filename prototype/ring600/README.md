@@ -1,5 +1,7 @@
 # Six to eight sections on a 400 or 600 mm ring
 
+The assemblies and estimates here use the earlier tapered shelves. For engraved shelves on the 400 mm base, use the [current print guide](../../README.md#choose-a-height).
+
 Use the existing 400 mm base for the standard print list. The optional 600 mm ring reuses the center hub and replaces all six outer parts. It uses printed PLA alone. The new wings overlap 40 mm of each hub end. Ten sliding butterfly keys join the rim sections from the inside. The assembled diameter is 600 mm (23.6 inches). The base prints with its visible top on the sheet.
 
 **Neither configuration has passed a physical stability test.** A push on a flexible three-section stack cannot establish the margin at full height. Secure the tall rack to a suitable wall support before use. There is no validated printed restraint here. Keep it unloaded if you cannot secure it. See [Safe Kids guidance](https://www.safekids.org/safetytips/field_risks/tv-and-furniture-tip-overs).

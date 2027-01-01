@@ -1,5 +1,7 @@
 # Lighter shelves for the Prusa i3 MK3S+
 
+This page covers the tapered version. [Get the current square-lip shelves with format labels](labeled/).
+
 Use the original hub, tower joints and 23 mm row spacing. The new shelves have narrower rails, rounded front corners and a side lip that slopes down at the finger grip. All three widths use the same tabs.
 
 | 400 mm ring | 540 mm ring prototype |

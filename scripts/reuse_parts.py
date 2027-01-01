@@ -21,7 +21,7 @@ DEST = ROOT / "mk3s/reuse"
 SOURCE = ROOT / "openscad/media_tower.scad"
 
 
-def render(path, part, relief=0, webs=False):
+def render(path, part, relief=0, webs=False, square_lip=False):
     subprocess.run(
         [
             SCAD,
@@ -35,6 +35,8 @@ def render(path, part, relief=0, webs=False):
             f"tab_relief={relief}",
             "-D",
             f"webs={str(webs).lower()}",
+            "-D",
+            f"square_lip={str(square_lip).lower()}",
             str(SOURCE),
         ],
         check=True,

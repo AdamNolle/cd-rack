@@ -1,6 +1,48 @@
 {
   "fileFormatVersion": "1",
   "parameterSets": {
+    "CD L - square lip": {
+      "part": "cd_L",
+      "webs": "true",
+      "square_lip": "true",
+      "label_depth": "0.6",
+      "tab_relief": "0"
+    },
+    "CD R - square lip": {
+      "part": "cd_R",
+      "webs": "true",
+      "square_lip": "true",
+      "label_depth": "0.6",
+      "tab_relief": "0"
+    },
+    "Blu-Ray L - square lip": {
+      "part": "bd_L",
+      "webs": "true",
+      "square_lip": "true",
+      "label_depth": "0.6",
+      "tab_relief": "0"
+    },
+    "Blu-Ray R - square lip": {
+      "part": "bd_R",
+      "webs": "true",
+      "square_lip": "true",
+      "label_depth": "0.6",
+      "tab_relief": "0"
+    },
+    "DVD L - square lip": {
+      "part": "dvd_L",
+      "webs": "true",
+      "square_lip": "true",
+      "label_depth": "0.6",
+      "tab_relief": "0"
+    },
+    "DVD R - square lip": {
+      "part": "dvd_R",
+      "webs": "true",
+      "square_lip": "true",
+      "label_depth": "0.6",
+      "tab_relief": "0"
+    },
     "Three printed shafts plus top": {
       "part": "assembly",
       "ring": "400",

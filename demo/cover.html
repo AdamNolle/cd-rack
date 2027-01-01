@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Disc rack · Cover</title>
+<style>
+@font-face{font-family:Instrument;src:url(fonts/instrument-serif.woff2)}
+@font-face{font-family:Instrument;font-style:italic;src:url(fonts/instrument-serif-italic.woff2)}
+@font-face{font-family:Archivo;font-weight:100 900;src:url(fonts/archivo.woff2)}
+*{margin:0}
+main{width:1600px;height:740px;position:relative;overflow:hidden;background:#eaf1ff;color:#0e2960;font:550 27px Archivo;font-synthesis:none}
+img{position:absolute;width:1050px;top:-126px;right:-72px}
+header,footer,h1{position:absolute;left:80px}
+header,footer{display:flex;gap:22px;align-items:center}
+header{top:61px;letter-spacing:.12em;font-size:22px}
+svg,i{color:#164ec6}
+h1{top:218px;left:70px;font:400 206px/1.13 Instrument;letter-spacing:-.027em}
+footer{bottom:75px;font-size:32px;letter-spacing:.015em}
+b{width:9px;height:9px;border-radius:50%;background:#164ec6}
+section{display:flex;width:1600px;height:198px;gap:5px;background:#eaf1ff}
+section img{position:static;min-width:0;flex:1;object-fit:cover;filter:brightness(1.85)}
+</style>
+<main>
+  <img src="../renders/guide/stack.png" alt="Black printed shelves with colorful CD spines">
+  <header>
+    <svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="7"/>
+      <path d="M8 28A20 20 0 0 1 28 8 M48 28A20 20 0 0 1 28 48 M14 28A14 14 0 0 1 28 14 M42 28A14 14 0 0 1 28 42"/>
+    </svg>
+    PRINT &amp; ASSEMBLY
+  </header>
+  <h1>Disc <i>rack</i></h1>
+  <footer>CD <b></b> DVD <b></b> Blu-ray</footer>
+</main>
+<section>
+  <img src="../mk3s/labeled/CD.png" alt="CD">
+  <img src="../mk3s/labeled/DVD.png" alt="DVD">
+  <img src="../mk3s/labeled/Blu-Ray.png" alt="Blu-Ray">
+</section>

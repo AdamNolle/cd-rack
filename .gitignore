@@ -1,5 +1,6 @@
 slicer_verification/*.gcode
 mk3s/reuse/*.gcode
+mk3s/labeled/gcode/
 prototype/ring600/gcode/
 *.blend1
 *.wav

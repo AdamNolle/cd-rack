@@ -4,4 +4,6 @@ fusion/*.f3d binary
 prototype/ring600/cad/*.step -diff linguist-generated
 prototype/ring600/cad/*.f3d binary
 mk3s/gcode/*.gcode linguist-generated
+mk3s/labeled/cad/*.step -diff linguist-generated
+mk3s/labeled/plates.csv text eol=lf
 renders/empty-rack.html -diff linguist-generated

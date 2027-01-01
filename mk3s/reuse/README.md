@@ -1,5 +1,7 @@
 # Keep the 400 mm base and three shafts
 
+The gauge below fits both shelf versions. Follow the [current guide](../../README.md#choose-a-height) for square lips, engraving and updated estimates. The shelf links on this page refer to the tapered design.
+
 The printed shafts have eight pairs of slots at 23 mm pitch. Their 52 mm joints seat flush and feel solid. **Keep all three and the base.** Before loading, check that the entire rim sits flat, the hub stays seated, and the joints show no cracks, whitening, opening or rocking. If one joint fails, isolate the damaged part by swapping sections while unloaded. Replace only the part that consistently fails.
 
 > **Secure the rack before loading.** Either height can overturn under a small push. The printed ring has no tested restraint. Use a suitable anti-tip restraint attached to a sound structural support. If that is impractical, keep the rack unloaded and do the tests on a separately secured section. [Safe Kids guidance](https://www.safekids.org/safetytips/field_risks/tv-and-furniture-tip-overs) · [Stress and tipping calculations](../../analysis/reuse.md)

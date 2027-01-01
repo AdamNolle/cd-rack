@@ -72,9 +72,11 @@ for (let row=0; row<48; row++) {
   shelf.position.z = 9.36 + row*23
   shelf.position.y = 14
   const kind = cd ? 'cd' : bluray ? 'bd' : 'dvd'
-  const light = geometry['light_' + kind + (row%2 ? '_L' : '_R')]
-  if (!light) throw Error('Missing lighter shelf for row ' + row)
-  shelves.push({shelf, original:shelf.geometry, light})
+  const key = kind + (row%2 ? '_L' : '_R')
+  const light = geometry['light_' + key]
+  const labeled = geometry['labeled_' + key]
+  if (!light || !labeled) throw Error('Missing shelf for row ' + row)
+  shelves.push({shelf, designs: {original:shelf.geometry, light, labeled}})
   tint(shelf,0)
 }
 sections.forEach((s,i)=>s.position.z=184*i)
@@ -109,9 +111,9 @@ function change(){
   for(const o of ring)o.visible=!big
   shadow.scale.setScalar(big ? 1.35 : 1)
   const style=$('#style').value
-  for(const {shelf,original,light} of shelves){
+  for(const {shelf,designs} of shelves){
     shelf.visible=style!=='none'
-    shelf.geometry=style==='light' ? light : original
+    if (shelf.visible) shelf.geometry=designs[style]
   }
   draw()
 }

@@ -8,6 +8,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from blender_portable import portable_scene
 from media_assembly import PARTS, ROOT, locations
 
 
@@ -34,6 +35,9 @@ def build(diameter, sections=6, tall=False):
 
         folder = OUT
         files = PART_FILES
+        if "--labeled" in sys.argv:
+            folder = ROOT / "mk3s/labeled"
+            files = {**files, **{p.stem: p for p in (folder / "stl").glob("*.stl")}}
         parts_list = list(
             tall_locations(sections)
             if diameter == 600
@@ -151,6 +155,7 @@ def build(diameter, sections=6, tall=False):
             view.view_perspective = "ORTHO"
     bpy.context.view_layer.update()
     path = str(folder / "blender" / (stem + ".blend"))
+    portable_scene()
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, relative_remap=False)
     bpy.ops.wm.open_mainfile(filepath=path)
     parts = [
@@ -160,10 +165,12 @@ def build(diameter, sections=6, tall=False):
     ]
     assert len(parts) == len(parts_list)
     points = [ob.matrix_world @ v.co for ob in parts for v in ob.data.vertices]
+    # At 6 degrees the full-height lip reaches 12 mm further up the incline.
+    extra = 12 * math.sin(math.radians(6)) if "--labeled" in sys.argv else 0
     assert (
         abs(
             max(p.z for p in points)
-            - (1167.71 + (sections - 6) * 184 * math.cos(math.radians(6)))
+            - (1167.71 + extra + (sections - 6) * 184 * math.cos(math.radians(6)))
         )
         < 0.02
     )
@@ -231,6 +238,7 @@ def catalog():
                 view.view_perspective = "ORTHO"
     bpy.ops.object.select_all(action="DESELECT")
     path = str(ROOT / "blender/rack_parts.blend")
+    portable_scene()
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
     bpy.ops.wm.open_mainfile(filepath=path)
     items = bpy.context.scene.objects
@@ -238,7 +246,10 @@ def catalog():
     assert abs(items["fit00"].dimensions.x - 100) < 0.001
 
 
-if "--tall" in sys.argv:
+if "--labeled" in sys.argv:
+    for count in (6, 7, 8):
+        build(400, count, True)
+elif "--tall" in sys.argv:
     for count in (6, 7, 8):
         for ring in (400, 600):
             build(ring, count, True)
