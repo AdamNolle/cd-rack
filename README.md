@@ -6,6 +6,10 @@ A 3D-printed tower for CDs, DVDs, Blu-rays and 4K SteelBooks. Each case rests on
 
 [Watch the 28-second demo](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/renders/assembly_instructions.mp4) · [Animated preview](renders/assembly_instructions.gif) · [Still frames](renders/instructions_contact_sheet.png) · [Print list](#print-list) · [Assembly](#assemble-the-rack)
 
+[Design overview](DESIGN_HISTORY.md) · [Download the empty 3D viewer](https://github.com/AdamNolle/cd-rack/raw/refs/heads/main/renders/empty-rack.html)
+
+Open the downloaded HTML file in a browser to rotate the rack, switch bases and compare shelf designs.
+
 > [!WARNING]
 > **Tip-over risk.** The six-section rack is 1.16 m tall. A small push near the top can overturn it, especially when empty. Neither base has passed a physical tip test. The [CPSC recommends securing shelving to the wall](https://www.anchorit.gov/). This design includes no tested restraint. Keep children away and do not use it where someone might climb on it or pull it over.
 

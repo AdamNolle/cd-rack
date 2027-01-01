@@ -17,3 +17,7 @@ sh export.sh
 ```
 
 The local bundle uses Three.js and the GSAP distribution included with HyperFrames. Instrument Serif and Archivo are bundled under the [Instrument Serif](fonts/OFL-InstrumentSerif.txt) and [Archivo](fonts/OFL-Archivo.txt) Open Font Licenses. The timeline and mastering workflow follows [Adam Nolle’s design skills](https://github.com/AdamNolle/my-skills) and [Aitor Argomaniz’s video studio](https://github.com/aaitor/skill-video-studio). The score is synthesized locally.
+
+## Offline 3D viewer
+
+Run `npm ci` and `node build-viewer.mjs` in this directory to regenerate [empty-rack.html](../renders/empty-rack.html). The viewer embeds the STL meshes, Three.js, Instrument Serif and their licenses. Download the HTML file and open it locally in a WebGL-capable browser. Drag to orbit, Shift-drag to pan and scroll to zoom. The two menus switch the base and shelves.
