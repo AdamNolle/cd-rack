@@ -1,0 +1,19 @@
+# Rendering the assembly guide
+
+The animation uses the nine standard parts, three alternate ring STLs and the two narrower Blu-ray shelves at their actual scale. Blue highlights moving parts. The original base shot shows the assembled outer ring meeting the hub, with the six sectors already joined. Cases are dimensioned boxes with artwork from the project. The alternate 540 mm base appears from 8 to 12 seconds. The rest of the film shows the 400 mm base and 44 shelves (32 CD, six DVD and six dedicated Blu-ray shelves). It illustrates placement and does not simulate the force needed to seat a joint.
+
+Use Node.js, uv, FFmpeg and the Chrome build supported by HyperFrames. Start in the repository root. The artwork script uses macOS fonts where available.
+
+```sh
+uv run --with pillow python scripts/generate_cd_artwork.py
+cd demo
+npm ci
+node prepare.mjs
+uv run --with numpy python score.py
+ffmpeg -y -i build/score.wav -af loudnorm=I=-16:TP=-1.8:LRA=8 -ar 48000 build/audio.wav
+npx hyperframes check --samples 24 --no-browser-gpu
+npx hyperframes render --fps 60 --quality high --chroma-subsampling 444 --workers 4 --no-browser-gpu -o build/master.mp4
+sh export.sh
+```
+
+The local bundle uses Three.js and the GSAP distribution included with HyperFrames. Instrument Serif and Archivo are bundled under the [Instrument Serif](fonts/OFL-InstrumentSerif.txt) and [Archivo](fonts/OFL-Archivo.txt) Open Font Licenses. The timeline and mastering workflow follows [Adam Nolle’s design skills](https://github.com/AdamNolle/my-skills) and [Aitor Argomaniz’s video studio](https://github.com/aaitor/skill-video-studio). The score is synthesized locally.

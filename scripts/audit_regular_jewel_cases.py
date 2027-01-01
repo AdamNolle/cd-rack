@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-v5.0 Full 48-Slot Spine-Out Centered CD Jewel Case & Digipak Mechanical Audit.
-Verifies on the assembled 5-piece 332 mm base + 6-segment 96x26 mm tower:
+v5.1 Full 48-Slot Spine-Out Centered CD Jewel Case & Digipak Mechanical Audit.
+Verifies on the assembled 7-piece 400 mm base + 6-segment 104x28 mm tower:
   1. All 48 slots filled with spine-out ISO Jewel Cases (125.0 x 142.0 x 10.4 mm)
   2. Vintage thick Jewel Cases (125.5 x 142.5 x 10.8 mm) & Digipaks (126.0 x 140.0 x 12.5 mm)
   3. Centerline alignment: every CD centers within +/-0.35 mm of X = 0.0 mm!
@@ -17,7 +17,7 @@ import bpy
 from mathutils import Euler, Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = Path("/Users/adamnolle/Desktop/Code/cd-rack")
+ROOT = Path(__file__).resolve().parents[1]
 STL_DIR = ROOT / "stl"
 ANALYSIS_DIR = ROOT / "analysis"
 ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)

@@ -15,7 +15,7 @@ import manifold3d as m3d
 import numpy as np
 import trimesh
 
-ROOT = Path("/Users/adamnolle/Desktop/Code/cd-rack")
+ROOT = Path(__file__).resolve().parents[1]
 STL_DIR = ROOT / "stl"
 STL_DIR.mkdir(parents=True, exist_ok=True)
 

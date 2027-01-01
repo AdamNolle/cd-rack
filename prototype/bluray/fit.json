@@ -1,0 +1,69 @@
+{
+  "rack_version": "v5.1",
+  "shelf_dims_mm": [
+    174.6,
+    155.0,
+    10.0
+  ],
+  "single_slot_clear_height_mm": 19.0,
+  "shoulder_tower_overlaps": [],
+  "rear_rail_protrusion_mm": [
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0
+  ],
+  "rear_protrusion_exact_6mm": true,
+  "formats": {
+    "standard_bluray_steelbook": {
+      "pitch_slots": 1,
+      "placement": "against lip",
+      "min_arm_overlap_mm": 19.45,
+      "dims_mm": [
+        171.4,
+        136.0,
+        15.0
+      ],
+      "headroom_mm": 4.0,
+      "max_centerline_offset_mm": 0.25,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
+    "us_bluray_4k": {
+      "pitch_slots": 1,
+      "placement": "against lip",
+      "min_arm_overlap_mm": 19.55,
+      "dims_mm": [
+        171.5,
+        135.0,
+        12.5
+      ],
+      "headroom_mm": 6.5,
+      "max_centerline_offset_mm": 0.2,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
+    "eu_bluray": {
+      "pitch_slots": 1,
+      "placement": "against lip",
+      "min_arm_overlap_mm": 19.55,
+      "dims_mm": [
+        171.5,
+        135.0,
+        14.0
+      ],
+      "headroom_mm": 5.0,
+      "max_centerline_offset_mm": 0.2,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

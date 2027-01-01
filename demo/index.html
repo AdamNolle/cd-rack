@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Disc rack · Assembly</title>
+<style>
+@font-face{font-family:Instrument;src:url(fonts/instrument-serif.woff2)}
+@font-face{font-family:Instrument;font-style:italic;src:url(fonts/instrument-serif-italic.woff2)}
+@font-face{font-family:Archivo;font-weight:100 900;src:url(fonts/archivo.woff2)}
+*{margin:0}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;color:#0e2960;background:#eef3fb;font-family:Archivo;font-synthesis:none}
+canvas{position:absolute;right:0;top:0}
+header,article,footer{position:absolute;left:120px}
+header,footer{display:flex;align-items:center;gap:24px;font-size:28px;font-weight:600;letter-spacing:.1em}
+header{top:108px}
+footer{bottom:116px;color:#164fc2}
+article{top:294px}
+h1{font:400 170px/.94 Instrument;letter-spacing:-.018em;margin-left:-5px}
+i{color:#1450c8}
+p{margin-top:55px;font-size:40px;line-height:1.22;font-weight:460}
+svg{color:#1450c8}
+b{height:3px;background:currentColor;width:112px;transform-origin:left}
+</style>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28" data-fps="60" data-width="1920" data-height="1080">
+  <audio id="music" data-start="0" data-duration="28" data-track-index="1" src="build/audio.wav"></audio>
+  <canvas data-layout-allow-overflow width="1136" height="1080"></canvas>
+  <header>
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="7"/>
+      <path d="M8 28A20 20 0 0 1 28 8 M48 28A20 20 0 0 1 28 48 M14 28A14 14 0 0 1 28 14 M42 28A14 14 0 0 1 28 42"/>
+    </svg>
+    <span id="label"></span>
+  </header>
+  <article><h1></h1><p></p></article>
+  <footer><b></b><span id="note"></span></footer>
+</div>
+<script src="build/gsap.js"></script>
+<script>window.__timelines = {}</script>
+<script src="build/film.js"></script>
+<script>window.__timelines["main"] = window.rackTimeline</script>
+</html>

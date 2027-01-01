@@ -19,21 +19,25 @@
   ],
   "rear_protrusion_exact_6mm": true,
   "formats": {
-    "standard_dvd": {
+    "standard_bluray_steelbook": {
       "pitch_slots": 1,
+      "placement": "centered",
+      "min_arm_overlap_mm": 10.4,
       "dims_mm": [
-        190.0,
-        135.0,
-        14.0
+        171.4,
+        136.0,
+        15.0
       ],
-      "headroom_mm": 5.0,
-      "max_centerline_offset_mm": 0.25,
+      "headroom_mm": 4.0,
+      "max_centerline_offset_mm": 0.0,
       "seated_collisions": [],
       "swept_pullout_collisions": [],
       "passed": true
     },
     "us_bluray_4k": {
       "pitch_slots": 1,
+      "placement": "centered",
+      "min_arm_overlap_mm": 10.45,
       "dims_mm": [
         171.5,
         135.0,
@@ -47,6 +51,8 @@
     },
     "eu_bluray": {
       "pitch_slots": 1,
+      "placement": "centered",
+      "min_arm_overlap_mm": 10.45,
       "dims_mm": [
         171.5,
         135.0,
@@ -58,8 +64,25 @@
       "swept_pullout_collisions": [],
       "passed": true
     },
+    "standard_dvd": {
+      "pitch_slots": 1,
+      "placement": "against lip",
+      "min_arm_overlap_mm": 19.45,
+      "dims_mm": [
+        190.0,
+        135.0,
+        14.0
+      ],
+      "headroom_mm": 5.0,
+      "max_centerline_offset_mm": 0.25,
+      "seated_collisions": [],
+      "swept_pullout_collisions": [],
+      "passed": true
+    },
     "steelbook_slipcover_dvd": {
       "pitch_slots": 1,
+      "placement": "against lip",
+      "min_arm_overlap_mm": 19.95,
       "dims_mm": [
         191.0,
         136.0,

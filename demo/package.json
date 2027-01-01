@@ -1,0 +1,10 @@
+{
+  "name": "rack-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hyperframes": "0.10.44",
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

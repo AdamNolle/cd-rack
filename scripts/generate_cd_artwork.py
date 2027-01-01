@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/Users/adamnolle/Desktop/Code/cd-rack")
+ROOT = Path(__file__).resolve().parents[1]
 ART_DIR = ROOT / "renders" / "cd_artwork"
 ART_DIR.mkdir(parents=True, exist_ok=True)
 

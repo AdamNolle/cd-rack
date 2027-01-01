@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-v5.0 Modular Spine-Centered CD / DVD / Blu-ray Rack — 3D Hex8 FEA, Progressive
+v5.1 Modular Spine-Centered CD / DVD / Blu-ray Rack — 3D Hex8 FEA, Progressive
 Tenon & Detent Dovetail Testing, Gravity-Locked Ribbed Base Dovetail Shear,
-332 mm Footprint Containment, and 11-Scenario Top-Heavy Stability Suite.
+400 mm Footprint Containment, and 11-Scenario Top-Heavy Stability Suite.
 """
 import json
 import math
@@ -15,7 +15,7 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import spsolve
 
-ROOT = Path("/Users/adamnolle/Desktop/Code/cd-rack")
+ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS_DIR = ROOT / "analysis"
 SLICER_REPORT = ROOT / "slicer_verification" / "prusa_mk3s_report.json"
 ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)

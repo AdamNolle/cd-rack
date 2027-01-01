@@ -1,0 +1,8 @@
+audience: People printing or assembling the six-section rack
+purpose: Show how the parts fit and why the two shelf widths share a tower.
+direction: A hardware study that cuts from album spines to the joints and back to the complete rack.
+composition: Instrument Serif and Archivo on pale paper, cobalt for the active part. A static cover doubles as the README link.
+geometry: v5.1 and 540 mm prototype STL files in millimetres, simplified cases with the project's original jacket artwork
+tempo_bpm: 120
+shots_seconds: [0, 4, 8, 12, 16, 20, 24, 28]
+sound: Original electric piano and quiet assembly ticks. Every step also reads on mute.

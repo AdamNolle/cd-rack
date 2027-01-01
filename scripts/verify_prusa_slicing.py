@@ -21,7 +21,7 @@ from pathlib import Path
 import trimesh
 
 PRUSA_SLICER = "/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer"
-ROOT = Path("/Users/adamnolle/Desktop/Code/cd-rack")
+ROOT = Path(__file__).resolve().parents[1]
 STL_DIR = ROOT / "stl"
 PROFILE_PATH = ROOT / "profiles" / "mk3s_elegoo_pla_black.ini"
 GCODE_DIR = ROOT / "gcode"

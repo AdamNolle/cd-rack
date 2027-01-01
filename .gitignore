@@ -9,3 +9,8 @@ renders/instr_frames/
 renders/instr_overlay_frames/
 renders/instr_test_*.png
 renders/cd_artwork/
+demo/node_modules/
+demo/.hyperframes/
+demo/build/
+demo/renders/
+demo/__pycache__/
